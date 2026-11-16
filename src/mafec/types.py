@@ -94,3 +94,4 @@ class CheckResult:
     ub_program: str = ""      # "A" ou "B" quando kind == "ub_asymmetry"
     confidence: Confidence | None = None
     replay: ReplayResult | None = None
+    checks: list[dict] = field(default_factory=list)   # trilha de auditoria (Etapa 4a)

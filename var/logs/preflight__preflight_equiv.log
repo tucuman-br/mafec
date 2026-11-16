@@ -5,13 +5,13 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/preflight/trivial.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.117s
+GOTO program creation time: 0.121s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
-Symex completed in: 0.001s (12 assignments)
+Symex completed in: 0.000s (12 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 11 assignments)
 Generated 0 VCC(s), 0 remaining after simplification (1 assignments)
-BMC program time: 0.001s
+BMC program time: 0.000s
 
 VERIFICATION SUCCESSFUL

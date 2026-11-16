@@ -23,6 +23,15 @@ def preflight(cfg: Config) -> list[tuple[str, bool, str]]:
             continue
         ok = run.status is Status.UNSAT
         out.append((name, ok, "" if ok else (run.error or run.status.value)))
+    if cfg.solver2 and cfg.solver2 != cfg.solver:
+        try:
+            run = run_esbmc(cfg, src, cfg.flags_equiv, 2, "preflight_solver2", "preflight", cfg.solver2)
+            ok2 = run.status is Status.UNSAT
+            out.append((f"solver2({cfg.solver2})", ok2,
+                        "" if ok2 else f"indisponível: {run.error or run.status.value}. "
+                        "Sem ele o auditor entrega no máximo classe B nos equivalentes"))
+        except EsbmcConfigError as e:
+            out.append((f"solver2({cfg.solver2})", False, f"flag rejeitada: {e}"))
     ok, msg = selfcheck(cfg)
     out.append(("replay", ok, msg))
     return out

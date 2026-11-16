@@ -138,15 +138,21 @@ def _limits(cpu_s: int):
     return apply
 
 
-def run_truth(pair: Pair, cfg: Config) -> dict:
-    """Roda a enumeração e devolve o registro (também gravado em benchmarks/ground_truth/)."""
+def run_truth(pair: Pair, cfg: Config, persist: bool = True, covers_domain: bool = False,
+              max_scan: int | None = None) -> dict:
+    """Roda a enumeração e devolve o registro (gravado em benchmarks/ground_truth/ se persist).
+
+covers_domain=True declara que as faixas cobrem exatamente D∩região (uso do auditor, Etapa 4a),
+o que torna a enumeração exaustiva por construção. max_scan sobrepõe truth.max_scan.
+"""
     size = scan_size(pair)
-    if size > cfg.truth_max_scan:
-        raise TruthError(f"varredura de {size} combinações excede truth.max_scan={cfg.truth_max_scan}")
+    limit = max_scan if max_scan is not None else cfg.truth_max_scan
+    if size > limit:
+        raise TruthError(f"varredura de {size} combinações excede o limite {limit}")
     cc = next((c for c in cfg.compilers if shutil.which(c)), None)
     if cc is None:
         raise TruthError(f"nenhum compilador disponível entre {cfg.compilers}")
-    work = Path(cfg.work_dir) / pair.id / "truth"
+    work = Path(cfg.work_dir) / pair.id / ("truth" if persist else "region")
     work.mkdir(parents=True, exist_ok=True)
     src, exe = work / "enum.c", work / "enum.bin"
     src.write_text(build_enum_driver(pair), encoding="utf-8")
@@ -172,7 +178,7 @@ def run_truth(pair: Pair, cfg: Config) -> dict:
     rng = _ranges(pair)
     full = all(len(ivs) == 1 and ivs[0] == _FULL.get(_norm(p.type))
                for p, ivs in ((p, rng[p.name]) for p in pair.spec.params))
-    exhaustive = _single_interval_params(pair) and (edge == 0 or full)
+    exhaustive = covers_domain or (_single_interval_params(pair) and (edge == 0 or full))
     diverges = bool(u_mis or o_mis)
     rec = {
         "id": pair.id,
@@ -190,8 +196,9 @@ def run_truth(pair: Pair, cfg: Config) -> dict:
     }
     if in_dom == 0:
         raise TruthError("o domínio D está vazio")
-    pair.truth_path.parent.mkdir(parents=True, exist_ok=True)
-    pair.truth_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+    if persist:
+        pair.truth_path.parent.mkdir(parents=True, exist_ok=True)
+        pair.truth_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
     return rec
 
 

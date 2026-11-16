@@ -1,0 +1,7 @@
+# Política do auditor determinístico (Etapa 4a). Ver docs/decisions_etapa4a.md.
+[policy]
+require_second_solver_for_a = true   # 'equivalent' só é classe A com 2 solvers concordando
+vacuity_checks = true                # V1 (D satisfatível) e V2 (A x A dá UNSAT)
+max_exclusion_regions = 4            # regiões de UB isoladas por par
+max_region_scan = 16777216           # 2^24: máximo de entradas por região na verificação exaustiva
+max_iterations = 3

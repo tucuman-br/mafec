@@ -57,11 +57,12 @@ def parse_output(text: str) -> tuple[Status, str | None, bool, dict[str, int], s
 
 
 def run_esbmc(cfg: Config, c_file: Path, flags: list[str], unwind: int,
-              query: str, tag: str) -> EsbmcRun:
+              query: str, tag: str, solver: str | None = None) -> EsbmcRun:
     cfg.log_dir.mkdir(parents=True, exist_ok=True)
-    cmd = [cfg.esbmc, str(c_file), "--unwind", str(unwind), f"--{cfg.solver}",
+    cmd = [cfg.esbmc, str(c_file), "--unwind", str(unwind), f"--{solver or cfg.solver}",
            "--timeout", f"{cfg.timeout_s}s", *flags]
-    log_path = cfg.log_dir / f"{tag}__{query}.log"
+    sfx = f"@{solver}" if solver and solver != cfg.solver else ""
+    log_path = cfg.log_dir / f"{tag}__{query}{sfx}.log"
     t0 = time.monotonic()
     try:
         cp = subprocess.run(cmd, capture_output=True, text=True,

@@ -12,6 +12,7 @@ from pathlib import Path
 from mafec.types import FuncSpec
 
 EQUIV_MSG = "MAFEC_EQUIV"
+REACH_MSG = "MAFEC_REACH"
 IN_PREFIX = "mafec_in_"
 
 
@@ -100,6 +101,9 @@ def _main(spec: FuncSpec, mode: str) -> str:
     elif mode == "ub_b":
         out.append(f"  {ret} mafec_rb = {spec.name}_B({args});")
         out.append("  (void)mafec_rb;")
+    elif mode == "reach":
+        # teste de vacuidade (V1): o domínio D (com as premissas) é satisfatível?
+        out.append(f'  __ESBMC_assert(0, "{REACH_MSG}");')
     else:
         raise MiterError(f"modo desconhecido: {mode!r}")
     out.append("  return 0;")
@@ -109,7 +113,7 @@ def _main(spec: FuncSpec, mode: str) -> str:
 
 def build_miter(src_a: str, src_b: str, spec: FuncSpec, mode: str,
                 label_a: str = "a.c", label_b: str = "b.c") -> str:
-    """mode: 'equiv' (A contra B), 'ub_a' (só A) ou 'ub_b' (só B)."""
+    """mode: 'equiv' (A contra B), 'ub_a' (só A), 'ub_b' (só B) ou 'reach' (só o domínio)."""
     _check_spec(spec)
     parts = [_prelude()]
     if mode in ("equiv", "ub_a"):

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 class Config:
     esbmc: str = "/usr/local/bin/esbmc"
     solver: str = "z3"
+    solver2: str = "bitwuzla"
     timeout_s: int = 60
     unwind: int = 8
     flags_equiv: list[str] = field(default_factory=lambda: ["--no-bounds-check", "--no-pointer-check", "--no-div-by-zero-check"])
@@ -19,6 +20,12 @@ class Config:
     replay_memory_mb: int = 512
     truth_timeout_s: int = 900
     truth_max_scan: int = 2**33
+    # política do auditor (configs/policy.toml)
+    require_second_solver_for_a: bool = True
+    vacuity_checks: bool = True
+    max_exclusion_regions: int = 4
+    max_region_scan: int = 1 << 24
+    max_iterations: int = 3
     work_dir: Path = ROOT / "var" / "tmp"
     log_dir: Path = ROOT / "var" / "logs"
 
@@ -31,6 +38,7 @@ def load_config(path: Path | None = None) -> Config:
         cfg.esbmc = data.get("paths", {}).get("esbmc", cfg.esbmc)
         s = data.get("solver", {})
         cfg.solver = s.get("primary", cfg.solver)
+        cfg.solver2 = s.get("secondary", cfg.solver2)
         cfg.timeout_s = int(s.get("timeout_s", cfg.timeout_s))
         cfg.unwind = int(s.get("unwind", cfg.unwind))
         fl = data.get("esbmc", {}).get("flags", {})
@@ -43,6 +51,14 @@ def load_config(path: Path | None = None) -> Config:
         cfg.compilers = list(rp.get("compilers", cfg.compilers))
         cfg.replay_timeout_s = int(rp.get("timeout_s", cfg.replay_timeout_s))
         cfg.replay_memory_mb = int(rp.get("memory_mb", cfg.replay_memory_mb))
+    ppath = path.parent / "policy.toml"
+    if ppath.exists():
+        pol = tomllib.loads(ppath.read_text(encoding="utf-8")).get("policy", {})
+        cfg.require_second_solver_for_a = bool(pol.get("require_second_solver_for_a", cfg.require_second_solver_for_a))
+        cfg.vacuity_checks = bool(pol.get("vacuity_checks", cfg.vacuity_checks))
+        cfg.max_exclusion_regions = int(pol.get("max_exclusion_regions", cfg.max_exclusion_regions))
+        cfg.max_region_scan = int(pol.get("max_region_scan", cfg.max_region_scan))
+        cfg.max_iterations = int(pol.get("max_iterations", cfg.max_iterations))
     if not Path(cfg.esbmc).exists():
         cfg.esbmc = shutil.which("esbmc") or cfg.esbmc
     return cfg

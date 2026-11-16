@@ -8,14 +8,14 @@ Generating GOTO Program
 GOTO program creation time: 0.111s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
-Symex completed in: 0.001s (22 assignments)
+Symex completed in: 0.000s (22 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 14 assignments)
 Generated 1 VCC(s), 1 remaining after simplification (8 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.000s
+Runtime decision procedure: 0.001s
 BMC program time: 0.006s
 
 ** Results:

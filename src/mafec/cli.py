@@ -21,7 +21,10 @@ def _ensure_flags(cfg) -> None:
         raise typer.Exit(2)
 
 
-def _run(pair, cfg, unwind, replay):
+def _run(pair, cfg, unwind, replay, audit=False):
+    if audit:
+        from mafec.auditor.pipeline import audit_pair
+        return audit_pair(pair, cfg, unwind)
     from mafec.auditor.c2_execution import apply_c2
     from mafec.baselines.a8_esbmc import check_pair
     res = check_pair(pair, cfg, unwind)
@@ -55,13 +58,14 @@ def preflight() -> None:
 def check(pair_dir: Path = typer.Argument(..., help="pasta com a.c, b.c e meta.json"),
           unwind: Optional[int] = typer.Option(None, help="limite de desenrolamento k"),
           replay: bool = typer.Option(True, "--replay/--no-replay",
-                                      help="reproduz o contraexemplo em execução concreta (C2)")) -> None:
-    """Verifica um par: A8 (ESBMC sobre o miter) e, por padrão, C2 (replay)."""
+                                      help="reproduz o contraexemplo em execução concreta (C2)"),
+          audit: bool = typer.Option(False, "--audit/--a8", help="auditor completo (Etapa 4a) em vez do A8")) -> None:
+    """Verifica um par: A8 (ESBMC sobre o miter) + C2, ou o auditor completo com --audit."""
     from mafec.pairs import load_pair
     cfg = load_config()
     _ensure_flags(cfg)
     pair = load_pair(pair_dir)
-    res = _run(pair, cfg, unwind, replay)
+    res = _run(pair, cfg, unwind, replay, audit)
     typer.echo(f"par:       {pair.id}")
     typer.echo(f"veredito:  {res.verdict.value}" + (f"  (classe {res.confidence.value})" if res.confidence else ""))
     typer.echo(f"motivo:    {res.reason}")
@@ -71,6 +75,8 @@ def check(pair_dir: Path = typer.Argument(..., help="pasta com a.c, b.c e meta.j
         typer.echo(f"contraexemplo: {res.counterexample}")
     if res.replay:
         typer.echo(f"replay:    {res.replay.outcome.value} | {res.replay.detail}")
+    for c in res.checks:
+        typer.echo(f"  ({c['check']}) {c['result']} {c['detail']}")
     for r in res.runs:
         typer.echo(f"  [{r.query}] {r.status.value} em {r.elapsed_s:.1f}s  log: {r.log_path}")
 
@@ -146,17 +152,19 @@ def label_mutants(root: Path = typer.Argument(ROOT / "benchmarks" / "mutants")) 
 @app.command()
 def bench(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
           unwind: Optional[int] = typer.Option(None, help="força k para todos os pares"),
-          replay: bool = typer.Option(True, "--replay/--no-replay")) -> None:
-    """Roda A8 (+ C2) em todos os pares. Mede também a taxa de falsa equivalência."""
+          replay: bool = typer.Option(True, "--replay/--no-replay"),
+          audit: bool = typer.Option(False, "--audit/--a8", help="auditor completo; compara com a verdade (expected)")) -> None:
+    """Roda A8 (+ C2) ou o auditor (--audit) em todos os pares. Mede também a falsa equivalência."""
     from mafec.pairs import list_pairs
     cfg = load_config()
     _ensure_flags(cfg)
     ok = total = false_eq = n_div = 0
+    cls_eq: list[str] = []
     typer.echo(f"{'par':<14}{'esperado':<16}{'obtido':<16}{'classe':<8}{'ok':<5}{'tempo':>7}  motivo")
     for p in list_pairs(root):
-        res = _run(p, cfg, unwind, replay)
+        res = _run(p, cfg, unwind, replay, audit)
         t = sum(r.elapsed_s for r in res.runs)
-        exp = p.bench_expected
+        exp = p.expected if audit else p.bench_expected
         good = exp is not None and res.verdict.value == exp
         total += exp is not None
         ok += good
@@ -164,7 +172,12 @@ def bench(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
             n_div += 1
             false_eq += res.verdict.value == "equivalent"
         cl = res.confidence.value if res.confidence else "-"
+        if res.verdict.value == "equivalent":
+            cls_eq.append(cl)
         typer.echo(f"{p.id:<14}{str(exp):<16}{res.verdict.value:<16}{cl:<8}"
                    f"{'sim' if good else 'NÃO':<5}{t:>6.1f}s  {res.reason[:56]}")
+    if audit:
+        typer.echo(f"classes dos 'equivalent': A={cls_eq.count('A')}  B={cls_eq.count('B')} "
+                   "(B = um solver só; meta: todos A)")
     typer.echo(f"\n{ok}/{total} conforme o esperado")
     typer.echo(f"falsa equivalência: {false_eq}/{n_div} pares divergentes declarados equivalentes (meta: 0)")
