@@ -5,3 +5,6 @@ vacuity_checks = true                # V1 (D satisfatível) e V2 (A x A dá UNSA
 max_exclusion_regions = 4            # regiões de UB isoladas por par
 max_region_scan = 16777216           # 2^24: máximo de entradas por região na verificação exaustiva
 max_iterations = 3
+c1 = true                            # C1: verificação estrutural (AST) antes de qualquer solver
+c1_allowed_includes = ["stdint.h", "limits.h", "stdbool.h"]
+c1_allowed_calls = []                # chamadas a funções não definidas no arquivo são rejeitadas

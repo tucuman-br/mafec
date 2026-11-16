@@ -22,6 +22,7 @@ from pathlib import Path
 from mafec.config import Config
 from mafec.encoder.miter import MiterError, _check_spec, _inline, _norm
 from mafec.pairs import Pair
+from mafec.replay import sandbox
 from mafec.replay.runner import _is_unsigned
 
 _DEFAULT_RANGES = {
@@ -156,14 +157,14 @@ o que torna a enumeração exaustiva por construção. max_scan sobrepõe truth.
     work.mkdir(parents=True, exist_ok=True)
     src, exe = work / "enum.c", work / "enum.bin"
     src.write_text(build_enum_driver(pair), encoding="utf-8")
-    cp = subprocess.run([cc, "-O0", "-std=gnu17", "-w", "-fsanitize=undefined",
-                         "-fsanitize-undefined-trap-on-error", str(src), "-o", str(exe)],
-                        capture_output=True, text=True, timeout=120)
+    cp = subprocess.run(sandbox.wrap(cfg, [cc, "-O0", "-std=gnu17", "-w", "-fsanitize=undefined",
+                                          "-fsanitize-undefined-trap-on-error", str(src), "-o", str(exe)], work),
+                        capture_output=True, text=True, timeout=120, env={"PATH": "/usr/bin:/bin"})
     if cp.returncode != 0:
         raise TruthError(f"falha ao compilar o enumerador ({cc}): {cp.stderr[-400:]}")
     t0 = time.monotonic()
     try:
-        rp = subprocess.run([str(exe)], capture_output=True, text=True,
+        rp = subprocess.run(sandbox.wrap(cfg, [str(exe)], work), capture_output=True, text=True,
                             timeout=cfg.truth_timeout_s + 30, cwd=str(work),
                             preexec_fn=_limits(cfg.truth_timeout_s))
     except subprocess.TimeoutExpired:

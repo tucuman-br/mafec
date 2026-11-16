@@ -18,6 +18,7 @@ from pathlib import Path
 
 from mafec.auditor import c4_regions as R
 from mafec.auditor.c2_execution import replay_counterexample
+from mafec.auditor.c1_structure import check_pair_c1
 from mafec.auditor.policy import Evidence, decide
 from mafec.config import Config
 from mafec.encoder.miter import EQUIV_MSG, REACH_MSG, MiterError, write_miter
@@ -179,6 +180,16 @@ def audit_pair(pair: Pair, cfg: Config, unwind: int | None = None) -> CheckResul
 
 def _audit(ctx: _Ctx) -> CheckResult:
     pair, cfg = ctx.pair, ctx.cfg
+    if cfg.c1_enabled:
+        ok, finds, metrics = check_pair_c1(pair, cfg)
+        for f in finds:
+            ctx.note(f"C1 {f.code}", "REJEITA" if f.level == "reject" else "dica (classe C)",
+                     f"{f.file}:{f.line} {f.msg}" if f.file else f.msg)
+        if not ok:
+            dec = decide(Evidence(solver=Verdict.NOT_PROVEN, c1_ok=False))
+            why = "; ".join(f.msg for f in finds if f.level == "reject")[:200]
+            return replace(_np(ctx, ""), reason=f"C1: {why} | política: {dec.reason}")
+        ctx.note("C1 estrutura", "ok", f"A={metrics['A']} B={metrics['B']}")
     partial, excl = _ub_phase(ctx)
     covered = False
     res = partial

@@ -26,6 +26,13 @@ class Config:
     max_exclusion_regions: int = 4
     max_region_scan: int = 1 << 24
     max_iterations: int = 3
+    c1_enabled: bool = True
+    c1_allowed_includes: list[str] = field(default_factory=lambda: ["stdint.h", "limits.h", "stdbool.h"])
+    c1_allowed_calls: list[str] = field(default_factory=list)
+    # sandbox e perfis de sanitizers (Etapa 4b). Padrão da biblioteca = off; o toml liga o bwrap.
+    sandbox_mode: str = "off"
+    sandbox_esbmc: bool = False
+    profiles: list[str] = field(default_factory=lambda: ["ubsan"])
     work_dir: Path = ROOT / "var" / "tmp"
     log_dir: Path = ROOT / "var" / "logs"
 
@@ -51,6 +58,10 @@ def load_config(path: Path | None = None) -> Config:
         cfg.compilers = list(rp.get("compilers", cfg.compilers))
         cfg.replay_timeout_s = int(rp.get("timeout_s", cfg.replay_timeout_s))
         cfg.replay_memory_mb = int(rp.get("memory_mb", cfg.replay_memory_mb))
+        cfg.profiles = list(rp.get("profiles", cfg.profiles))
+        sb = data.get("sandbox", {})
+        cfg.sandbox_mode = str(sb.get("mode", cfg.sandbox_mode))
+        cfg.sandbox_esbmc = bool(sb.get("esbmc", cfg.sandbox_esbmc))
     ppath = path.parent / "policy.toml"
     if ppath.exists():
         pol = tomllib.loads(ppath.read_text(encoding="utf-8")).get("policy", {})
@@ -59,6 +70,9 @@ def load_config(path: Path | None = None) -> Config:
         cfg.max_exclusion_regions = int(pol.get("max_exclusion_regions", cfg.max_exclusion_regions))
         cfg.max_region_scan = int(pol.get("max_region_scan", cfg.max_region_scan))
         cfg.max_iterations = int(pol.get("max_iterations", cfg.max_iterations))
+        cfg.c1_enabled = bool(pol.get("c1", cfg.c1_enabled))
+        cfg.c1_allowed_includes = list(pol.get("c1_allowed_includes", cfg.c1_allowed_includes))
+        cfg.c1_allowed_calls = list(pol.get("c1_allowed_calls", cfg.c1_allowed_calls))
     if not Path(cfg.esbmc).exists():
         cfg.esbmc = shutil.which("esbmc") or cfg.esbmc
     return cfg

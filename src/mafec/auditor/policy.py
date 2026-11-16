@@ -1,6 +1,7 @@
 """Política de decisão do auditor (Etapa 4a): evidências entram, veredito e classe saem.
 
 Regras de veto (a política só pode REBAIXAR um veredito do solver, nunca promovê-lo sem prova):
+  V-C1       verificação estrutural rejeitou o código (asm, global, #ifdef, contrato...) -> not_proven (T1, T3, T9)
   V-GUARDA   o domínio usado não é D mais regiões verificadas             -> not_proven   (T4)
   V-REGIAO   região de exclusão sem verificação exaustiva                 -> not_proven   (T4, T2)
   V-REPLAY   NOT_EQUIVALENT sem reprodução em execução concreta           -> not_proven   (T5, D7)
@@ -24,6 +25,7 @@ class Evidence:
     second_solver: str = "n/a"                   # agree | disagree | unavailable | n/a
     regions_verified: bool = True
     guard_ok: bool = True
+    c1_ok: bool = True
     hints_c: list[str] = field(default_factory=list)   # heurísticas (classe C): só informam
 
 
@@ -40,6 +42,8 @@ def decide(ev: Evidence, *, require_second_solver_for_a: bool = True,
     def veto(code: str, why: str) -> Decision:
         return Decision(Verdict.NOT_PROVEN, None, f"veto {code}: {why}", [code])
 
+    if not ev.c1_ok:
+        return veto("V-C1", "código rejeitado pela verificação estrutural")
     if not ev.guard_ok:
         return veto("V-GUARDA", "domínio estreitado sem justificativa")
     if not ev.regions_verified:

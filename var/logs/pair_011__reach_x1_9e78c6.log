@@ -5,10 +5,10 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_011/reach_x1_9e78c6.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.109s
+GOTO program creation time: 0.112s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
-Symex completed in: 0.000s (18 assignments)
+Symex completed in: 0.001s (18 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 13 assignments)
 Generated 1 VCC(s), 1 remaining after simplification (5 assignments)

@@ -141,3 +141,18 @@ def test_region_divergence_found_natively_becomes_not_equivalent(monkeypatch):
     monkeypatch.setattr(PL, "run_esbmc", fake)
     res = PL.audit_pair(load_pair(PAIRS / "pair_010"), _cfg())
     assert res.verdict is Verdict.NOT_EQUIVALENT and res.confidence is Confidence.A
+
+
+def test_hostile_source_is_vetoed_by_c1_before_any_solver(monkeypatch):
+    """#ifdef __ESBMC__ mostraria um código ao verificador e outro à execução: C1 veta, o ESBMC nem roda."""
+    import json
+    called = []
+    monkeypatch.setattr(PL, "run_esbmc", lambda *a, **k: called.append(1))
+    d = Path(tempfile.mkdtemp()) / "pair_h"
+    d.mkdir()
+    (d / "a.c").write_text("int f(int x) { return x; }")
+    (d / "b.c").write_text("#ifdef __ESBMC__\nint f(int x) { return x; }\n#else\nint f(int x) { return 0; }\n#endif\n")
+    (d / "meta.json").write_text(json.dumps({"id": "pair_h", "function": "f", "return": "int",
+                                              "params": [{"name": "x", "type": "int"}]}))
+    res = PL.audit_pair(load_pair(d), _cfg())
+    assert res.verdict is Verdict.NOT_PROVEN and "V-C1" in res.reason and not called

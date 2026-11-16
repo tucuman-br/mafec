@@ -22,10 +22,10 @@ Unwinding loop 3 iteration 11   file a.c line 3 column 5 function f_A
 Not unwinding loop 3 iteration 12   file a.c line 3 column 5 function f_A
 Symex completed in: 0.000s (86 assignments)
 Caching time: 0.000s (removed 0 assertions)
-Slicing time: 0.000s (removed 50 assignments)
+Slicing time: 0.001s (removed 50 assignments)
 Generated 2 VCC(s), 2 remaining after simplification (36 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
-Encoding to solver time: 0.000s
+Encoding to solver time: 0.001s
 Solving with solver Z3 v4.13.3
 Runtime decision procedure: 0.003s
 BMC program time: 0.009s

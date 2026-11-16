@@ -81,6 +81,19 @@ def check(pair_dir: Path = typer.Argument(..., help="pasta com a.c, b.c e meta.j
         typer.echo(f"  [{r.query}] {r.status.value} em {r.elapsed_s:.1f}s  log: {r.log_path}")
 
 
+@app.command()
+def c1(pair_dir: Path = typer.Argument(..., help="pasta com a.c, b.c e meta.json")) -> None:
+    """C1: verificação estrutural (AST + pré-processador) dos dois programas, sem solver."""
+    from mafec.auditor.c1_structure import check_pair_c1
+    from mafec.pairs import load_pair
+    pair = load_pair(pair_dir)
+    ok, finds, metrics = check_pair_c1(pair, load_config())
+    typer.echo(f"{pair.id}: {'ACEITO' if ok else 'REJEITADO'}  métricas {metrics}")
+    for f in finds:
+        typer.echo(f"  [{f.level}] {f.code} {f.file}:{f.line} {f.msg}")
+    raise typer.Exit(0 if ok else 1)
+
+
 @app.command("truth-all")
 def truth_all(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
               force: bool = typer.Option(False, help="recalcula mesmo se a verdade estiver em dia")) -> None:

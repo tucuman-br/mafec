@@ -14,6 +14,7 @@ from pathlib import Path
 
 from mafec.config import Config
 from mafec.encoder.miter import IN_PREFIX
+from mafec.replay import sandbox
 from mafec.types import EsbmcRun, Status
 
 class EsbmcConfigError(RuntimeError):
@@ -65,7 +66,9 @@ def run_esbmc(cfg: Config, c_file: Path, flags: list[str], unwind: int,
     log_path = cfg.log_dir / f"{tag}__{query}{sfx}.log"
     t0 = time.monotonic()
     try:
-        cp = subprocess.run(cmd, capture_output=True, text=True,
+        run_cmd = (sandbox.wrap(cfg, cmd, c_file.parent, extra_ro=sandbox.esbmc_extra_ro(cfg))
+                   if cfg.sandbox_esbmc else cmd)
+        cp = subprocess.run(run_cmd, capture_output=True, text=True,
                             timeout=cfg.timeout_s + 30)
         text = f"$ {' '.join(cmd)}\n{cp.stdout}\n{cp.stderr}"
         rc = cp.returncode

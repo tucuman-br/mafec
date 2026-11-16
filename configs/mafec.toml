@@ -20,6 +20,14 @@ ub = ["--overflow-check", "--ub-shift-check"]
 compilers = ["clang", "gcc"]
 timeout_s = 5
 memory_mb = 512
+# perfis de sanitizer; o UB é a UNIÃO de todos (compilador x perfil). asan é descartado se não linkar.
+profiles = ["ubsan", "asan"]
+
+[sandbox]
+# bwrap = bubblewrap (sem rede, sem $HOME, só o diretório de trabalho gravável). off só para testes.
+mode = "bwrap"
+# rodar também o ESBMC no sandbox (ele só lê o C; ligue se o binário e as libs estiverem sob /usr)
+esbmc = false
 
 [truth]
 timeout_s = 900          # limite de CPU por par na enumeração exaustiva

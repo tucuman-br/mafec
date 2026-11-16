@@ -31,7 +31,7 @@ def _describe(r: ProgramRun) -> str:
     if r.timed_out:
         return f"{r.name}: timeout ({per})"
     if r.ub_detected:
-        return f"{r.name}: UB observado ({per})"
+        return f"{r.name}: UB observado [{','.join(r.ub_kinds) or '?'}] ({per})"
     return f"{r.name}: retorno {r.value} ({per})"
 
 

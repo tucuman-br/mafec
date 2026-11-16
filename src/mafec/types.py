@@ -71,6 +71,7 @@ class ProgramRun:
     stderr: str = ""
     error: str = ""
     per_compiler: dict[str, str] = field(default_factory=dict)
+    ub_kinds: list[str] = field(default_factory=list)   # classificação do UB observado (C4)
 
 
 @dataclass
