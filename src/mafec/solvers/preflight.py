@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from mafec.config import Config
+from mafec.replay.runner import selfcheck
 from mafec.solvers.esbmc_runner import EsbmcConfigError, run_esbmc
 from mafec.types import Status
 
@@ -22,4 +23,6 @@ def preflight(cfg: Config) -> list[tuple[str, bool, str]]:
             continue
         ok = run.status is Status.UNSAT
         out.append((name, ok, "" if ok else (run.error or run.status.value)))
+    ok, msg = selfcheck(cfg)
+    out.append(("replay", ok, msg))
     return out

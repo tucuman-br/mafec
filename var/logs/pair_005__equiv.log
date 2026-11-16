@@ -5,7 +5,7 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_005/equiv.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.202s
+GOTO program creation time: 0.229s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
 Unwinding loop 3 iteration 1   file a.c line 3 column 5 function f_A
@@ -20,15 +20,15 @@ Unwinding loop 3 iteration 9   file a.c line 3 column 5 function f_A
 Unwinding loop 3 iteration 10   file a.c line 3 column 5 function f_A
 Unwinding loop 3 iteration 11   file a.c line 3 column 5 function f_A
 Not unwinding loop 3 iteration 12   file a.c line 3 column 5 function f_A
-Symex completed in: 0.002s (86 assignments)
+Symex completed in: 0.001s (86 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 50 assignments)
 Generated 2 VCC(s), 2 remaining after simplification (36 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
-Encoding to solver time: 0.000s
+Encoding to solver time: 0.001s
 Solving with solver Z3 v4.13.3
 Runtime decision procedure: 0.005s
-BMC program time: 0.016s
+BMC program time: 0.015s
 
 ** Results:
 a.c, function f_A

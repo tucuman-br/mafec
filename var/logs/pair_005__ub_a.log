@@ -1,12 +1,12 @@
-$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_005/ub_a.c --unwind 8 --z3 --timeout 60s --overflow-check --ub-shift-check
+$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_005/ub_a.c --unwind 12 --z3 --timeout 60s --overflow-check --ub-shift-check
 ESBMC version 8.6.0 64-bit x86_64 linux
 
 Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_005/ub_a.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.205s
-GOTO program processing time: 0.001s
+GOTO program creation time: 0.210s
+GOTO program processing time: 0.000s
 Starting Bounded Model Checking
 Unwinding loop 3 iteration 1   file a.c line 3 column 5 function f_A
 Unwinding loop 3 iteration 2   file a.c line 3 column 5 function f_A
@@ -15,38 +15,27 @@ Unwinding loop 3 iteration 4   file a.c line 3 column 5 function f_A
 Unwinding loop 3 iteration 5   file a.c line 3 column 5 function f_A
 Unwinding loop 3 iteration 6   file a.c line 3 column 5 function f_A
 Unwinding loop 3 iteration 7   file a.c line 3 column 5 function f_A
-Not unwinding loop 3 iteration 8   file a.c line 3 column 5 function f_A
-Symex completed in: 0.001s (78 assignments)
+Unwinding loop 3 iteration 8   file a.c line 3 column 5 function f_A
+Unwinding loop 3 iteration 9   file a.c line 3 column 5 function f_A
+Unwinding loop 3 iteration 10   file a.c line 3 column 5 function f_A
+Unwinding loop 3 iteration 11   file a.c line 3 column 5 function f_A
+Not unwinding loop 3 iteration 12   file a.c line 3 column 5 function f_A
+Symex completed in: 0.001s (106 assignments)
 Caching time: 0.000s (removed 0 assertions)
-Slicing time: 0.000s (removed 47 assignments)
-Generated 17 VCC(s), 17 remaining after simplification (31 assignments)
+Slicing time: 0.000s (removed 63 assignments)
+Generated 25 VCC(s), 25 remaining after simplification (43 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.001s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.002s
-Building error trace
-
-[Counterexample]
-
-
-State 1 file a.c line 9 column 3 function main thread 0
-----------------------------------------------------
-  mafec_in_n = 8 (00000000 00000000 00000000 00001000)
-
-State 20 file a.c line 3 column 5 function f_A thread 0
-----------------------------------------------------
-Violated property:
-  file a.c line 3 column 5 function f_A
-  unwinding assertion loop 3
-
+Runtime decision procedure: 0.001s
+BMC program time: 0.011s
 
 ** Results:
 a.c, function f_A
-  FAILED       [f_A.assertion.1]            line 3  unwinding assertion loop 3
-  NOT CHECKED  [f_A.arithmetic-overflow.1]  line 3  arithmetic overflow on add
-  NOT CHECKED  [f_A.arithmetic-overflow.2]  line 3  arithmetic overflow on add
+  PASSED       [f_A.assertion.1]            line 3  unwinding assertion loop 3
+  PASSED       [f_A.arithmetic-overflow.1]  line 3  arithmetic overflow on add
+  PASSED       [f_A.arithmetic-overflow.2]  line 3  arithmetic overflow on add
 
-** 1 of 3 properties failed, 2 not checked
-   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+** 0 of 3 properties failed, 3 passed
 
-VERIFICATION FAILED
+VERIFICATION SUCCESSFUL

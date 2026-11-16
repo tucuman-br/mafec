@@ -18,6 +18,9 @@ class Config:
     flags_equiv: list[str] = field(default_factory=lambda: [
         "--no-bounds-check", "--no-pointer-check", "--no-div-by-zero-check"])
     flags_ub: list[str] = field(default_factory=lambda: ["--overflow-check", "--ub-shift-check"])
+    compilers: list[str] = field(default_factory=lambda: ["clang", "gcc"])
+    replay_timeout_s: int = 5
+    replay_memory_mb: int = 512
     work_dir: Path = ROOT / "var" / "tmp"
     log_dir: Path = ROOT / "var" / "logs"
 
@@ -35,6 +38,10 @@ def load_config(path: Path | None = None) -> Config:
         fl = data.get("esbmc", {}).get("flags", {})
         cfg.flags_equiv = list(fl.get("equiv", cfg.flags_equiv))
         cfg.flags_ub = list(fl.get("ub", cfg.flags_ub))
+        rp = data.get("replay", {})
+        cfg.compilers = list(rp.get("compilers", cfg.compilers))
+        cfg.replay_timeout_s = int(rp.get("timeout_s", cfg.replay_timeout_s))
+        cfg.replay_memory_mb = int(rp.get("memory_mb", cfg.replay_memory_mb))
     if not Path(cfg.esbmc).exists():
         cfg.esbmc = shutil.which("esbmc") or cfg.esbmc
     return cfg

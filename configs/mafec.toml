@@ -14,6 +14,13 @@ equiv = ["--no-bounds-check", "--no-pointer-check", "--no-div-by-zero-check"]
 # já são padrão; overflow com sinal e shift precisam ser ligados.
 ub = ["--overflow-check", "--ub-shift-check"]
 
+[replay]
+# O UB é observado por UBSan em TODOS os compiladores listados (união). O clang é primário:
+# o gcc pode simplificar expressões como x + 1 > x antes de instrumentar (decisions.md, D9).
+compilers = ["clang", "gcc"]
+timeout_s = 5
+memory_mb = 512
+
 [policy]
 max_iterations = 3
 

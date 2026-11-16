@@ -52,7 +52,7 @@ def check_pair(pair: Pair, cfg: Config, unwind: int | None = None) -> CheckResul
         return CheckResult(Verdict.NOT_EQUIVALENT,
                            f"assimetria de UB: só o programa {who} tem UB em D "
                            f"({r.violated_property})", k, list(pair.spec.domain),
-                           r.counterexample, runs)
+                           r.counterexample, runs, kind="ub_asymmetry", ub_program=who)
     if found_a and found_b:
         return _not_proven("UB nos dois programas: assimetria exige consulta "
                            "conjunta (Etapa 4)", k, pair, runs)
@@ -68,7 +68,8 @@ def check_pair(pair: Pair, cfg: Config, unwind: int | None = None) -> CheckResul
         if eq.violated_property and EQUIV_MSG in eq.violated_property:
             return CheckResult(Verdict.NOT_EQUIVALENT,
                                "SAT: saídas diferentes (candidato, sem reprodução)",
-                               k, list(pair.spec.domain), eq.counterexample, runs)
+                               k, list(pair.spec.domain), eq.counterexample, runs,
+                               kind="output_divergence")
         return _not_proven(f"SAT em propriedade inesperada: {eq.violated_property}",
                            k, pair, runs)
     return _not_proven(f"equiv: {eq.error or eq.status.value} (k={k})", k, pair, runs)

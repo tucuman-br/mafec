@@ -12,6 +12,18 @@ class Status(str, Enum):
     ERROR = "error"      # falha de execução ou de conversão
 
 
+class Confidence(str, Enum):
+    A = "A"  # provado / reproduzido por execução concreta com base confiável reduzida
+    B = "B"  # evidência empírica
+    C = "C"  # heurístico
+
+
+class ReplayOutcome(str, Enum):
+    CONFIRMED = "confirmed"
+    NOT_REPRODUCED = "not_reproduced"
+    INCONCLUSIVE = "inconclusive"
+
+
 class Verdict(str, Enum):
     EQUIVALENT = "equivalent"
     NOT_EQUIVALENT = "not_equivalent"
@@ -48,6 +60,29 @@ class EsbmcRun:
 
 
 @dataclass
+class ProgramRun:
+    """Execução concreta de um programa (replay)."""
+    name: str                 # "A" ou "B"
+    compiled: bool
+    returncode: int
+    value: int | None         # valor de retorno impresso pelo driver
+    ub_detected: bool         # UBSan acusou "runtime error"
+    timed_out: bool = False
+    stderr: str = ""
+    error: str = ""
+    per_compiler: dict[str, str] = field(default_factory=dict)
+
+
+@dataclass
+class ReplayResult:
+    outcome: ReplayOutcome
+    detail: str
+    inputs: dict[str, int] = field(default_factory=dict)
+    run_a: ProgramRun | None = None
+    run_b: ProgramRun | None = None
+
+
+@dataclass
 class CheckResult:
     verdict: Verdict
     reason: str
@@ -55,3 +90,7 @@ class CheckResult:
     domain: list[str]
     counterexample: dict[str, int] = field(default_factory=dict)
     runs: list[EsbmcRun] = field(default_factory=list)
+    kind: str = ""            # "output_divergence" | "ub_asymmetry" | ""
+    ub_program: str = ""      # "A" ou "B" quando kind == "ub_asymmetry"
+    confidence: Confidence | None = None
+    replay: ReplayResult | None = None

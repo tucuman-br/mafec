@@ -34,3 +34,24 @@ div-by-zero são padrão e só existem as formas `--no-*`; overflow com sinal (`
 sem sinal (`--unsigned-overflow-check`) e shift (`--ub-shift-check`) precisam ser ligados.
 `mafec preflight` roda antes de `check` e `bench`: flag rejeitada é erro de configuração
 (exit 2), nunca um `not_proven` silencioso.
+
+## D7. C2: o SAT do solver só vira "não equivalente, classe A" se for reproduzido (ameaça T5)
+O contraexemplo é executado nos dois programas compilados.
+- Divergência de saída: confirmada se as saídas diferem e nenhum UBSan disparou.
+- Assimetria de UB: confirmada se o UB é observado só no programa indicado.
+- Não reproduzido: rebaixa para NOT_PROVEN (solver e execução discordam: erro de modelo ou bug).
+- Inconclusivo (sem valor para algum parâmetro, timeout, compilador ausente, compiladores
+  discordando sem UB, ou UB observado onde o ESBMC não apontou): NOT_PROVEN.
+Resultados EQUIVALENT não passam por C2 (dependem de C1, C3, vacuidade e 2º solver, Etapa 4).
+
+## D8. Limites de execução do replay
+O replay limita CPU, memória e tamanho de arquivo (rlimit). Isto NÃO é um sandbox de segurança.
+Antes de analisar código não confiável (ameaça T9) será preciso isolamento real
+(bubblewrap, namespaces ou contêiner), previsto para a Etapa 4.
+
+## D9. O compilador pode esconder o UB (achado da Etapa 2)
+O gcc, mesmo com -O0 e UBSan, simplifica `x + 1 > x` para `1` antes de instrumentar e não
+detecta o overflow (par 004). O clang detecta. Por isso o replay usa a UNIÃO dos compiladores
+de `[replay] compilers` (padrão: clang, gcc): UB é observado se qualquer UBSan o acusar. Um
+relatório do UBSan é UB real, então a união só amplia a cobertura. A ausência de UB nunca
+é prova de ausência de UB (isso é papel do ESBMC). `mafec preflight` avisa se o clang faltar.
