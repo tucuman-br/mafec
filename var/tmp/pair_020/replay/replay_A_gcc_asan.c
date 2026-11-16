@@ -1,0 +1,16 @@
+#include <stdio.h>
+#include <stdint.h>
+#define f f_A
+#line 1 "a.c"
+int f(int n) {
+    int s = 0;
+    for (int i = 1; i <= n; i++) { s += i; }
+    return s;
+}
+#undef f
+int main(void) {
+  int in_n = (int)(1024LL);
+  int r = f_A(in_n);
+  printf("MAFEC_RESULT %lld\n", (long long)r);
+  return 0;
+}

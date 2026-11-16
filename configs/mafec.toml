@@ -37,6 +37,21 @@ max_scan = 8589934592    # 2^33: máximo de combinações varridas por par
 max_iterations = 3
 
 [llm]
-provider = "google"
-model = "definir-na-etapa-5"
-temperature = 0
+# Dois vendors independentes (portfólio de propostas). A resposta do LLM é só uma PROPOSTA:
+# quem decide é o verificador. Chaves em variáveis de ambiente (não grave no repositório).
+providers = ["gemini", "claude"]
+timeout_s = 120
+dynamic_timeout_s = 30
+
+[llm.gemini]
+model = "gemini-3.6-flash"        # ajuste para o modelo Gemini que você tem acesso
+key_env = "GEMINI_API_KEY"
+
+[llm.claude]
+model = "claude-sonnet-5-5"
+key_env = "ANTHROPIC_API_KEY"
+
+[loop]
+base_timeout_s = 10         # tentativa do auditor comum no laço original antes de chamar o LLM
+obligation_timeout_s = 120  # cada obrigação INIT/STEP/TERM do laço
+budget_s = 300              # teto de tempo (LLM + obrigações) por par; passado dele, desiste do par

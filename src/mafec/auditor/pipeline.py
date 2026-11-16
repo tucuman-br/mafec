@@ -28,8 +28,11 @@ from mafec.types import CheckResult, EsbmcRun, Status, Verdict
 
 
 class _Ctx:
-    def __init__(self, pair: Pair, cfg: Config, k: int):
+    def __init__(self, pair: Pair, cfg: Config, k: int, orig: Pair | None = None, c1: bool = True,
+                 extra: dict | None = None):
         self.pair, self.cfg, self.k = pair, cfg, k
+        self.orig = orig or pair          # programas ORIGINAIS: região nativa e replay usam estes
+        self.c1_on, self.extra = c1, extra or {}
         self.src_a = pair.a_path.read_text(encoding="utf-8")
         self.src_b = pair.b_path.read_text(encoding="utf-8")
         self.work = Path(cfg.work_dir) / pair.id
@@ -97,11 +100,11 @@ def _ub_phase(ctx: _Ctx):
         fallback, seen = None, set()
         for run in (ua, ub):
             w = R.plain(run.counterexample)
-            for fixed, expr in R.candidates(pair, w):
+            for fixed, expr in R.candidates(ctx.orig, w):
                 if expr in seen or expr in ctx.verified:
                     continue
                 seen.add(expr)
-                rc = R.verify_region(pair, cfg, fixed, expr, w)
+                rc = R.verify_region(ctx.orig, cfg, fixed, expr, w)
                 ctx.note("região", rc.status, f"{expr} | {rc.detail}")
                 if rc.status == "divergence":
                     ce = {R.IN_PREFIX + k: v for k, v in rc.witness.items()}
@@ -168,9 +171,12 @@ def _vacuity(ctx: _Ctx, excl: list[str]) -> tuple[bool, bool]:
     return True, False
 
 
-def audit_pair(pair: Pair, cfg: Config, unwind: int | None = None) -> CheckResult:
+def audit_pair(pair: Pair, cfg: Config, unwind: int | None = None, *, orig: Pair | None = None,
+               c1: bool = True, extra: dict | None = None) -> CheckResult:
+    """orig/c1/extra: usados pela prova de laço (auditor/loopproof.py), em que `pair` é o programa
+    resumido (A') e `orig` o par original."""
     k = unwind or pair.unwind or cfg.unwind
-    ctx = _Ctx(pair, cfg, k)
+    ctx = _Ctx(pair, cfg, k, orig, c1, extra)
     try:
         return _audit(ctx)
     except (MiterError, R.GuardViolation) as e:
@@ -180,7 +186,7 @@ def audit_pair(pair: Pair, cfg: Config, unwind: int | None = None) -> CheckResul
 
 def _audit(ctx: _Ctx) -> CheckResult:
     pair, cfg = ctx.pair, ctx.cfg
-    if cfg.c1_enabled:
+    if cfg.c1_enabled and ctx.c1_on:
         ok, finds, metrics = check_pair_c1(pair, cfg)
         for f in finds:
             ctx.note(f"C1 {f.code}", "REJEITA" if f.level == "reject" else "dica (classe C)",
@@ -208,7 +214,8 @@ def _audit(ctx: _Ctx) -> CheckResult:
         else:
             res = _np(ctx, f"equiv: {eq.error or eq.status.value} (k={ctx.k})")
 
-    ev = Evidence(solver=res.verdict)
+    ev = Evidence(solver=res.verdict, loop_proof=ctx.extra.get("loop_proof"),
+                  loop_dynamic=ctx.extra.get("loop_dynamic", "n/a"))
     if res.verdict is Verdict.EQUIVALENT:
         try:
             R.soundness_guard(pair.spec.domain, ctx.spec(excl).domain, ctx.verified)
@@ -219,8 +226,11 @@ def _audit(ctx: _Ctx) -> CheckResult:
         ev.vacuity = ok
         if ok is not False:
             ev.second_solver = _second_solver(ctx, excl, covered)
+            ls = ctx.extra.get("loop_second")
+            if ls == "disagree" or (ls == "unavailable" and ev.second_solver == "agree"):
+                ev.second_solver = ls            # obrigações do laço sem 2º solver rebaixam para B
     elif res.verdict is Verdict.NOT_EQUIVALENT:
-        rep = replay_counterexample(pair, cfg, res)
+        rep = replay_counterexample(ctx.orig, cfg, res)
         res = replace(res, replay=rep)
         ev.replay = rep.outcome
         ctx.note("C2 replay", rep.outcome.value, rep.detail)

@@ -9,7 +9,7 @@ from mafec.config import ROOT, load_config
 from mafec.pairs import list_pairs
 
 CFG = load_config()
-PAIRS = list_pairs(ROOT / "benchmarks" / "pairs")
+PAIRS = [p for p in list_pairs(ROOT / "benchmarks" / "pairs") if not p.loop_proof]
 MUTANTS = list_pairs(ROOT / "benchmarks" / "mutants") if (ROOT / "benchmarks" / "mutants").exists() else []
 MUTANTS = [m for m in MUTANTS if m.expected]
 HAS_ESBMC = os.path.exists(CFG.esbmc) or shutil.which(CFG.esbmc)

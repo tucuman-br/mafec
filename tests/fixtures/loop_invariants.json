@@ -1,0 +1,6 @@
+{
+  "pair_019": {"invariant": "i >= 1 && i <= n + 1 && 2*s == (i-1)*i", "variant": "n + 1 - i"},
+  "pair_020": {"invariant": "i >= 1 && i <= n + 1 && 2*s == (i-1)*i", "variant": "n + 1 - i"},
+  "pair_021": {"invariant": "i >= 0 && i <= n && s == i*i", "variant": "n - i"},
+  "pair_022": {"invariant": "n >= 0 && n <= n__in && 2*s + n*(n+1) == n__in*(n__in+1)", "variant": "n"}
+}

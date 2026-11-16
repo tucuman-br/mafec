@@ -1,0 +1,17 @@
+$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_022/loopproof/0_claude/obl_STEP.c --unwind 2 --z3 --timeout 120s --overflow-check --ub-shift-check
+
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing /home/wesley/caicsc/mafec/var/tmp/pair_022/loopproof/0_claude/obl_STEP.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.188s
+GOTO program processing time: 0.001s
+Starting Bounded Model Checking
+Symex completed in: 0.001s (40 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 13 assignments)
+Generated 16 VCC(s), 15 remaining after simplification (27 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Z3 v4.13.3
+ERROR: Timed out

@@ -1,0 +1,22 @@
+{
+  "id": "pair_020",
+  "source_hash": "4958f9e752fa9edd",
+  "status": "exhaustive",
+  "label": "not_equivalent",
+  "domain_touches_range_edge": false,
+  "scanned": 46351,
+  "in_domain": 46341,
+  "ub_a": 0,
+  "ub_b": 0,
+  "ub_both": 0,
+  "ub_mismatch": 0,
+  "output_mismatch": 46340,
+  "witnesses": [
+    "out n=1 A=1 B=0",
+    "out n=2 A=3 B=1",
+    "out n=3 A=6 B=3"
+  ],
+  "compiler": "clang",
+  "ub_detection": "ubsan-trap",
+  "elapsed_s": 1.52
+}

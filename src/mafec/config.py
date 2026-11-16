@@ -33,8 +33,18 @@ class Config:
     sandbox_mode: str = "off"
     sandbox_esbmc: bool = False
     profiles: list[str] = field(default_factory=lambda: ["ubsan"])
+    # LLM (Etapa 5)
+    llm_providers: list[str] = field(default_factory=lambda: ["gemini", "claude"])
+    llm_models: dict[str, str] = field(default_factory=lambda: {"gemini": "gemini-2.5-pro", "claude": "claude-sonnet-5-5"})
+    llm_key_env: dict[str, str] = field(default_factory=lambda: {"gemini": "GEMINI_API_KEY", "claude": "ANTHROPIC_API_KEY"})
+    llm_timeout_s: int = 120
+    loop_dynamic_timeout_s: int = 30
+    loop_budget_s: int = 300
+    loop_base_timeout_s: int = 10          # auditor comum no laço original (só tenta; k pequeno raramente fecha)
+    loop_obligation_timeout_s: int = 120   # cada obrigação INIT/STEP/TERM (aritmética não linear é pesada)
     work_dir: Path = ROOT / "var" / "tmp"
     log_dir: Path = ROOT / "var" / "logs"
+    llm_dir: Path = ROOT / "var" / "llm"
 
 
 def load_config(path: Path | None = None) -> Config:
@@ -62,6 +72,19 @@ def load_config(path: Path | None = None) -> Config:
         sb = data.get("sandbox", {})
         cfg.sandbox_mode = str(sb.get("mode", cfg.sandbox_mode))
         cfg.sandbox_esbmc = bool(sb.get("esbmc", cfg.sandbox_esbmc))
+    ll = data.get("llm", {}) if path.exists() else {}
+    if ll:
+        cfg.llm_providers = list(ll.get("providers", cfg.llm_providers))
+        cfg.llm_timeout_s = int(ll.get("timeout_s", cfg.llm_timeout_s))
+        cfg.loop_dynamic_timeout_s = int(ll.get("dynamic_timeout_s", cfg.loop_dynamic_timeout_s))
+        for name in ("gemini", "claude"):
+            sec = ll.get(name, {})
+            cfg.llm_models[name] = sec.get("model", cfg.llm_models[name])
+            cfg.llm_key_env[name] = sec.get("key_env", cfg.llm_key_env[name])
+    lp = data.get("loop", {}) if path.exists() else {}
+    cfg.loop_budget_s = int(lp.get("budget_s", cfg.loop_budget_s))
+    cfg.loop_base_timeout_s = int(lp.get("base_timeout_s", cfg.loop_base_timeout_s))
+    cfg.loop_obligation_timeout_s = int(lp.get("obligation_timeout_s", cfg.loop_obligation_timeout_s))
     ppath = path.parent / "policy.toml"
     if ppath.exists():
         pol = tomllib.loads(ppath.read_text(encoding="utf-8")).get("policy", {})

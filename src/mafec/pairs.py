@@ -6,6 +6,7 @@ Campos de meta.json:
   a8_expected   comportamento conhecido do A8 quando difere da verdade (ex.: UB nos dois)
   enum_ranges   {param: [lo, hi]} ou {param: [[lo, hi], ...]} (vários intervalos = amostrada) para a enumeração exaustiva (obrigatório para tipos de 32 bits ou mais)
   category      rótulos livres (ex.: ["ub_asymmetry", "shift"])
+  loop_proof    true = o par exige invariante de laço (testado por `mafec bench-loops`)
 """
 from __future__ import annotations
 
@@ -34,6 +35,7 @@ class Pair:
     a8_expected: str | None = None
     enum_ranges: dict[str, list[tuple[int, int]]] = field(default_factory=dict)
     category: list[str] = field(default_factory=list)
+    loop_proof: bool = False      # só fecha com invariante de laço (Etapa 5); fora do bench A8/audit comum
 
     @property
     def bench_expected(self) -> str | None:
@@ -68,7 +70,7 @@ def load_pair(d: Path) -> Pair:
                 expected=meta.get("expected"), unwind=meta.get("unwind"), basis=meta.get("basis", ""),
                 notes=meta.get("notes", ""), a8_expected=meta.get("a8_expected"),
                 enum_ranges={k: _intervals(v) for k, v in meta.get("enum_ranges", {}).items()},
-                category=list(meta.get("category", [])))
+                category=list(meta.get("category", [])), loop_proof=bool(meta.get("loop_proof", False)))
 
 
 def list_pairs(root: Path) -> list[Pair]:

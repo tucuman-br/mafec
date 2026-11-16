@@ -9,7 +9,7 @@ from mafec.config import ROOT, load_config
 from mafec.pairs import list_pairs
 
 CFG = load_config()
-PAIRS = list_pairs(ROOT / "benchmarks" / "pairs")
+PAIRS = [p for p in list_pairs(ROOT / "benchmarks" / "pairs") if not p.loop_proof]
 HAS_ESBMC = os.path.exists(CFG.esbmc) or shutil.which(CFG.esbmc)
 pytestmark = pytest.mark.skipif(not HAS_ESBMC, reason="ESBMC não encontrado")
 

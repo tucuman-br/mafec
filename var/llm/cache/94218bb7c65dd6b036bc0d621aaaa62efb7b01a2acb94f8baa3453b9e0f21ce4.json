@@ -1,0 +1,1 @@
+{"text": "{\"invariant\": \"n__in >= 0 && n__in <= 46340 && n == n__in && i >= 0 && i <= n && s == i * i\", \"variant\": \"n - i\"}"}

@@ -2,6 +2,7 @@
 
 Regras de veto (a política só pode REBAIXAR um veredito do solver, nunca promovê-lo sem prova):
   V-C1       verificação estrutural rejeitou o código (asm, global, #ifdef, contrato...) -> not_proven (T1, T3, T9)
+  V-LOOP     execução nativa contradiz a invariante/variante do laço       -> not_proven (T1, T6)
   V-GUARDA   o domínio usado não é D mais regiões verificadas             -> not_proven   (T4)
   V-REGIAO   região de exclusão sem verificação exaustiva                 -> not_proven   (T4, T2)
   V-REPLAY   NOT_EQUIVALENT sem reprodução em execução concreta           -> not_proven   (T5, D7)
@@ -26,6 +27,8 @@ class Evidence:
     regions_verified: bool = True
     guard_ok: bool = True
     c1_ok: bool = True
+    loop_proof: bool | None = None               # True = o laço foi resumido por invariante verificada
+    loop_dynamic: str = "n/a"                    # ok | fail | inconclusive | n/a (execução nativa da invariante)
     hints_c: list[str] = field(default_factory=list)   # heurísticas (classe C): só informam
 
 
@@ -55,10 +58,14 @@ def decide(ev: Evidence, *, require_second_solver_for_a: bool = True,
             return Decision(Verdict.NOT_EQUIVALENT, Confidence.A, "divergência reproduzida em execução concreta", [])
         return veto("V-REPLAY", f"divergência não confirmada por execução ({ev.replay.value if ev.replay else 'sem replay'})")
     # EQUIVALENT
+    if ev.loop_dynamic == "fail":
+        return veto("V-LOOP", "a execução nativa viola a invariante ou a variante do laço")
     if ev.vacuity is False or (ev.vacuity is None and require_vacuity):
         return veto("V-VACUO", "testes de vacuidade falharam ou não rodaram")
     if ev.second_solver == "disagree":
         return veto("V-SOLVER2", "o segundo solver discorda do primeiro")
+    if ev.loop_dynamic == "inconclusive":
+        return Decision(Verdict.EQUIVALENT, Confidence.B, "laço: execução nativa inconclusiva (poucas amostras): classe B", [])
     if ev.second_solver == "agree":
         return Decision(Verdict.EQUIVALENT, Confidence.A, "dois solvers concordam; vacuidade ok", [])
     if require_second_solver_for_a:

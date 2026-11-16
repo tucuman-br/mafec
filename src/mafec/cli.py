@@ -174,7 +174,7 @@ def bench(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
     ok = total = false_eq = n_div = 0
     cls_eq: list[str] = []
     typer.echo(f"{'par':<14}{'esperado':<16}{'obtido':<16}{'classe':<8}{'ok':<5}{'tempo':>7}  motivo")
-    for p in list_pairs(root):
+    for p in (q for q in list_pairs(root) if not q.loop_proof):
         res = _run(p, cfg, unwind, replay, audit)
         t = sum(r.elapsed_s for r in res.runs)
         exp = p.expected if audit else p.bench_expected
@@ -194,3 +194,90 @@ def bench(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
                    "(B = um solver só; meta: todos A)")
     typer.echo(f"\n{ok}/{total} conforme o esperado")
     typer.echo(f"falsa equivalência: {false_eq}/{n_div} pares divergentes declarados equivalentes (meta: 0)")
+
+
+def _loop_clients(cfg, pair, oracle: Optional[Path], providers: Optional[str]):
+    import json
+    from mafec.llm.client import FakeClient, make_clients
+    if oracle:
+        data = json.loads(oracle.read_text(encoding="utf-8"))
+        if pair.id not in data:
+            return []
+        return [FakeClient([json.dumps(data[pair.id])], provider="oracle", model="oraculo")]
+    if providers:
+        cfg.llm_providers = [x.strip() for x in providers.split(",") if x.strip()]
+    return make_clients(cfg)
+
+
+@app.command()
+def loopcheck(pair_dir: Path = typer.Argument(...),
+              oracle: Optional[Path] = typer.Option(None, help="JSON {par: {invariant, variant}}: sem LLM (valida o verificador)"),
+              providers: Optional[str] = typer.Option(None, help="ex.: gemini,claude")) -> None:
+    """Auditor + prova de laço por invariante (LLM propõe, ESBMC decide)."""
+    from mafec.auditor import loopproof
+    from mafec.auditor.loopproof import loop_audit
+    from mafec.pairs import load_pair
+    import time as _time
+    loopproof.progress = lambda m: typer.echo(_time.strftime('%H:%M:%S ') + m, err=True)
+    cfg = load_config()
+    _ensure_flags(cfg)
+    pair = load_pair(pair_dir)
+    out = loop_audit(pair, cfg, _loop_clients(cfg, pair, oracle, providers))
+    res = out.result
+    typer.echo(f"par:       {pair.id}")
+    typer.echo(f"veredito:  {res.verdict.value}" + (f"  (classe {res.confidence.value})" if res.confidence else ""))
+    typer.echo(f"motivo:    {res.reason}")
+    for c in res.checks:
+        typer.echo(f"  ({c['check']}) {c['result']} {c['detail']}")
+    for e in out.proposals:
+        typer.echo(f"  proposta {e}")
+
+
+@app.command("bench-loops")
+def bench_loops(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
+                oracle: Optional[Path] = typer.Option(None), providers: Optional[str] = typer.Option(None)) -> None:
+    """Pares que exigem invariante de laço: verdade x auditor com prova de laço."""
+    from mafec.auditor import loopproof
+    from mafec.auditor.loopproof import loop_audit
+    from mafec.pairs import list_pairs
+    import time as _time
+    loopproof.progress = lambda m: typer.echo(_time.strftime('%H:%M:%S ') + m, err=True)
+    cfg = load_config()
+    _ensure_flags(cfg)
+    ok = total = false_eq = n_div = 0
+    times: list[float] = []
+    typer.echo(f"{'par':<10}{'esperado':<16}{'obtido':<16}{'classe':<8}{'ok':<5}{'tempo':>7}  quem provou / motivo")
+    for p in (q for q in list_pairs(root) if q.loop_proof):
+        import time
+        t0 = time.monotonic()
+        out = loop_audit(p, cfg, _loop_clients(cfg, p, oracle, providers))
+        res = out.result
+        good = res.verdict.value == p.expected
+        total += 1
+        ok += good
+        if p.expected == "not_equivalent":
+            n_div += 1
+            false_eq += res.verdict.value == "equivalent"
+        times.append(time.monotonic() - t0)
+        cl = res.confidence.value if res.confidence else "-"
+        typer.echo(f"{p.id:<10}{str(p.expected):<16}{res.verdict.value:<16}{cl:<8}{'sim' if good else 'NÃO':<5}"
+                   f"{time.monotonic() - t0:>6.1f}s  {res.reason[:70]}")
+    typer.echo(f"\ntempo total dentro do laço: {sum(times):.0f}s")
+    typer.echo(f"\n{ok}/{total} conforme o esperado")
+    typer.echo(f"falsa equivalência: {false_eq}/{n_div} (meta: 0)")
+
+
+@app.command("llm-check")
+def llm_check() -> None:
+    """Chamada mínima a cada provedor configurado (confere chave, modelo e rede)."""
+    from mafec.llm.client import LLMError, make_clients
+    cfg = load_config()
+    bad = 0
+    for cl in make_clients(cfg):
+        try:
+            r = cl.inner.complete("Responda só com JSON.", 'Devolva {"ok": true}')
+            typer.echo(f"OK     {cl.provider} ({cl.model}) {r.elapsed_s:.1f}s: {r.text.strip()[:60]!r}")
+        except LLMError as e:
+            bad += 1
+            typer.echo(f"FALHOU {cl.provider} ({cl.model}): {e}")
+    raise typer.Exit(0 if not bad else 2)
