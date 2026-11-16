@@ -1,0 +1,17 @@
+pyproject.toml
+src/mafec/__init__.py
+src/mafec/cli.py
+src/mafec.egg-info/PKG-INFO
+src/mafec.egg-info/SOURCES.txt
+src/mafec.egg-info/dependency_links.txt
+src/mafec.egg-info/entry_points.txt
+src/mafec.egg-info/requires.txt
+src/mafec.egg-info/top_level.txt
+src/mafec/agents/__init__.py
+src/mafec/auditor/__init__.py
+src/mafec/baselines/__init__.py
+src/mafec/encoder/__init__.py
+src/mafec/ir/__init__.py
+src/mafec/llm/__init__.py
+src/mafec/replay/__init__.py
+src/mafec/solvers/__init__.py

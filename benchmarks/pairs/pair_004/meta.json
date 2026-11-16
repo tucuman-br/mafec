@@ -1,0 +1,6 @@
+{
+  "id": "pair_004", "function": "f", "return": "int",
+  "params": [{"name": "x", "type": "int"}],
+  "expected": "not_equivalent", "basis": "UB",
+  "notes": "Só A tem UB (x = INT_MAX, overflow com sinal). Testa a regra de assimetria de UB."
+}

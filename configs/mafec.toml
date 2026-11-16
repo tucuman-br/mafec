@@ -1,0 +1,23 @@
+[paths]
+esbmc = "/usr/local/bin/esbmc"
+
+[solver]
+primary = "z3"          # vira a flag --z3
+secondary = "bitwuzla"  # vira --bitwuzla (Etapa 4)
+timeout_s = 60
+unwind = 8
+
+[esbmc.flags]
+# Consulta de equivalência: só a nossa asserção; desliga as checagens embutidas que são padrão.
+equiv = ["--no-bounds-check", "--no-pointer-check", "--no-div-by-zero-check"]
+# Consulta de UB (cada programa isolado). No ESBMC 8.6.0 bounds, pointer e div-by-zero
+# já são padrão; overflow com sinal e shift precisam ser ligados.
+ub = ["--overflow-check", "--ub-shift-check"]
+
+[policy]
+max_iterations = 3
+
+[llm]
+provider = "google"
+model = "definir-na-etapa-5"
+temperature = 0

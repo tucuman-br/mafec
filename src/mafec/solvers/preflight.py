@@ -1,0 +1,25 @@
+"""Pré-checagem: confirma que o ESBMC instalado aceita as flags da configuração."""
+from __future__ import annotations
+
+from pathlib import Path
+
+from mafec.config import Config
+from mafec.solvers.esbmc_runner import EsbmcConfigError, run_esbmc
+from mafec.types import Status
+
+
+def preflight(cfg: Config) -> list[tuple[str, bool, str]]:
+    work = Path(cfg.work_dir) / "preflight"
+    work.mkdir(parents=True, exist_ok=True)
+    src = work / "trivial.c"
+    src.write_text("int main(void) { return 0; }\n", encoding="utf-8")
+    out: list[tuple[str, bool, str]] = []
+    for name, flags in (("equiv", cfg.flags_equiv), ("ub", cfg.flags_ub)):
+        try:
+            run = run_esbmc(cfg, src, flags, 2, f"preflight_{name}", "preflight")
+        except EsbmcConfigError as e:
+            out.append((name, False, str(e)))
+            continue
+        ok = run.status is Status.UNSAT
+        out.append((name, ok, "" if ok else (run.error or run.status.value)))
+    return out

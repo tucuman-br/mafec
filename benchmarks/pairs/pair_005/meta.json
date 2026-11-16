@@ -1,0 +1,7 @@
+{
+  "id": "pair_005", "function": "f", "return": "int",
+  "params": [{"name": "n", "type": "int"}],
+  "domain": ["n >= 0", "n <= 10"], "unwind": 12,
+  "expected": "equivalent", "basis": "enumeração exaustiva do domínio",
+  "notes": "Com k=8 o resultado deve ser not_proven (limite de desenrolamento insuficiente). Com k=12, equivalent."
+}

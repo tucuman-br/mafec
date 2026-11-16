@@ -1,0 +1,10 @@
+z3-solver
+pydantic>=2
+typer
+libclang
+
+[dev]
+pytest
+
+[llm]
+google-genai

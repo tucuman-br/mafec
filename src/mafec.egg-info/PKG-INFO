@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: mafec
+Version: 0.1.0
+Summary: MAFEC: Multi-Agent Formal Equivalence Checking
+Requires-Python: >=3.10
+Requires-Dist: z3-solver
+Requires-Dist: pydantic>=2
+Requires-Dist: typer
+Requires-Dist: libclang
+Provides-Extra: llm
+Requires-Dist: google-genai; extra == "llm"
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"

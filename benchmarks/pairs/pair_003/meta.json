@@ -1,0 +1,7 @@
+{
+  "id": "pair_003", "function": "f", "return": "int",
+  "params": [{"name": "x", "type": "int"}],
+  "domain": ["x >= 0", "x <= 100"],
+  "expected": "not_equivalent", "basis": "construído",
+  "notes": "Diferem para x ímpar (x = 1 dá 0 e 1). Contraexemplo esperado."
+}

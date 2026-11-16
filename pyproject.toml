@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mafec"
+version = "0.1.0"
+description = "MAFEC: Multi-Agent Formal Equivalence Checking"
+requires-python = ">=3.10"
+dependencies = ["z3-solver", "pydantic>=2", "typer", "libclang"]
+
+[project.optional-dependencies]
+llm = ["google-genai"]
+dev = ["pytest"]
+
+[project.scripts]
+mafec = "mafec.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
