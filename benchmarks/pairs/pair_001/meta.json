@@ -1,7 +1,27 @@
 {
-  "id": "pair_001", "function": "f", "return": "int",
-  "params": [{"name": "x", "type": "int"}],
-  "domain": ["x >= -1000", "x <= 1000"],
-  "expected": "equivalent", "basis": "prova algébrica",
-  "notes": "Equivalentes em D e sem UB em D. Fora de D ambos têm UB (overflow com sinal), por isso o domínio é declarado."
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "x",
+      "type": "int"
+    }
+  ],
+  "domain": [
+    "x >= -1000",
+    "x <= 1000"
+  ],
+  "expected": "equivalent",
+  "basis": "prova algébrica",
+  "enum_ranges": {
+    "x": [
+      -1100,
+      1100
+    ]
+  },
+  "category": [
+    "aritmética"
+  ],
+  "notes": "Equivalentes em D e sem UB em D.",
+  "id": "pair_001"
 }

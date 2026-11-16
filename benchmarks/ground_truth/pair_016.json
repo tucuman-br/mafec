@@ -1,0 +1,18 @@
+{
+  "id": "pair_016",
+  "source_hash": "c01cf86bac464ae7",
+  "status": "exhaustive",
+  "label": "equivalent",
+  "domain_touches_range_edge": true,
+  "scanned": 65536,
+  "in_domain": 65536,
+  "ub_a": 0,
+  "ub_b": 0,
+  "ub_both": 0,
+  "ub_mismatch": 0,
+  "output_mismatch": 0,
+  "witnesses": [],
+  "compiler": "clang",
+  "ub_detection": "ubsan-trap",
+  "elapsed_s": 0.0
+}

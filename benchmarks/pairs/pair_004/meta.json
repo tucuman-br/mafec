@@ -1,6 +1,29 @@
 {
-  "id": "pair_004", "function": "f", "return": "int",
-  "params": [{"name": "x", "type": "int"}],
-  "expected": "not_equivalent", "basis": "UB",
-  "notes": "Só A tem UB (x = INT_MAX, overflow com sinal). Testa a regra de assimetria de UB."
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "x",
+      "type": "int"
+    }
+  ],
+  "expected": "not_equivalent",
+  "basis": "UB",
+  "enum_ranges": {
+    "x": [
+      [
+        -5,
+        5
+      ],
+      [
+        2147483642,
+        2147483647
+      ]
+    ]
+  },
+  "category": [
+    "ub_assimetria"
+  ],
+  "notes": "Só A tem UB (x = INT_MAX). Enumeração amostrada em dois intervalos (inclui a borda INT_MAX): divergência vale como testemunha.",
+  "id": "pair_004"
 }

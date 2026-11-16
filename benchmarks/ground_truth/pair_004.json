@@ -1,0 +1,20 @@
+{
+  "id": "pair_004",
+  "source_hash": "ffd8909753d7be95",
+  "status": "sampled",
+  "label": "not_equivalent",
+  "domain_touches_range_edge": true,
+  "scanned": 17,
+  "in_domain": 17,
+  "ub_a": 1,
+  "ub_b": 0,
+  "ub_both": 0,
+  "ub_mismatch": 1,
+  "output_mismatch": 0,
+  "witnesses": [
+    "ub x=2147483647 A=UB B=ok"
+  ],
+  "compiler": "clang",
+  "ub_detection": "ubsan-trap",
+  "elapsed_s": 0.0
+}

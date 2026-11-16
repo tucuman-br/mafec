@@ -1,0 +1,18 @@
+{
+  "id": "pair_017",
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "x",
+      "type": "short"
+    }
+  ],
+  "expected": "not_equivalent",
+  "basis": "enumeração exaustiva",
+  "category": [
+    "conversão",
+    "16bit"
+  ],
+  "notes": "Conversão para short (definida pela implementação) faz 32767 + 1 virar -32768; não é UB."
+}

@@ -1,7 +1,36 @@
 {
-  "id": "pair_006", "function": "f", "return": "int",
-  "params": [{"name": "x", "type": "int"}, {"name": "y", "type": "int"}],
-  "domain": ["x >= 0", "x <= 100", "y >= 0", "y <= 100"],
-  "expected": "not_equivalent", "basis": "construído",
-  "notes": "Diferem para x e y ímpares (x = 1, y = 1 dá 1 e 0). Testa contraexemplo com duas entradas."
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "x",
+      "type": "int"
+    },
+    {
+      "name": "y",
+      "type": "int"
+    }
+  ],
+  "domain": [
+    "x >= 0",
+    "x <= 100",
+    "y >= 0",
+    "y <= 100"
+  ],
+  "expected": "not_equivalent",
+  "basis": "construído",
+  "enum_ranges": {
+    "x": [
+      -3,
+      105
+    ],
+    "y": [
+      -3,
+      105
+    ]
+  },
+  "category": [
+    "arredondamento"
+  ],
+  "id": "pair_006"
 }

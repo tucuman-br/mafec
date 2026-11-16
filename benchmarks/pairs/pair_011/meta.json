@@ -1,0 +1,23 @@
+{
+  "id": "pair_011",
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "x",
+      "type": "signed char"
+    },
+    {
+      "name": "y",
+      "type": "signed char"
+    }
+  ],
+  "expected": "equivalent",
+  "basis": "enumeração exaustiva",
+  "category": [
+    "ub_ambos",
+    "divisão"
+  ],
+  "notes": "UB nos dois no mesmo conjunto de entradas (y == 0): equivalentes pela Eq. (1). O A8 responde not_proven (limitação D2, resolvida na Etapa 4).",
+  "a8_expected": "not_proven"
+}

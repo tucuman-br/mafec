@@ -17,7 +17,15 @@ pytestmark = pytest.mark.skipif(not HAS_ESBMC, reason="ESBMC não encontrado")
 @pytest.mark.parametrize("pair", PAIRS, ids=[p.id for p in PAIRS])
 def test_pair_matches_expected(pair):
     res = check_pair(pair, CFG)
-    assert res.verdict.value == pair.expected, f"{res.reason} | logs: {[r.log_path for r in res.runs]}"
+    assert res.verdict.value == pair.bench_expected, f"{res.reason} | logs: {[r.log_path for r in res.runs]}"
+
+
+@pytest.mark.parametrize("pair", PAIRS, ids=[p.id for p in PAIRS])
+def test_never_false_equivalence(pair):
+    """Métrica principal da proposta: divergência real nunca pode virar 'equivalent'."""
+    if pair.expected != "not_equivalent":
+        pytest.skip("par equivalente")
+    assert check_pair(pair, CFG).verdict.value != "equivalent"
 
 
 def test_pair_005_small_k_is_not_proven():

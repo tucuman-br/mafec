@@ -41,7 +41,7 @@ def version() -> None:
 
 @app.command()
 def preflight() -> None:
-    """Confere se o ESBMC aceita as flags e se o replay (gcc + UBSan) funciona."""
+    """Confere se o ESBMC aceita as flags e se o replay (compiladores + UBSan) funciona."""
     from mafec.solvers.preflight import preflight as run
     cfg = load_config()
     ok_all = True
@@ -75,23 +75,96 @@ def check(pair_dir: Path = typer.Argument(..., help="pasta com a.c, b.c e meta.j
         typer.echo(f"  [{r.query}] {r.status.value} em {r.elapsed_s:.1f}s  log: {r.log_path}")
 
 
+@app.command("truth-all")
+def truth_all(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
+              force: bool = typer.Option(False, help="recalcula mesmo se a verdade estiver em dia")) -> None:
+    """Enumeração exaustiva (verdade-terreno) de cada par; grava em benchmarks/ground_truth/."""
+    from mafec.groundtruth.enumerate import TruthError, load_truth, run_truth
+    from mafec.pairs import list_pairs
+    cfg = load_config()
+    typer.echo(f"{'par':<14}{'rótulo':<16}{'tipo':<12}{'entradas':>12}  {'ub A/B/ambos':<16}{'saída≠':>8}  tempo")
+    for p in list_pairs(root):
+        t = load_truth(p)
+        if t and t.get("source_hash") == p.source_hash() and not force:
+            r, cached = t, " (em dia)"
+        else:
+            try:
+                r, cached = run_truth(p, cfg), ""
+            except TruthError as e:
+                typer.echo(f"{p.id:<14}ERRO: {e}")
+                continue
+        typer.echo(f"{p.id:<14}{r['label']:<16}{r['status']:<12}{r['in_domain']:>12}  "
+                   f"{r['ub_a']}/{r['ub_b']}/{r['ub_both']:<10}{r['output_mismatch']:>8}  {r['elapsed_s']}s{cached}")
+
+
+@app.command("verify-labels")
+def verify_labels(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs")) -> None:
+    """Confere se o 'expected' de cada par bate com a enumeração (sai com erro se não)."""
+    from mafec.groundtruth.enumerate import check_label
+    from mafec.pairs import list_pairs
+    bad = 0
+    for p in list_pairs(root):
+        st, msg = check_label(p)
+        bad += st != "ok"
+        typer.echo(f"{p.id:<14}{st:<14}{msg}")
+    typer.echo(f"\n{'TODOS OS RÓTULOS CONFEREM' if not bad else f'{bad} par(es) com problema'}")
+    raise typer.Exit(0 if not bad else 1)
+
+
+@app.command()
+def mutate(pair_dir: Path = typer.Argument(...), limit: int = typer.Option(12, help="máx. de mutantes"),
+           out: Path = typer.Option(ROOT / "benchmarks" / "mutants")) -> None:
+    """Gera mutantes de B (uma troca de operador/constante) como novos pares; rode truth-all neles."""
+    from mafec.benchmark.mutate import write_mutants
+    from mafec.pairs import load_pair
+    made = write_mutants(load_pair(pair_dir), out, limit)
+    typer.echo(f"{len(made)} mutantes em {out}")
+    typer.echo(f"próximo: mafec truth-all {out}   e depois   mafec label-mutants {out}")
+
+
+@app.command("label-mutants")
+def label_mutants(root: Path = typer.Argument(ROOT / "benchmarks" / "mutants")) -> None:
+    """Grava em meta.json o rótulo 'expected' dos mutantes a partir da enumeração (só exaustiva)."""
+    import json
+    from mafec.groundtruth.enumerate import load_truth
+    from mafec.pairs import list_pairs
+    for p in list_pairs(root):
+        t = load_truth(p)
+        meta_p = p.dir / "meta.json"
+        if not t or t.get("source_hash") != p.source_hash():
+            typer.echo(f"{p.id:<20}sem verdade em dia (rode truth-all)")
+            continue
+        if t["label"] == "unknown":
+            typer.echo(f"{p.id:<20}parcial: descartado do benchmark")
+            continue
+        meta = json.loads(meta_p.read_text(encoding="utf-8"))
+        meta["expected"] = t["label"]
+        meta_p.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        typer.echo(f"{p.id:<20}{t['label']}")
+
+
 @app.command()
 def bench(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
           unwind: Optional[int] = typer.Option(None, help="força k para todos os pares"),
           replay: bool = typer.Option(True, "--replay/--no-replay")) -> None:
-    """Roda A8 (+ C2) em todos os pares e compara com o esperado."""
+    """Roda A8 (+ C2) em todos os pares. Mede também a taxa de falsa equivalência."""
     from mafec.pairs import list_pairs
     cfg = load_config()
     _ensure_flags(cfg)
-    ok = total = 0
-    typer.echo(f"{'par':<10}{'esperado':<16}{'obtido':<16}{'classe':<8}{'ok':<5}{'tempo':>7}  motivo")
+    ok = total = false_eq = n_div = 0
+    typer.echo(f"{'par':<14}{'esperado':<16}{'obtido':<16}{'classe':<8}{'ok':<5}{'tempo':>7}  motivo")
     for p in list_pairs(root):
         res = _run(p, cfg, unwind, replay)
         t = sum(r.elapsed_s for r in res.runs)
-        good = p.expected is not None and res.verdict.value == p.expected
-        total += p.expected is not None
+        exp = p.bench_expected
+        good = exp is not None and res.verdict.value == exp
+        total += exp is not None
         ok += good
+        if p.expected == "not_equivalent":
+            n_div += 1
+            false_eq += res.verdict.value == "equivalent"
         cl = res.confidence.value if res.confidence else "-"
-        typer.echo(f"{p.id:<10}{str(p.expected):<16}{res.verdict.value:<16}{cl:<8}"
-                   f"{'sim' if good else 'NÃO':<5}{t:>6.1f}s  {res.reason[:60]}")
+        typer.echo(f"{p.id:<14}{str(exp):<16}{res.verdict.value:<16}{cl:<8}"
+                   f"{'sim' if good else 'NÃO':<5}{t:>6.1f}s  {res.reason[:56]}")
     typer.echo(f"\n{ok}/{total} conforme o esperado")
+    typer.echo(f"falsa equivalência: {false_eq}/{n_div} pares divergentes declarados equivalentes (meta: 0)")

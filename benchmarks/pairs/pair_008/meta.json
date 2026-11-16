@@ -1,0 +1,22 @@
+{
+  "id": "pair_008",
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "x",
+      "type": "unsigned char"
+    },
+    {
+      "name": "y",
+      "type": "unsigned char"
+    }
+  ],
+  "expected": "equivalent",
+  "basis": "enumeração exaustiva",
+  "category": [
+    "saturação",
+    "8bit"
+  ],
+  "notes": "Soma saturada; 65536 combinações."
+}

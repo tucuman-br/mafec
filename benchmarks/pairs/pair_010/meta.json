@@ -1,0 +1,22 @@
+{
+  "id": "pair_010",
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "x",
+      "type": "signed char"
+    },
+    {
+      "name": "y",
+      "type": "signed char"
+    }
+  ],
+  "expected": "not_equivalent",
+  "basis": "enumeração exaustiva",
+  "category": [
+    "ub_assimetria",
+    "divisão"
+  ],
+  "notes": "Só B tem UB (divisão por zero com y == 0)."
+}

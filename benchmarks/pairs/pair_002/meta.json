@@ -1,6 +1,23 @@
 {
-  "id": "pair_002", "function": "f", "return": "unsigned int",
-  "params": [{"name": "x", "type": "unsigned int"}],
-  "expected": "equivalent", "basis": "prova algébrica",
-  "notes": "Estouro sem sinal é definido em C (módulo 2^32), logo não é UB. Testa se as flags de UB tratam sem sinal e com sinal de forma distinta."
+  "function": "f",
+  "return": "unsigned int",
+  "params": [
+    {
+      "name": "x",
+      "type": "unsigned int"
+    }
+  ],
+  "expected": "equivalent",
+  "basis": "prova algébrica",
+  "enum_ranges": {
+    "x": [
+      0,
+      4294967295
+    ]
+  },
+  "category": [
+    "sem_sinal"
+  ],
+  "notes": "Estouro sem sinal é definido em C (módulo 2^32). Enumeração exaustiva sobre todos os 2^32 valores (~2 min).",
+  "id": "pair_002"
 }

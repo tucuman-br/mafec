@@ -1,0 +1,22 @@
+{
+  "id": "pair_009",
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "x",
+      "type": "unsigned char"
+    },
+    {
+      "name": "y",
+      "type": "unsigned char"
+    }
+  ],
+  "expected": "not_equivalent",
+  "basis": "enumeração exaustiva",
+  "category": [
+    "saturação",
+    "borda"
+  ],
+  "notes": "Erro de borda: difere só quando x+y == 255."
+}

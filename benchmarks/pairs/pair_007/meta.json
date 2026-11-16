@@ -1,0 +1,18 @@
+{
+  "id": "pair_007",
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "x",
+      "type": "signed char"
+    }
+  ],
+  "expected": "equivalent",
+  "basis": "enumeração exaustiva",
+  "category": [
+    "aritmética",
+    "8bit"
+  ],
+  "notes": "Valor absoluto; promoção para int evita overflow em -128."
+}

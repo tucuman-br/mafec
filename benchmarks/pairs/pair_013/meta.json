@@ -1,0 +1,22 @@
+{
+  "id": "pair_013",
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "n",
+      "type": "unsigned char"
+    }
+  ],
+  "expected": "not_equivalent",
+  "basis": "enumeração exaustiva",
+  "category": [
+    "laço",
+    "off_by_one"
+  ],
+  "notes": "Fórmula errada por um termo.",
+  "domain": [
+    "n <= 8"
+  ],
+  "unwind": 10
+}

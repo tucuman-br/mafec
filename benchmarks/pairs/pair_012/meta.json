@@ -1,0 +1,21 @@
+{
+  "id": "pair_012",
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "n",
+      "type": "unsigned char"
+    }
+  ],
+  "expected": "equivalent",
+  "basis": "enumeração exaustiva",
+  "category": [
+    "laço"
+  ],
+  "notes": "Soma 0..n-1 contra fórmula fechada, restrita a n <= 8.",
+  "domain": [
+    "n <= 8"
+  ],
+  "unwind": 10
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pair_014",
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "x",
+      "type": "unsigned char"
+    }
+  ],
+  "expected": "equivalent",
+  "basis": "enumeração exaustiva",
+  "category": [
+    "bits",
+    "laço"
+  ],
+  "notes": "Paridade por laço contra dobras de XOR.",
+  "unwind": 10
+}

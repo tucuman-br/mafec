@@ -55,3 +55,26 @@ detecta o overflow (par 004). O clang detecta. Por isso o replay usa a UNIÃO do
 de `[replay] compilers` (padrão: clang, gcc): UB é observado se qualquer UBSan o acusar. Um
 relatório do UBSan é UB real, então a união só amplia a cobertura. A ausência de UB nunca
 é prova de ausência de UB (isso é papel do ESBMC). `mafec preflight` avisa se o clang faltar.
+
+## D10. Verdade-terreno por enumeração exaustiva, independente do ESBMC (Etapa 3)
+`mafec truth-all` executa A e B nativamente sobre todo o domínio D e compara segundo a Eq. (1):
+UB observado por UBSan em modo trap (captura por sigsetjmp, sem fork) e, sem UB, a saída.
+Registro em `benchmarks/ground_truth/<par>.json`, com hash das fontes (rótulo velho é detectado).
+A verdade é relativa às classes de UB que o UBSan observa; UB invisível ao UBSan não entra.
+
+## D11. Exaustiva x amostrada: só a exaustiva prova equivalência
+Exaustiva = um intervalo por parâmetro, e D não encosta nas bordas dele (ou o intervalo é o tipo
+inteiro). Caso contrário é "amostrada": uma divergência vale como testemunha (not_equivalent),
+mas a ausência de divergência dá "unknown", nunca "equivalent". Achado: com a faixa -5..5, o par
+004 saía "equivalent" porque a enumeração não alcançava INT_MAX; o par 002 idem.
+`verify-labels` marca como "parcial" qualquer par cujo rótulo dependa de enumeração parcial.
+
+## D12. Rótulo esperado do A8 pode diferir da verdade, de forma documentada
+`a8_expected` registra limitações conhecidas do baseline. Par 011 (UB nos dois lados, mesmas
+entradas): verdade = equivalent (Eq. 1); A8 = not_proven (D2). A diferença deve desaparecer
+na Etapa 4 (consulta conjunta de UB).
+
+## D13. Mutantes (Etapa 3)
+`mafec mutate` troca UM operador ou constante de B; o rótulo NÃO é presumido: vem da enumeração
+(`truth-all` e `label-mutants`). Mutantes equivalentes à origem são mantidos como equivalent
+(caso difícil de falso positivo), e os de verdade parcial são descartados.

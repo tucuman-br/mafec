@@ -1,0 +1,18 @@
+{
+  "id": "pair_015",
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "x",
+      "type": "signed char"
+    }
+  ],
+  "expected": "not_equivalent",
+  "basis": "enumeração exaustiva",
+  "category": [
+    "sinal",
+    "deslocamento"
+  ],
+  "notes": "Deslocamento aritmético contra lógico: difere para x negativo."
+}

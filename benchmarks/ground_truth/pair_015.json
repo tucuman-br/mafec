@@ -1,0 +1,22 @@
+{
+  "id": "pair_015",
+  "source_hash": "e886e733537d03d1",
+  "status": "exhaustive",
+  "label": "not_equivalent",
+  "domain_touches_range_edge": true,
+  "scanned": 256,
+  "in_domain": 256,
+  "ub_a": 0,
+  "ub_b": 0,
+  "ub_both": 0,
+  "ub_mismatch": 0,
+  "output_mismatch": 128,
+  "witnesses": [
+    "out x=-128 A=-64 B=64",
+    "out x=-127 A=-64 B=64",
+    "out x=-126 A=-63 B=65"
+  ],
+  "compiler": "clang",
+  "ub_detection": "ubsan-trap",
+  "elapsed_s": 0.0
+}

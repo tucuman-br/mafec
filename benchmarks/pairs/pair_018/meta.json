@@ -1,0 +1,18 @@
+{
+  "id": "pair_018",
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "x",
+      "type": "short"
+    }
+  ],
+  "expected": "equivalent",
+  "basis": "enumeração exaustiva",
+  "category": [
+    "aritmética",
+    "16bit"
+  ],
+  "notes": "Promoção para int: sem overflow em 16 bits."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "pair_009_m02",
+  "function": "f",
+  "return": "int",
+  "params": [
+    {
+      "name": "x",
+      "type": "unsigned char"
+    },
+    {
+      "name": "y",
+      "type": "unsigned char"
+    }
+  ],
+  "basis": "mutante de pair_009; rótulo por enumeração",
+  "category": [
+    "saturação",
+    "borda",
+    "mutante"
+  ],
+  "notes": "mutação: '>='->'>' @66",
+  "expected": "not_equivalent"
+}

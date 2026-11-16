@@ -21,6 +21,10 @@ compilers = ["clang", "gcc"]
 timeout_s = 5
 memory_mb = 512
 
+[truth]
+timeout_s = 900          # limite de CPU por par na enumeração exaustiva
+max_scan = 8589934592    # 2^33: máximo de combinações varridas por par
+
 [policy]
 max_iterations = 3
 
