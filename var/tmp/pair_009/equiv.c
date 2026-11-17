@@ -23,6 +23,7 @@ int f(unsigned char x, unsigned char y) { int s = x + y; return s >= 255 ? 254 :
 int main(void) {
   unsigned char mafec_in_x = (unsigned char)__VERIFIER_nondet_uchar();
   unsigned char mafec_in_y = (unsigned char)__VERIFIER_nondet_uchar();
+  __ESBMC_assume(((long long)mafec_in_x) + ((long long)mafec_in_y) < 255LL);
   int mafec_ra = f_A(mafec_in_x, mafec_in_y);
   int mafec_rb = f_B(mafec_in_x, mafec_in_y);
   __ESBMC_assert(mafec_ra == mafec_rb, "MAFEC_EQUIV");

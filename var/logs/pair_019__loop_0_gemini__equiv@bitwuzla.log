@@ -5,7 +5,7 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_019__loop_0_gemini/equiv.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.211s
+GOTO program creation time: 0.201s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
 Symex completed in: 0.000s (30 assignments)
@@ -15,8 +15,8 @@ Generated 1 VCC(s), 1 remaining after simplification (17 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Bitwuzla 0.9.0
-Runtime decision procedure: 13.591s
-BMC program time: 13.592s
+Runtime decision procedure: 12.368s
+BMC program time: 12.369s
 
 ** Results:
 b.c, function main

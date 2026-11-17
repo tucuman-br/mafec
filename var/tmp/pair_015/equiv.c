@@ -22,6 +22,7 @@ int f(signed char x) { return (unsigned char)x >> 1; }
 
 int main(void) {
   signed char mafec_in_x = (signed char)__VERIFIER_nondet_char();
+  __ESBMC_assume(((long long)mafec_in_x) >= 0LL);
   int mafec_ra = f_A(mafec_in_x);
   int mafec_rb = f_B(mafec_in_x);
   __ESBMC_assert(mafec_ra == mafec_rb, "MAFEC_EQUIV");

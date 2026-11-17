@@ -5,7 +5,7 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_022/ub_a.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.220s
+GOTO program creation time: 0.208s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
 Unwinding loop 3 iteration 1   file a.c line 3 column 5 function f_A
@@ -21,9 +21,9 @@ Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 32 assignments)
 Generated 17 VCC(s), 17 remaining after simplification (45 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
-Encoding to solver time: 0.000s
+Encoding to solver time: 0.001s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.006s
+Runtime decision procedure: 0.007s
 Building error trace
 
 [Counterexample]

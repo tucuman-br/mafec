@@ -1,0 +1,1 @@
+{"text": "{\n  \"invariant\": \"n__in >= 0 && n__in <= 46340 && n >= 0 && n <= n__in && 2 * s + n * (n + 1) == n__in * (n__in + 1)\",\n  \"variant\": \"n\"\n}"}

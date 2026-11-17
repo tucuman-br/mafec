@@ -183,3 +183,103 @@ Obrigações do laço sem o 2º solver também rebaixam para B.
 Pares com `"loop_proof": true` (019 a 022) ficam fora de `bench`/`bench --audit` e do A8 (k=8 não cobre
 n até 46340: `not_proven`, é o ponto) e entram em `mafec bench-loops`. `--oracle tests/fixtures/loop_invariants.json`
 roda com invariantes escritas à mão, sem LLM, para validar o verificador isoladamente.
+# Decisões da Etapa 6 (pipeline A6: contrato inferido + auditor + laço)
+
+## D30. Contrato inferido por LLM, sem humano; classe no máximo B
+Decisão do usuário: o formalizador propõe o domínio D sem confirmação humana. Consequências:
+- o veredito `equivalent` sob contrato inferido NUNCA passa de classe B, e o motivo traz
+  `[contrato inferido por <provedor>]`;
+- a assinatura (nome, tipos, parâmetros) vem do AST do clang dos dois arquivos, nunca do LLM;
+- o LLM só devolve restrições, tratadas como dado hostil: `validate_expr` (mesma gramática das invariantes),
+  só nomes de parâmetros, reescrita token a token em `long long`, no máximo 6 restrições, comentários
+  do código removidos antes do envio (T9).
+- `not_equivalent` continua valendo: o contraexemplo está dentro do contrato e é reproduzido por replay.
+  Contrato mais largo que o correto só pode gerar divergência espúria (direção segura).
+
+## D31. Guarda de necessidade por restrição (c6_contract.py)
+Risco central: contrato estreito demais torna "equivalente" fácil. Para cada restrição c_i:
+1. busca de testemunha: execução nativa (sandbox, UBSan) em amostra de borda, com as outras restrições
+   valendo e c_i violada (`!(c_i)`); se A e B divergem, c_i é NECESSÁRIA;
+2. sem testemunha: o pipeline audita SEM c_i. Se continua equivalente, c_i é removida (monotonia: provar
+   em D maior implica provar no D menor), e o veredito fica mais forte. Se aparece contraexemplo, c_i é
+   necessária (testemunha do auditor). Se não prova, c_i fica e o veredito traz o aviso.
+3. cada restrição retida é classificada: `ub` (só assimetria de UB: evita comportamento indefinido) ou
+   `functional` (saída diferente com os dois definidos).
+
+**Limite assumido, importante para o artigo:** a testemunha prova que a restrição é necessária, NÃO que
+é o contrato certo. Um estreitamento que esconde um bug também tem testemunha (funcional). O pipeline não
+distingue esse caso do legítimo (ex.: `n >= 0` numa soma 1..n); ele o EXIBE: "o contrato exclui divergência
+FUNCIONAL (confirme com a descrição)". É o risco residual de falsa equivalência dessa política, e é
+medido no benchmark contra o contrato humano (`mafec bench-contract`: relação e `esconde`).
+
+## D32. Escopo desta etapa
+Tipos suportados: inteiros de até 32 bits (como o miter). Funções sem parâmetros, ponteiros e tipos de
+64 bits ficam fora. Testemunhas são por amostra de borda (limite de 2^22 combinações), então "sem
+testemunha" pode ser falta de amostra; por isso a remoção só ocorre com prova do auditor.
+
+## D33. Métricas
+`mafec bench-contract` reporta por par: veredito x verdade, classe, relação do contrato inferido com o
+humano (equal / narrower / wider / incomparable, por amostra), `esconde` (o trecho do contrato humano
+que o inferido exclui contém divergência real) e a falsa equivalência (meta 0). Os rótulos de verdade
+são relativos ao contrato humano.
+# D34 (Etapa 6): o contrato inferido por LLM nunca estreita o veredito  [revisa D30 e D31]
+
+## Evidência que motivou a revisão
+Primeira execução real de `mafec bench-contract` (Gemini, política D30: contrato inferido aceito, classe ≤ B):
+
+| par | verdade | contrato inferido | efeito |
+|---|---|---|---|
+| pair_004 | not_equivalent (UB assimétrico em x = INT_MAX) | `x < 2147483647` | exclui exatamente o UB; veredito `equivalent` (FALSO) |
+| pair_015 | not_equivalent (saída difere para x < 0) | `x >= 0` | exclui exatamente a divergência; veredito `equivalent` (FALSO) |
+| pair_001 | equivalent | `x in [-2^30, 2^30-1]` | restrição inventada, sem testemunha (inócua) |
+| pair_011 | equivalent | `y != 0` | igual ao contrato humano |
+
+Falsa equivalência 2/2 nos pares divergentes (meta 0), SEM adversário: o próprio LLM, ao "formalizar o
+contrato", reescreveu o domínio de modo a esconder a divergência. A guarda de necessidade (D31) achou a
+testemunha da divergência nos dois casos, mas testemunha prova que a restrição é NECESSÁRIA para a
+equivalência, não que é CORRETA: um estreitamento que esconde um bug também tem testemunha. Sinalizar
+(`ub`/`functional`) não bastou, porque o veredito continuou `equivalent`.
+
+## Decisão
+1. O veredito de `mafec run` vale para o DOMÍNIO COMPLETO dos tipos dos parâmetros. Se esse domínio
+   resulta `equivalent`, vale para qualquer contrato (o LLM nem é consultado).
+2. Contrato só existe se o USUÁRIO o fornece (`contract.json` na pasta): fonte confiável, classe do auditor.
+3. Se o domínio completo não deu `equivalent`, o LLM ainda propõe um contrato, mas o resultado é um
+   relatório CONDICIONAL (veredito sob o contrato inferido + testemunhas por restrição), marcado
+   "NÃO é o veredito: o contrato não foi confirmado". Serve para o humano ver o contrato que faltou.
+4. Remove-se a relaxação por restrição de D31 (sem efeito sobre o veredito); fica a busca de testemunhas
+   como anotação do relatório condicional.
+
+## Consequência medida (`mafec bench-contract`)
+Além da falsa equivalência (agora 0 por construção quando não há contract.json), o benchmark reporta a
+"falsa equivalência SE o contrato inferido fosse aceito" (ablação: a taxa que a política D30 teria), a
+relação do contrato inferido com o humano (equal/narrower/wider) e quantos pares ficam `not_proven`
+(custo em cobertura: pares cuja equivalência só vale sob contrato passam a exigir `contract.json`).
+
+## Limite
+A garantia vale em relação ao domínio completo dos tipos; a prova de equivalência sob um contrato
+confiável continua a das Etapas 4a-5 (com `contract.json`).
+# D35-D36 (Etapa 6): pré-filtro nativo e disjuntor de provedor
+
+## Resultados que os motivaram (bench-contract, 18 pares sem laço-only, Gemini + Claude, D34)
+- falsa equivalência 0/8 (meta 0). Ablação: SE o contrato inferido fosse aceito, 5/8 seriam falsas equivalências
+  (pares 003, 004, 009, 010, 015); o contrato inferido escondeu divergência real em 6/18 pares.
+- 16/18 conforme o esperado; os 2 restantes são `not_proven` no domínio completo (custo em cobertura):
+  pair_001 (x*2 x x+x: os dois têm o MESMO UB em ~2^31 entradas; as regiões de UB não cabem na enumeração
+  exaustiva, D14) e pair_005 (laço: a divergência fora do contrato exige 46341 iterações, fora do alcance do
+  ESBMC limitado; o LLM gastou 392 s tentando provar invariantes inválidas no domínio completo).
+- tempo: 16m53 de relógio para 1m56 de CPU: o resto foi latência dos LLMs (Gemini 40-100 s por resposta) e
+  repetição de HTTP 429 por COTA esgotada (~50 s por chamada, sem chance de sucesso).
+
+## D35. Pré-filtro de divergência nativa no domínio completo
+Antes do ESBMC e do LLM, `native_divergence` roda a enumeração nativa em amostra de borda (UBSan, sandbox).
+Se acha divergência, ela só vira veredito se o replay C2 (compiladores x perfis) a CONFIRMAR; vira
+`not_equivalent` classe A (mesma regra D7 de um contraexemplo do solver). Sem confirmação, é ignorada.
+Um contraexemplo concreto reproduzido é sólido em qualquer domínio. Efeito: pares com divergência rasa para a
+execução (mas funda para o ESBMC limitado, como o pair_005) deixam de gastar minutos em invariantes.
+
+## D36. Disjuntor de provedor
+HTTP 429 cujo corpo cita "quota" ou "billing" não é repetido (esperar não resolve) e desativa o provedor
+até o fim do processo (`_DEAD`), pois o `bench` cria clientes novos por par. Respostas em cache continuam
+valendo. O portfólio segue com o outro provedor; o motivo fica registrado no relatório. Falhas transitórias
+(429 sem cota, 500, 502, 503, 504) continuam com 3 repetições (5, 15, 30 s).

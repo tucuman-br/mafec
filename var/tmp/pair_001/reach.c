@@ -12,8 +12,8 @@ extern unsigned long __VERIFIER_nondet_ulong(void);
 
 int main(void) {
   int mafec_in_x = (int)__VERIFIER_nondet_int();
-  __ESBMC_assume(mafec_in_x >= -1000);
-  __ESBMC_assume(mafec_in_x <= 1000);
+  __ESBMC_assume(((long long)mafec_in_x) >= - 1073741824LL);
+  __ESBMC_assume(((long long)mafec_in_x) <= 1073741823LL);
   __ESBMC_assert(0, "MAFEC_REACH");
   return 0;
 }

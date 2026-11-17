@@ -17,6 +17,6 @@ int main(void) {
   int n = mafec_in_n;
   int n__in = mafec_in_n;
   int s = 0;
-  __ESBMC_assert((2LL * ((long long)s) + ((long long)n) * ( ((long long)n) + 1LL ) == ((long long)n__in) * ( ((long long)n__in) + 1LL ) && ((long long)n) >= 0LL), "MAFEC_INV_INIT");
+  __ESBMC_assert((((long long)n__in) >= 0LL && ((long long)n__in) <= 46340LL && ((long long)n) >= 0LL && ((long long)n) <= ((long long)n__in) && 2LL * ((long long)s) + ((long long)n) * ( ((long long)n) + 1LL ) == ((long long)n__in) * ( ((long long)n__in) + 1LL )), "MAFEC_INV_INIT");
   return 0;
 }

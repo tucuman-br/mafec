@@ -5,8 +5,8 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_019__loop_0_gemini/ub_a.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.217s
-GOTO program processing time: 0.000s
+GOTO program creation time: 0.205s
+GOTO program processing time: 0.001s
 Starting Bounded Model Checking
 Symex completed in: 0.001s (30 assignments)
 Caching time: 0.000s (removed 0 assertions)

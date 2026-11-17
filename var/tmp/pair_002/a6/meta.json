@@ -1,0 +1,12 @@
+{
+ "id": "pair_002",
+ "function": "f",
+ "return": "unsigned int",
+ "params": [
+  {
+   "name": "x",
+   "type": "unsigned int"
+  }
+ ],
+ "domain": []
+}

@@ -17,6 +17,7 @@ int f(int x) { return 1; }
 
 int main(void) {
   int mafec_in_x = (int)__VERIFIER_nondet_int();
+  __ESBMC_assume(((long long)mafec_in_x) < 2147483647LL);
   int mafec_rb = f_B(mafec_in_x);
   (void)mafec_rb;
   return 0;

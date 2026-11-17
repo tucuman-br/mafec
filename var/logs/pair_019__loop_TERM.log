@@ -5,8 +5,8 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_019/loopproof/0_gemini/obl_TERM.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.195s
-GOTO program processing time: 0.001s
+GOTO program creation time: 0.201s
+GOTO program processing time: 0.000s
 Starting Bounded Model Checking
 Symex completed in: 0.001s (40 assignments)
 Caching time: 0.000s (removed 0 assertions)
@@ -15,8 +15,8 @@ Generated 12 VCC(s), 12 remaining after simplification (25 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.001s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.431s
-BMC program time: 0.441s
+Runtime decision procedure: 0.409s
+BMC program time: 0.419s
 
 ** Results:
 /home/wesley/caicsc/mafec/var/tmp/pair_019/loopproof/0_gemini/obl_TERM.c, function main

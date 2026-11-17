@@ -5,7 +5,7 @@
 int f(int x) { return x / 2; }
 #undef f
 int main(void) {
-  int in_x = (int)(47LL);
+  int in_x = (int)(2147483647LL);
   int r = f_A(in_x);
   printf("MAFEC_RESULT %lld\n", (long long)r);
   return 0;

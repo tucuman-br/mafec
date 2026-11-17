@@ -5,58 +5,23 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_009/equiv.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.129s
+GOTO program creation time: 0.111s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
-Symex completed in: 0.001s (27 assignments)
+Symex completed in: 0.000s (28 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 11 assignments)
-Generated 1 VCC(s), 1 remaining after simplification (18 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (19 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
-Encoding to solver time: 0.001s
+Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
 Runtime decision procedure: 0.001s
-Building error trace
-
-[Counterexample]
-
-
-State 1 file b.c line 5 column 3 function main thread 0
-----------------------------------------------------
-  mafec_in_x = 51 (00110011)
-
-State 2 file b.c line 6 column 3 function main thread 0
-----------------------------------------------------
-  mafec_in_y = 204 (11001100)
-
-State 3 file a.c line 1 column 43 function f_A thread 0
-----------------------------------------------------
-  s = 255 (00000000 00000000 00000000 11111111)
-
-State 6 file b.c line 7 column 3 function main thread 0
-----------------------------------------------------
-  mafec_ra = 255 (00000000 00000000 00000000 11111111)
-
-State 7 file b.c line 1 column 43 function f_B thread 0
-----------------------------------------------------
-  s = 255 (00000000 00000000 00000000 11111111)
-
-State 8 file b.c line 8 column 3 function main thread 0
-----------------------------------------------------
-  mafec_rb = 254 (00000000 00000000 00000000 11111110)
-
-State 9 file b.c line 9 column 3 function main thread 0
-----------------------------------------------------
-Violated property:
-  file b.c line 9 column 3 function main
-  MAFEC_EQUIV
-  mafec_ra == mafec_rb
-
+BMC program time: 0.006s
 
 ** Results:
 b.c, function main
-  FAILED       [main.assertion.1]  line 9  MAFEC_EQUIV
+  PASSED       [main.assertion.1]  line 10  MAFEC_EQUIV
 
-** 1 of 1 properties failed
+** 0 of 1 properties failed, 1 passed
 
-VERIFICATION FAILED
+VERIFICATION SUCCESSFUL

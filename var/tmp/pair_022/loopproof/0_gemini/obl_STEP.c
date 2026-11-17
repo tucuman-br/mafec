@@ -19,10 +19,10 @@ int main(void) {
   int s = 0;
   n = (int)__VERIFIER_nondet_int();
   s = (int)__VERIFIER_nondet_int();
-  __ESBMC_assume((2LL * ((long long)s) + ((long long)n) * ( ((long long)n) + 1LL ) == ((long long)n__in) * ( ((long long)n__in) + 1LL ) && ((long long)n) >= 0LL));
+  __ESBMC_assume((((long long)n__in) >= 0LL && ((long long)n__in) <= 46340LL && ((long long)n) >= 0LL && ((long long)n) <= ((long long)n__in) && 2LL * ((long long)s) + ((long long)n) * ( ((long long)n) + 1LL ) == ((long long)n__in) * ( ((long long)n__in) + 1LL )));
   __ESBMC_assume((n > 0));
   { s += n; n--; }
   __ESBMC_assert(1, "MAFEC_INV_FRAME");
-  __ESBMC_assert((2LL * ((long long)s) + ((long long)n) * ( ((long long)n) + 1LL ) == ((long long)n__in) * ( ((long long)n__in) + 1LL ) && ((long long)n) >= 0LL), "MAFEC_INV_STEP");
+  __ESBMC_assert((((long long)n__in) >= 0LL && ((long long)n__in) <= 46340LL && ((long long)n) >= 0LL && ((long long)n) <= ((long long)n__in) && 2LL * ((long long)s) + ((long long)n) * ( ((long long)n) + 1LL ) == ((long long)n__in) * ( ((long long)n__in) + 1LL )), "MAFEC_INV_STEP");
   return 0;
 }

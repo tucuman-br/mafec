@@ -1,11 +1,11 @@
-$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_014/ub_a.c --unwind 10 --z3 --timeout 60s --overflow-check --ub-shift-check
+$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_014/ub_a.c --unwind 8 --z3 --timeout 10s --overflow-check --ub-shift-check
 ESBMC version 8.6.0 64-bit x86_64 linux
 
 Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_014/ub_a.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.117s
+GOTO program creation time: 0.112s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
 Unwinding loop 3 iteration 1   file a.c line 1 column 37 function f_A
@@ -15,22 +15,34 @@ Unwinding loop 3 iteration 4   file a.c line 1 column 37 function f_A
 Unwinding loop 3 iteration 5   file a.c line 1 column 37 function f_A
 Unwinding loop 3 iteration 6   file a.c line 1 column 37 function f_A
 Unwinding loop 3 iteration 7   file a.c line 1 column 37 function f_A
-Unwinding loop 3 iteration 8   file a.c line 1 column 37 function f_A
-Symex completed in: 0.001s (43 assignments)
+Not unwinding loop 3 iteration 8   file a.c line 1 column 37 function f_A
+Symex completed in: 0.001s (42 assignments)
 Caching time: 0.000s (removed 0 assertions)
-Slicing time: 0.000s (removed 34 assignments)
-Generated 16 VCC(s), 8 remaining after simplification (9 assignments)
+Slicing time: 0.000s (removed 32 assignments)
+Generated 17 VCC(s), 9 remaining after simplification (10 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.001s
-BMC program time: 0.007s
+Runtime decision procedure: 0.000s
+Building error trace
+
+[Counterexample]
+
+
+State 9 file a.c line 1 column 37 function f_A thread 0
+----------------------------------------------------
+Violated property:
+  file a.c line 1 column 37 function f_A
+  unwinding assertion loop 3
+
 
 ** Results:
 a.c, function f_A
-  PASSED       [f_A.arithmetic-overflow.1]       line 1  arithmetic overflow on add
+  FAILED       [f_A.assertion.1]                 line 1  unwinding assertion loop 3
+  NOT CHECKED  [f_A.arithmetic-overflow.1]       line 1  arithmetic overflow on add
   PASSED       [f_A.shift-undefined-behavior.1]  line 1  undefined behavior on shift operation ashr
 
-** 0 of 2 properties failed, 2 passed
+** 1 of 3 properties failed, 1 passed, 1 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
 
-VERIFICATION SUCCESSFUL
+VERIFICATION FAILED

@@ -17,7 +17,6 @@ int f(unsigned char n) { return n * (n - 1) / 2; }
 
 int main(void) {
   unsigned char mafec_in_n = (unsigned char)__VERIFIER_nondet_uchar();
-  __ESBMC_assume(mafec_in_n <= 8);
   int mafec_rb = f_B(mafec_in_n);
   (void)mafec_rb;
   return 0;

@@ -5,45 +5,24 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_010/ub_b.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.112s
-GOTO program processing time: 0.000s
+GOTO program creation time: 0.118s
+GOTO program processing time: 0.001s
 Starting Bounded Model Checking
-Symex completed in: 0.000s (22 assignments)
+Symex completed in: 0.000s (23 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 13 assignments)
-Generated 2 VCC(s), 2 remaining after simplification (9 assignments)
+Generated 2 VCC(s), 2 remaining after simplification (10 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.000s
-Building error trace
-
-[Counterexample]
-
-
-State 1 file b.c line 5 column 3 function main thread 0
-----------------------------------------------------
-  mafec_in_x = 0 (00000000)
-
-State 2 file b.c line 6 column 3 function main thread 0
-----------------------------------------------------
-  mafec_in_y = 0 (00000000)
-
-State 3 file b.c line 1 column 39 function f_B thread 0
-----------------------------------------------------
-Violated property:
-  file b.c line 1 column 39 function f_B
-  division by zero
-  CWE: CWE-369
-  (signed int)y != 0
-
+Runtime decision procedure: 0.001s
+BMC program time: 0.006s
 
 ** Results:
 b.c, function f_B
-  NOT CHECKED  [f_B.arithmetic-overflow.1]  line 1  arithmetic overflow on div
-  FAILED       [f_B.division-by-zero.1]     line 1  division by zero
+  PASSED       [f_B.arithmetic-overflow.1]  line 1  arithmetic overflow on div
+  PASSED       [f_B.division-by-zero.1]     line 1  division by zero
 
-** 1 of 2 properties failed, 1 not checked
-   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+** 0 of 2 properties failed, 2 passed
 
-VERIFICATION FAILED
+VERIFICATION SUCCESSFUL

@@ -1,0 +1,1 @@
+{"text": "{\n  \"domain\": [\n    \"x >= 0\"\n  ],\n  \"justification\": [\n    \"Para valores negativos (x < 0), a Implementa\u00e7\u00e3o A realiza o deslocamento mantendo a extens\u00e3o de sinal, enquanto a Implementa\u00e7\u00e3o B converte o valor para unsigned char (sem extens\u00e3o de sinal), produzindo resultados diferentes.\"\n  ]\n}"}

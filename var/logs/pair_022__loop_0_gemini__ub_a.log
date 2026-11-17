@@ -1,0 +1,32 @@
+$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_022__loop_0_gemini/ub_a.c --unwind 8 --z3 --timeout 60s --overflow-check --ub-shift-check
+ESBMC version 8.6.0 64-bit x86_64 linux
+
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing /home/wesley/caicsc/mafec/var/tmp/pair_022__loop_0_gemini/ub_a.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.251s
+GOTO program processing time: 0.001s
+Starting Bounded Model Checking
+Symex completed in: 0.002s (31 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 14 assignments)
+Generated 6 VCC(s), 6 remaining after simplification (17 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.156s
+BMC program time: 0.168s
+
+** Results:
+a.c, function f_A
+  PASSED       [f_A.arithmetic-overflow.1]  line 6  arithmetic overflow on add [(signed long int)n__in >= 0 && (signed long int)n__in <= 46340 && (signed long int)n >= 0 && (signed long int)n <= (signed long int)n__in => !overflow("+", (signed long int)n, 1)]
+  PASSED       [f_A.arithmetic-overflow.2]  line 6  arithmetic overflow on add [(signed long int)n__in >= 0 && (signed long int)n__in <= 46340 && (signed long int)n >= 0 && (signed long int)n <= (signed long int)n__in => !overflow("+", 2 * (signed long int)s, (signed long int)n * ((signed long int)n + 1))]
+  PASSED       [f_A.arithmetic-overflow.3]  line 6  arithmetic overflow on add [(signed long int)n__in >= 0 && (signed long int)n__in <= 46340 && (signed long int)n >= 0 && (signed long int)n <= (signed long int)n__in => !overflow("+", (signed long int)n__in, 1)]
+  PASSED       [f_A.arithmetic-overflow.4]  line 6  arithmetic overflow on mul [(signed long int)n__in >= 0 && (signed long int)n__in <= 46340 && (signed long int)n >= 0 && (signed long int)n <= (signed long int)n__in => !overflow("*", 2, (signed long int)s)]
+  PASSED       [f_A.arithmetic-overflow.5]  line 6  arithmetic overflow on mul [(signed long int)n__in >= 0 && (signed long int)n__in <= 46340 && (signed long int)n >= 0 && (signed long int)n <= (signed long int)n__in => !overflow("*", (signed long int)n, (signed long int)n + 1)]
+  PASSED       [f_A.arithmetic-overflow.6]  line 6  arithmetic overflow on mul [(signed long int)n__in >= 0 && (signed long int)n__in <= 46340 && (signed long int)n >= 0 && (signed long int)n <= (signed long int)n__in => !overflow("*", (signed long int)n__in, (signed long int)n__in + 1)]
+
+** 0 of 6 properties failed, 6 passed
+
+VERIFICATION SUCCESSFUL

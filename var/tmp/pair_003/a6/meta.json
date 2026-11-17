@@ -1,0 +1,12 @@
+{
+ "id": "pair_003",
+ "function": "f",
+ "return": "int",
+ "params": [
+  {
+   "name": "x",
+   "type": "int"
+  }
+ ],
+ "domain": []
+}

@@ -5,46 +5,23 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_015/equiv.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.114s
-GOTO program processing time: 0.001s
+GOTO program creation time: 0.113s
+GOTO program processing time: 0.000s
 Starting Bounded Model Checking
-Symex completed in: 0.000s (21 assignments)
+Symex completed in: 0.001s (22 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 11 assignments)
-Generated 1 VCC(s), 1 remaining after simplification (10 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (11 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.001s
-Building error trace
-
-[Counterexample]
-
-
-State 1 file b.c line 5 column 3 function main thread 0
-----------------------------------------------------
-  mafec_in_x = -128 (10000000)
-
-State 2 file b.c line 6 column 3 function main thread 0
-----------------------------------------------------
-  mafec_ra = -64 (11111111 11111111 11111111 11000000)
-
-State 3 file b.c line 7 column 3 function main thread 0
-----------------------------------------------------
-  mafec_rb = 64 (00000000 00000000 00000000 01000000)
-
-State 4 file b.c line 8 column 3 function main thread 0
-----------------------------------------------------
-Violated property:
-  file b.c line 8 column 3 function main
-  MAFEC_EQUIV
-  mafec_ra == mafec_rb
-
+Runtime decision procedure: 0.000s
+BMC program time: 0.006s
 
 ** Results:
 b.c, function main
-  FAILED       [main.assertion.1]  line 8  MAFEC_EQUIV
+  PASSED       [main.assertion.1]  line 9  MAFEC_EQUIV
 
-** 1 of 1 properties failed
+** 0 of 1 properties failed, 1 passed
 
-VERIFICATION FAILED
+VERIFICATION SUCCESSFUL

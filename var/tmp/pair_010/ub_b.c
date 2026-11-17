@@ -18,6 +18,7 @@ int f(signed char x, signed char y) { return x / y; }
 int main(void) {
   signed char mafec_in_x = (signed char)__VERIFIER_nondet_char();
   signed char mafec_in_y = (signed char)__VERIFIER_nondet_char();
+  __ESBMC_assume(((long long)mafec_in_y) != 0LL);
   int mafec_rb = f_B(mafec_in_x, mafec_in_y);
   (void)mafec_rb;
   return 0;

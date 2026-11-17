@@ -5,39 +5,23 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_004/ub_a.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.118s
+GOTO program creation time: 0.133s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
-Symex completed in: 0.001s (18 assignments)
+Symex completed in: 0.000s (19 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 13 assignments)
-Generated 1 VCC(s), 1 remaining after simplification (5 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (6 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.000s
-Building error trace
-
-[Counterexample]
-
-
-State 1 file a.c line 5 column 3 function main thread 0
-----------------------------------------------------
-  mafec_in_x = 2147483647 (01111111 11111111 11111111 11111111)
-
-State 2 file a.c line 1 column 16 function f_A thread 0
-----------------------------------------------------
-Violated property:
-  file a.c line 1 column 16 function f_A
-  arithmetic overflow on add
-  CWE: CWE-190, CWE-191
-  !overflow("+", x, 1)
-
+Runtime decision procedure: 0.001s
+BMC program time: 0.008s
 
 ** Results:
 a.c, function f_A
-  FAILED       [f_A.arithmetic-overflow.1]  line 1  arithmetic overflow on add
+  PASSED       [f_A.arithmetic-overflow.1]  line 1  arithmetic overflow on add
 
-** 1 of 1 properties failed
+** 0 of 1 properties failed, 1 passed
 
-VERIFICATION FAILED
+VERIFICATION SUCCESSFUL

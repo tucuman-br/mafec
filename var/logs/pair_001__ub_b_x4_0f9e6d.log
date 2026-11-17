@@ -1,0 +1,43 @@
+$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_001/ub_b_x4_0f9e6d.c --unwind 8 --z3 --timeout 10s --overflow-check --ub-shift-check
+ESBMC version 8.6.0 64-bit x86_64 linux
+
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing /home/wesley/caicsc/mafec/var/tmp/pair_001/ub_b_x4_0f9e6d.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.110s
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Symex completed in: 0.000s (22 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 13 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (9 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.001s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file b.c line 5 column 3 function main thread 0
+----------------------------------------------------
+  mafec_in_x = -2147483647 (10000000 00000000 00000000 00000001)
+
+State 6 file b.c line 1 column 16 function f_B thread 0
+----------------------------------------------------
+Violated property:
+  file b.c line 1 column 16 function f_B
+  arithmetic overflow on add
+  CWE: CWE-190, CWE-191
+  !overflow("+", x, x)
+
+
+** Results:
+b.c, function f_B
+  FAILED       [f_B.arithmetic-overflow.1]  line 1  arithmetic overflow on add
+
+** 1 of 1 properties failed
+
+VERIFICATION FAILED

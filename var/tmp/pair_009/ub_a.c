@@ -18,6 +18,7 @@ int f(unsigned char x, unsigned char y) { int s = x + y; return s > 255 ? 255 : 
 int main(void) {
   unsigned char mafec_in_x = (unsigned char)__VERIFIER_nondet_uchar();
   unsigned char mafec_in_y = (unsigned char)__VERIFIER_nondet_uchar();
+  __ESBMC_assume(((long long)mafec_in_x) + ((long long)mafec_in_y) < 255LL);
   int mafec_ra = f_A(mafec_in_x, mafec_in_y);
   (void)mafec_ra;
   return 0;

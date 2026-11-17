@@ -17,7 +17,6 @@ int f(unsigned char n) { int s = 0; for (int i = 0; i < n; i++) { s += i; } retu
 
 int main(void) {
   unsigned char mafec_in_n = (unsigned char)__VERIFIER_nondet_uchar();
-  __ESBMC_assume(mafec_in_n <= 8);
   int mafec_ra = f_A(mafec_in_n);
   (void)mafec_ra;
   return 0;

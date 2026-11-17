@@ -64,17 +64,27 @@ class LLMClient(Protocol):
     def complete(self, system: str, prompt: str) -> LLMResponse: ...
 
 
+RETRY_CODES = (429, 500, 502, 503, 504)
+RETRY_WAITS = (5, 15, 30)          # segundos entre tentativas; só para falhas transitórias do provedor
+
+
 def _post(url: str, headers: dict, body: dict, timeout: int) -> dict:
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                  headers={"content-type": "application/json", **headers})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return json.loads(r.read().decode())
-    except urllib.error.HTTPError as e:
-        detail = e.read().decode(errors="replace")[:400]
-        raise LLMError(f"HTTP {e.code}: {detail}") from None
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
-        raise LLMError(f"falha de rede: {e}") from None
+    for attempt in range(len(RETRY_WAITS) + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode(errors="replace")[:400]
+            quota = e.code == 429 and any(w in detail.lower() for w in ("quota", "billing"))
+            if e.code in RETRY_CODES and not quota and attempt < len(RETRY_WAITS):
+                time.sleep(RETRY_WAITS[attempt])
+                continue
+            raise LLMError(f"HTTP {e.code}: {detail}") from None
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            raise LLMError(f"falha de rede: {e}") from None
+    raise LLMError("sem resposta")
 
 
 class GeminiClient:
@@ -153,6 +163,11 @@ class FakeClient:
         return LLMResponse(text, self.provider, self.model)
 
 
+# Provedores sem cota nesta execução (vale para o processo todo, não só para um par): evita esperar
+# a mesma falha a cada chamada. Respostas em cache continuam sendo usadas.
+_DEAD: dict[str, str] = {}
+
+
 class LoggedClient:
     """Registra cada chamada em <llm_dir>/calls.jsonl e usa cache por (provedor, modelo, prompt)."""
 
@@ -168,7 +183,14 @@ class LoggedClient:
             d = json.loads(cache.read_text(encoding="utf-8"))
             r = LLMResponse(d["text"], self.provider, self.model, True)
         else:
-            r = self.inner.complete(system, prompt)
+            if self.provider in _DEAD:
+                raise LLMError(f"provedor {self.provider} desativado nesta execução: {_DEAD[self.provider]}")
+            try:
+                r = self.inner.complete(system, prompt)
+            except LLMError as e:
+                if "HTTP 429" in str(e) and any(w in str(e).lower() for w in ("quota", "billing")):
+                    _DEAD[self.provider] = "cota esgotada (HTTP 429)"
+                raise
             if self.use_cache and self.provider != "fake":
                 cache.parent.mkdir(exist_ok=True)
                 cache.write_text(json.dumps({"text": r.text}), encoding="utf-8")

@@ -17,8 +17,8 @@ int f(int n) { return n * (n + 1) / 2; }
 
 int main(void) {
   int mafec_in_n = (int)__VERIFIER_nondet_int();
-  __ESBMC_assume(mafec_in_n >= 0);
-  __ESBMC_assume(mafec_in_n <= 10);
+  __ESBMC_assume(((long long)mafec_in_n) >= - 1LL);
+  __ESBMC_assume(((long long)mafec_in_n) <= 46340LL);
   int mafec_rb = f_B(mafec_in_n);
   (void)mafec_rb;
   return 0;

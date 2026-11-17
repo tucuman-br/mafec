@@ -1,0 +1,16 @@
+{
+ "id": "pair_010",
+ "function": "f",
+ "return": "int",
+ "params": [
+  {
+   "name": "x",
+   "type": "signed char"
+  },
+  {
+   "name": "y",
+   "type": "signed char"
+  }
+ ],
+ "domain": []
+}

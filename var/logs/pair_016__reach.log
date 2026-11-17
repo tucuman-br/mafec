@@ -15,7 +15,7 @@ Generated 1 VCC(s), 1 remaining after simplification (2 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.001s
+Runtime decision procedure: 0.000s
 Building error trace
 
 [Counterexample]
