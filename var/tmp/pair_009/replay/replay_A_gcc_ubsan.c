@@ -5,8 +5,8 @@
 int f(unsigned char x, unsigned char y) { int s = x + y; return s > 255 ? 255 : s; }
 #undef f
 int main(void) {
-  unsigned char in_x = (unsigned char)(51ULL);
-  unsigned char in_y = (unsigned char)(204ULL);
+  unsigned char in_x = (unsigned char)(0ULL);
+  unsigned char in_y = (unsigned char)(255ULL);
   int r = f_A(in_x, in_y);
   printf("MAFEC_RESULT %lld\n", (long long)r);
   return 0;

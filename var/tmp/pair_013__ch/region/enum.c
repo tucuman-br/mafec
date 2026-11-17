@@ -36,7 +36,7 @@ int main(void) {
   for (long long i0 = R0[k0][0]; i0 <= R0[k0][1]; i0++) {
     unsigned char n = (unsigned char)i0;
     scanned++;
-    if (!((n <= 8) && (!(1)))) continue;
+    if (!((n <= 8) && (!((((long long)n) == 0LL))))) continue;
     in_dom++;
     if (i0 == R0[0][0] || i0 == R0[13][1]) edge++;
     int ra = 0, rb = 0;

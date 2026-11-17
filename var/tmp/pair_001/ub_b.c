@@ -17,8 +17,6 @@ int f(int x) { return x + x; }
 
 int main(void) {
   int mafec_in_x = (int)__VERIFIER_nondet_int();
-  __ESBMC_assume(((long long)mafec_in_x) >= - 1073741824LL);
-  __ESBMC_assume(((long long)mafec_in_x) <= 1073741823LL);
   int mafec_rb = f_B(mafec_in_x);
   (void)mafec_rb;
   return 0;

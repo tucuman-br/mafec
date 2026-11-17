@@ -18,9 +18,9 @@ int f(int x, int y) { return x / 2 + y / 2; }
 int main(void) {
   int mafec_in_x = (int)__VERIFIER_nondet_int();
   int mafec_in_y = (int)__VERIFIER_nondet_int();
-  __ESBMC_assume(((long long)mafec_in_x) + ((long long)mafec_in_y) <= 2147483647LL);
   __ESBMC_assume(((long long)mafec_in_x) + ((long long)mafec_in_y) >= - 2147483648LL);
-  __ESBMC_assume(( ((long long)mafec_in_x) % 2LL ) * ( ((long long)mafec_in_y) % 2LL ) <= 0LL);
+  __ESBMC_assume(((long long)mafec_in_x) + ((long long)mafec_in_y) <= 2147483647LL);
+  __ESBMC_assume(( ((long long)mafec_in_x) + ((long long)mafec_in_y) ) / 2LL == ((long long)mafec_in_x) / 2LL + ((long long)mafec_in_y) / 2LL);
   int mafec_rb = f_B(mafec_in_x, mafec_in_y);
   (void)mafec_rb;
   return 0;

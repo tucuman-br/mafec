@@ -12,11 +12,11 @@ extern unsigned long __VERIFIER_nondet_ulong(void);
 
 int main(void) {
   int mafec_in_n = (int)__VERIFIER_nondet_int();
-  __ESBMC_assume(mafec_in_n >= 0);
-  __ESBMC_assume(mafec_in_n <= 46340);
+  __ESBMC_assume(((long long)mafec_in_n) >= - 1LL);
+  __ESBMC_assume(((long long)mafec_in_n) <= 46340LL);
   int n = mafec_in_n;
   int n__in = mafec_in_n;
   int s = 0;
-  __ESBMC_assert((((long long)n__in) >= 0LL && ((long long)n__in) <= 46340LL && ((long long)n) >= 0LL && ((long long)n) <= ((long long)n__in) && ((long long)s) >= 0LL && 2LL * ((long long)s) + ((long long)n) * ( ((long long)n) + 1LL ) == ((long long)n__in) * ( ((long long)n__in) + 1LL )), "MAFEC_INV_INIT");
+  __ESBMC_assert((((long long)n__in) >= - 1LL && ((long long)n__in) <= 46340LL && ((long long)n) >= - 1LL && ((long long)n) <= ((long long)n__in) && ((long long)s) >= 0LL && ((long long)s) <= 1073720970LL && 2LL * ((long long)s) == ((long long)n__in) * ( ((long long)n__in) + 1LL ) - ((long long)n) * ( ((long long)n) + 1LL )), "MAFEC_INV_INIT");
   return 0;
 }

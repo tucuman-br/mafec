@@ -1,14 +1,14 @@
-$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_012/loopproof/0_gemini/obl_INIT.c --unwind 2 --bitwuzla --timeout 120s --overflow-check --ub-shift-check
+$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_012/loopproof/0_claude/obl_INIT.c --unwind 2 --bitwuzla --timeout 120s --overflow-check --ub-shift-check
 ESBMC version 8.6.0 64-bit x86_64 linux
 
 Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
-Parsing /home/wesley/caicsc/mafec/var/tmp/pair_012/loopproof/0_gemini/obl_INIT.c
+Parsing /home/wesley/caicsc/mafec/var/tmp/pair_012/loopproof/0_claude/obl_INIT.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.134s
+GOTO program creation time: 0.131s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
-Symex completed in: 0.001s (22 assignments)
+Symex completed in: 0.000s (22 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 13 assignments)
 Generated 4 VCC(s), 4 remaining after simplification (9 assignments)
@@ -16,13 +16,13 @@ Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Bitwuzla 0.9.0
 Runtime decision procedure: 0.001s
-BMC program time: 0.002s
+BMC program time: 0.001s
 
 ** Results:
-/home/wesley/caicsc/mafec/var/tmp/pair_012/loopproof/0_gemini/obl_INIT.c, function main
+/home/wesley/caicsc/mafec/var/tmp/pair_012/loopproof/0_claude/obl_INIT.c, function main
   PASSED       [main.assertion.1]            line 18  MAFEC_INV_INIT
-  PASSED       [main.arithmetic-overflow.1]  line 18  arithmetic overflow on mul [(signed long int)n__in >= 0 && (signed long int)n__in <= 255 && (signed long int)n == (signed long int)n__in && (signed long int)i >= 0 && (signed long int)i <= (signed long int)n => !overflow("*", 2, (signed long int)s)]
-  PASSED       [main.arithmetic-overflow.2]  line 18  arithmetic overflow on mul [(signed long int)n__in >= 0 && (signed long int)n__in <= 255 && (signed long int)n == (signed long int)n__in && (signed long int)i >= 0 && (signed long int)i <= (signed long int)n => !overflow("*", (signed long int)i, (signed long int)i - 1)]
+  PASSED       [main.arithmetic-overflow.1]  line 18  arithmetic overflow on mul [(signed long int)n == (signed long int)n__in && (signed long int)n >= 0 && (signed long int)n <= 255 && (signed long int)i >= 0 && (signed long int)i <= (signed long int)n => !overflow("*", 2, (signed long int)s)]
+  PASSED       [main.arithmetic-overflow.2]  line 18  arithmetic overflow on mul [(signed long int)n == (signed long int)n__in && (signed long int)n >= 0 && (signed long int)n <= 255 && (signed long int)i >= 0 && (signed long int)i <= (signed long int)n => !overflow("*", (signed long int)i, (signed long int)i - 1)]
   PASSED       [main.arithmetic-overflow.3]  line 18  arithmetic overflow on sub
 
 ** 0 of 4 properties failed, 4 passed

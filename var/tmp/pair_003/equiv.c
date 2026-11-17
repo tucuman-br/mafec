@@ -22,7 +22,7 @@ int f(int x) { return (x + 1) / 2; }
 
 int main(void) {
   int mafec_in_x = (int)__VERIFIER_nondet_int();
-  __ESBMC_assume(( ((long long)mafec_in_x) % 2LL == 0LL ) == ( ((long long)mafec_in_x) >= 0LL ));
+  __ESBMC_assume(((long long)mafec_in_x) < 2147483647LL);
   int mafec_ra = f_A(mafec_in_x);
   int mafec_rb = f_B(mafec_in_x);
   __ESBMC_assert(mafec_ra == mafec_rb, "MAFEC_EQUIV");

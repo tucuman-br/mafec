@@ -36,7 +36,7 @@ int main(void) {
   for (long long i0 = R0[k0][0]; i0 <= R0[k0][1]; i0++) {
     signed char x = (signed char)i0;
     scanned++;
-    if (!((((long long)x) >= 0LL) && (!(1)))) continue;
+    if (!((!(1)))) continue;
     in_dom++;
     if (i0 == R0[0][0] || i0 == R0[14][1]) edge++;
     int ra = 0, rb = 0;

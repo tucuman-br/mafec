@@ -1,29 +1,43 @@
-$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_001/ub_a.c --unwind 8 --z3 --timeout 60s --overflow-check --ub-shift-check
+$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_001/ub_a.c --unwind 8 --z3 --timeout 10s --overflow-check --ub-shift-check
 ESBMC version 8.6.0 64-bit x86_64 linux
 
 Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_001/ub_a.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.116s
+GOTO program creation time: 0.114s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
-Symex completed in: 0.001s (21 assignments)
+Symex completed in: 0.000s (18 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 13 assignments)
-Generated 2 VCC(s), 2 remaining after simplification (8 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (5 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
 Runtime decision procedure: 0.001s
-BMC program time: 0.007s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file a.c line 5 column 3 function main thread 0
+----------------------------------------------------
+  mafec_in_x = 1073741824 (01000000 00000000 00000000 00000000)
+
+State 2 file a.c line 1 column 16 function f_A thread 0
+----------------------------------------------------
+Violated property:
+  file a.c line 1 column 16 function f_A
+  arithmetic overflow on mul
+  CWE: CWE-190, CWE-191
+  !overflow("*", x, 2)
+
 
 ** Results:
 a.c, function f_A
-  PASSED       [f_A.arithmetic-overflow.1]   line 1  arithmetic overflow on mul
-a.c, function main
-  PASSED       [main.arithmetic-overflow.1]  line 6  arithmetic overflow on neg
+  FAILED       [f_A.arithmetic-overflow.1]  line 1  arithmetic overflow on mul
 
-** 0 of 2 properties failed, 2 passed
+** 1 of 1 properties failed
 
-VERIFICATION SUCCESSFUL
+VERIFICATION FAILED

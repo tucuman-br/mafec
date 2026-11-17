@@ -37,7 +37,8 @@ class Config:
     llm_providers: list[str] = field(default_factory=lambda: ["gemini", "claude"])
     llm_models: dict[str, str] = field(default_factory=lambda: {"gemini": "gemini-2.5-pro", "claude": "claude-sonnet-5-5"})
     llm_key_env: dict[str, str] = field(default_factory=lambda: {"gemini": "GEMINI_API_KEY", "claude": "ANTHROPIC_API_KEY"})
-    llm_timeout_s: int = 120
+    llm_timeout_s: int = 120                # fallback para provedores sem valor próprio
+    llm_timeouts: dict[str, int] = field(default_factory=lambda: {"gemini": 120, "claude": 45})
     loop_dynamic_timeout_s: int = 30
     loop_budget_s: int = 300
     loop_base_timeout_s: int = 10          # auditor comum no laço original (só tenta; k pequeno raramente fecha)
@@ -81,6 +82,8 @@ def load_config(path: Path | None = None) -> Config:
             sec = ll.get(name, {})
             cfg.llm_models[name] = sec.get("model", cfg.llm_models[name])
             cfg.llm_key_env[name] = sec.get("key_env", cfg.llm_key_env[name])
+            if "timeout_s" in sec:
+                cfg.llm_timeouts[name] = int(sec["timeout_s"])
     lp = data.get("loop", {}) if path.exists() else {}
     cfg.loop_budget_s = int(lp.get("budget_s", cfg.loop_budget_s))
     cfg.loop_base_timeout_s = int(lp.get("base_timeout_s", cfg.loop_base_timeout_s))

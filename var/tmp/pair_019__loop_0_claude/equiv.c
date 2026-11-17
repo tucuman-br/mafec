@@ -18,7 +18,7 @@ int f(int n) {
       int i = 1;
   s = (int)__VERIFIER_nondet_int();
   i = (int)__VERIFIER_nondet_int();
-  __ESBMC_assume((((long long)n) == ((long long)n__in) && ((long long)n) >= 0LL && ((long long)n) <= 46340LL && ((long long)i) >= 1LL && ((long long)i) <= ((long long)n) + 1LL && 2LL * ((long long)s) == ((long long)i) * ( ((long long)i) - 1LL )));
+  __ESBMC_assume((((long long)n) == ((long long)n__in) && ((long long)n) >= - 1LL && ((long long)n) <= 46340LL && ((long long)i) >= 1LL && ( ((long long)i) <= ((long long)n) + 1LL || ((long long)i) == 1LL ) && 2LL * ((long long)s) == ((long long)i) * ( ((long long)i) - 1LL )));
   __ESBMC_assume(!(i <= n));
   return s;
 }
@@ -31,8 +31,8 @@ int f(int n) { return n * (n + 1) / 2; }
 
 int main(void) {
   int mafec_in_n = (int)__VERIFIER_nondet_int();
-  __ESBMC_assume(mafec_in_n >= 0);
-  __ESBMC_assume(mafec_in_n <= 46340);
+  __ESBMC_assume(((long long)mafec_in_n) >= - 1LL);
+  __ESBMC_assume(((long long)mafec_in_n) <= 46340LL);
   int mafec_ra = f_A(mafec_in_n);
   int mafec_rb = f_B(mafec_in_n);
   __ESBMC_assert(mafec_ra == mafec_rb, "MAFEC_EQUIV");

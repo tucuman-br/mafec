@@ -5,8 +5,8 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_019__loop_0_claude/aa_equiv.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.211s
-GOTO program processing time: 0.001s
+GOTO program creation time: 0.116s
+GOTO program processing time: 0.000s
 Starting Bounded Model Checking
 Symex completed in: 0.001s (37 assignments)
 Caching time: 0.000s (removed 0 assertions)
@@ -15,8 +15,8 @@ Generated 1 VCC(s), 1 remaining after simplification (22 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 30.841s
-BMC program time: 30.851s
+Runtime decision procedure: 24.923s
+BMC program time: 24.929s
 
 ** Results:
 a.c, function main

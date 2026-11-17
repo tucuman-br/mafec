@@ -202,17 +202,17 @@ class LoggedClient:
         return r
 
 
-def make_clients(cfg: Config) -> list[LLMClient]:
+def make_clients(cfg: Config, use_cache: bool = True) -> list[LLMClient]:
     load_dotenv()
     out: list[LLMClient] = []
     for name in cfg.llm_providers:
         model = cfg.llm_models.get(name, "")
         env = cfg.llm_key_env.get(name, "")
         if name == "gemini":
-            c = GeminiClient(model, env or "GEMINI_API_KEY", cfg.llm_timeout_s)
+            c = GeminiClient(model, env or "GEMINI_API_KEY", cfg.llm_timeouts.get(name, cfg.llm_timeout_s))
         elif name == "claude":
-            c = ClaudeClient(model, env or "ANTHROPIC_API_KEY", cfg.llm_timeout_s)
+            c = ClaudeClient(model, env or "ANTHROPIC_API_KEY", cfg.llm_timeouts.get(name, cfg.llm_timeout_s))
         else:
             raise LLMError(f"provedor desconhecido: {name!r}")
-        out.append(LoggedClient(c, cfg.llm_dir))
+        out.append(LoggedClient(c, cfg.llm_dir, use_cache))
     return out

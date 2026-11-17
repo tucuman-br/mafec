@@ -5,7 +5,7 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_020__loop_0_claude/equiv.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.205s
+GOTO program creation time: 0.117s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
 Symex completed in: 0.001s (30 assignments)
@@ -15,7 +15,7 @@ Generated 1 VCC(s), 1 remaining after simplification (17 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.018s
+Runtime decision procedure: 0.010s
 Building error trace
 
 [Counterexample]
@@ -23,27 +23,27 @@ Building error trace
 
 State 1 file b.c line 5 column 3 function main thread 0
 ----------------------------------------------------
-  mafec_in_n = 43118 (00000000 00000000 10101000 01101110)
+  mafec_in_n = 4 (00000000 00000000 00000000 00000100)
 
 State 4 file a.c line 2 column 3 function f_A thread 0
 ----------------------------------------------------
-  n__in = 43118 (00000000 00000000 10101000 01101110)
+  n__in = 4 (00000000 00000000 00000000 00000100)
 
 State 5 file a.c line 5 column 7 function f_A thread 0
 ----------------------------------------------------
-  s = 929602521 (00110111 01101000 10011011 11011001)
+  s = 10 (00000000 00000000 00000000 00001010)
 
 State 6 file a.c line 6 column 7 function f_A thread 0
 ----------------------------------------------------
-  i = 43119 (00000000 00000000 10101000 01101111)
+  i = 5 (00000000 00000000 00000000 00000101)
 
 State 9 file b.c line 8 column 3 function main thread 0
 ----------------------------------------------------
-  mafec_ra = 929602521 (00110111 01101000 10011011 11011001)
+  mafec_ra = 10 (00000000 00000000 00000000 00001010)
 
 State 10 file b.c line 9 column 3 function main thread 0
 ----------------------------------------------------
-  mafec_rb = 929559403 (00110111 01100111 11110011 01101011)
+  mafec_rb = 6 (00000000 00000000 00000000 00000110)
 
 State 11 file b.c line 10 column 3 function main thread 0
 ----------------------------------------------------

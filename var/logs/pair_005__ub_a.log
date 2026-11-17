@@ -16,14 +16,14 @@ Unwinding loop 3 iteration 5   file a.c line 3 column 5 function f_A
 Unwinding loop 3 iteration 6   file a.c line 3 column 5 function f_A
 Unwinding loop 3 iteration 7   file a.c line 3 column 5 function f_A
 Not unwinding loop 3 iteration 8   file a.c line 3 column 5 function f_A
-Symex completed in: 0.001s (79 assignments)
-Caching time: 0.000s (removed 0 assertions)
+Symex completed in: 0.000s (79 assignments)
+Caching time: 0.001s (removed 0 assertions)
 Slicing time: 0.000s (removed 47 assignments)
 Generated 18 VCC(s), 18 remaining after simplification (32 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.002s
+Runtime decision procedure: 0.001s
 Building error trace
 
 [Counterexample]

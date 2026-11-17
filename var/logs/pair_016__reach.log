@@ -8,7 +8,7 @@ Generating GOTO Program
 GOTO program creation time: 0.112s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
-Symex completed in: 0.000s (17 assignments)
+Symex completed in: 0.001s (17 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 15 assignments)
 Generated 1 VCC(s), 1 remaining after simplification (2 assignments)

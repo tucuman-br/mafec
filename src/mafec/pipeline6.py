@@ -129,9 +129,11 @@ def _human_contract(src_dir: Path, pair: Pair) -> list[str] | None:
 
 
 def run_a6(src_dir: Path, cfg: Config, clients: list[LLMClient], function: str | None = None,
-           pair_id: str | None = None) -> A6Result:
+           pair_id: str | None = None, conditional: str = "auto") -> A6Result:
     """D34: o veredito vale para o DOMÍNIO COMPLETO dos tipos, a menos que o usuário forneça `contract.json`.
-    O contrato inferido por LLM só gera um relatório CONDICIONAL; nunca estreita um veredito."""
+    O contrato inferido por LLM só gera um relatório CONDICIONAL; nunca estreita um veredito.
+    conditional: "auto" (só quando o domínio completo não deu not_equivalent de classe A, que já traz
+    testemunha reproduzida), "always" (benchmark: mede contratos) ou "never"."""
     log: list[dict] = []
     try:
         pair, desc = prepare(src_dir, cfg, function, pair_id)
@@ -151,6 +153,9 @@ def run_a6(src_dir: Path, cfg: Config, clients: list[LLMClient], function: str |
     log.append({"fase": "dominio_completo", "veredito": full.verdict.value})
     full = replace(full, reason=f"[domínio completo] {full.reason}")
     if full.verdict is Verdict.EQUIVALENT:     # vale para qualquer contrato: o LLM nem é consultado
+        return A6Result(full, [], "", log=log)
+    decided = full.verdict is Verdict.NOT_EQUIVALENT and full.confidence is Confidence.A
+    if conditional == "never" or (conditional == "auto" and decided):
         return A6Result(full, [], "", log=log)
     a_src, b_src = pair.a_path.read_text(encoding="utf-8"), pair.b_path.read_text(encoding="utf-8")
     prop = propose_contract(pair, a_src, b_src, desc, cfg, clients, log)

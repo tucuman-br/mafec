@@ -21,8 +21,8 @@ int f(int n) {
 
 int main(void) {
   int mafec_in_n = (int)__VERIFIER_nondet_int();
-  __ESBMC_assume(mafec_in_n >= 0);
-  __ESBMC_assume(mafec_in_n <= 46340);
+  __ESBMC_assume(((long long)mafec_in_n) >= - 1LL);
+  __ESBMC_assume(((long long)mafec_in_n) <= 46340LL);
   int mafec_ra = f_A(mafec_in_n);
   (void)mafec_ra;
   return 0;

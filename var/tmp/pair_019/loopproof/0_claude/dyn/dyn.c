@@ -11,14 +11,14 @@ int main(void) {
     if (mafec_rnd() & 1) mafec_raw_n = -mafec_raw_n;
     if (mafec_k < 16) mafec_raw_n = (long long)(mafec_k % 4) + (mafec_k / 4) * 3;
     int n = (int)mafec_raw_n;
-    if (!(n >= 0)) continue;
-    if (!(n <= 46340)) continue;
+    if (!(((long long)n) >= - 1LL)) continue;
+    if (!(((long long)n) <= 46340LL)) continue;
     int n__in = n;
     valid++;
     {
       int s = 0;
           int i = 1;
-      if (!(((long long)n) == ((long long)n__in) && ((long long)n) >= 0LL && ((long long)n) <= 46340LL && ((long long)i) >= 1LL && ((long long)i) <= ((long long)n) + 1LL && 2LL * ((long long)s) == ((long long)i) * ( ((long long)i) - 1LL ))) mafec_fail("INIT");
+      if (!(((long long)n) == ((long long)n__in) && ((long long)n) >= - 1LL && ((long long)n) <= 46340LL && ((long long)i) >= 1LL && ( ((long long)i) <= ((long long)n) + 1LL || ((long long)i) == 1LL ) && 2LL * ((long long)s) == ((long long)i) * ( ((long long)i) - 1LL ))) mafec_fail("INIT");
       unsigned long long it = 0;
       for (;;) {
         if (!(i <= n)) break;
@@ -26,7 +26,7 @@ int main(void) {
         if (v0 < 0) mafec_fail("TERM-nonneg");
         { s += i; }
         i++;
-        if (!(((long long)n) == ((long long)n__in) && ((long long)n) >= 0LL && ((long long)n) <= 46340LL && ((long long)i) >= 1LL && ((long long)i) <= ((long long)n) + 1LL && 2LL * ((long long)s) == ((long long)i) * ( ((long long)i) - 1LL ))) mafec_fail("STEP");
+        if (!(((long long)n) == ((long long)n__in) && ((long long)n) >= - 1LL && ((long long)n) <= 46340LL && ((long long)i) >= 1LL && ( ((long long)i) <= ((long long)n) + 1LL || ((long long)i) == 1LL ) && 2LL * ((long long)s) == ((long long)i) * ( ((long long)i) - 1LL ))) mafec_fail("STEP");
         if (!((((long long)n) - ((long long)i) + 1LL) < v0)) mafec_fail("TERM-decrease");
         if (++it > 2000000ULL) mafec_fail("CAP");
       }

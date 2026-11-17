@@ -1,38 +1,40 @@
-$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_020/loopproof/0_gemini/obl_TERM.c --unwind 2 --z3 --timeout 120s --overflow-check --ub-shift-check
+$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_020/loopproof/0_claude/obl_TERM.c --unwind 2 --z3 --timeout 120s --overflow-check --ub-shift-check
 ESBMC version 8.6.0 64-bit x86_64 linux
 
 Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
-Parsing /home/wesley/caicsc/mafec/var/tmp/pair_020/loopproof/0_gemini/obl_TERM.c
+Parsing /home/wesley/caicsc/mafec/var/tmp/pair_020/loopproof/0_claude/obl_TERM.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.193s
-GOTO program processing time: 0.000s
+GOTO program creation time: 0.129s
+GOTO program processing time: 0.001s
 Starting Bounded Model Checking
-Symex completed in: 0.000s (40 assignments)
+Symex completed in: 0.000s (42 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 15 assignments)
-Generated 12 VCC(s), 12 remaining after simplification (25 assignments)
+Generated 14 VCC(s), 14 remaining after simplification (27 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
-Encoding to solver time: 0.001s
+Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.367s
-BMC program time: 0.377s
+Runtime decision procedure: 0.242s
+BMC program time: 0.248s
 
 ** Results:
-/home/wesley/caicsc/mafec/var/tmp/pair_020/loopproof/0_gemini/obl_TERM.c, function main
-  PASSED       [main.arithmetic-overflow.1]   line 23  arithmetic overflow on add
-  PASSED       [main.arithmetic-overflow.2]   line 23  arithmetic overflow on mul [(signed long int)n__in >= 0 && (signed long int)n__in <= 46340 && (signed long int)n == (signed long int)n__in && (signed long int)i >= 1 && (signed long int)i <= (signed long int)n + 1 && (signed long int)s >= 0 => !overflow("*", 2, (signed long int)s)]
-  PASSED       [main.arithmetic-overflow.3]   line 23  arithmetic overflow on mul [(signed long int)n__in >= 0 && (signed long int)n__in <= 46340 && (signed long int)n == (signed long int)n__in && (signed long int)i >= 1 && (signed long int)i <= (signed long int)n + 1 && (signed long int)s >= 0 => !overflow("*", (signed long int)i, (signed long int)i - 1)]
-  PASSED       [main.arithmetic-overflow.4]   line 23  arithmetic overflow on sub
-  PASSED       [main.arithmetic-overflow.5]   line 25  arithmetic overflow on add
-  PASSED       [main.arithmetic-overflow.6]   line 25  arithmetic overflow on sub
+/home/wesley/caicsc/mafec/var/tmp/pair_020/loopproof/0_claude/obl_TERM.c, function main
+  PASSED       [main.arithmetic-overflow.1]   line 15  arithmetic overflow on neg
+  PASSED       [main.arithmetic-overflow.2]   line 23  arithmetic overflow on add
+  PASSED       [main.arithmetic-overflow.3]   line 23  arithmetic overflow on mul [(signed long int)n == (signed long int)n__in && (signed long int)n >= -46340 && (signed long int)n <= 46341 && (signed long int)i >= 1 && ((signed long int)i <= (signed long int)n + 1 || (signed long int)i == 1) => !overflow("*", 2, (signed long int)s)]
+  PASSED       [main.arithmetic-overflow.4]   line 23  arithmetic overflow on mul [(signed long int)n == (signed long int)n__in && (signed long int)n >= -46340 && (signed long int)n <= 46341 && (signed long int)i >= 1 && ((signed long int)i <= (signed long int)n + 1 || (signed long int)i == 1) => !overflow("*", (signed long int)i, (signed long int)i - 1)]
+  PASSED       [main.arithmetic-overflow.5]   line 23  arithmetic overflow on neg
+  PASSED       [main.arithmetic-overflow.6]   line 23  arithmetic overflow on sub
+  PASSED       [main.arithmetic-overflow.7]   line 25  arithmetic overflow on add
+  PASSED       [main.arithmetic-overflow.8]   line 25  arithmetic overflow on sub
   PASSED       [main.assertion.1]             line 26  MAFEC_INV_TERM
-  PASSED       [main.arithmetic-overflow.7]   line 28  arithmetic overflow on add
-  PASSED       [main.arithmetic-overflow.8]   line 29  arithmetic overflow on add
+  PASSED       [main.arithmetic-overflow.9]   line 28  arithmetic overflow on add
+  PASSED       [main.arithmetic-overflow.10]  line 29  arithmetic overflow on add
   PASSED       [main.assertion.2]             line 30  MAFEC_INV_TERM
-  PASSED       [main.arithmetic-overflow.9]   line 30  arithmetic overflow on add
-  PASSED       [main.arithmetic-overflow.10]  line 30  arithmetic overflow on sub
+  PASSED       [main.arithmetic-overflow.11]  line 30  arithmetic overflow on add
+  PASSED       [main.arithmetic-overflow.12]  line 30  arithmetic overflow on sub
 
-** 0 of 12 properties failed, 12 passed
+** 0 of 14 properties failed, 14 passed
 
 VERIFICATION SUCCESSFUL

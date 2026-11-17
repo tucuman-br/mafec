@@ -5,26 +5,24 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_003/ub_b.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.129s
+GOTO program creation time: 0.111s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
-Symex completed in: 0.001s (21 assignments)
+Symex completed in: 0.000s (20 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 13 assignments)
-Generated 3 VCC(s), 3 remaining after simplification (8 assignments)
+Generated 2 VCC(s), 2 remaining after simplification (7 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.015s
-BMC program time: 0.022s
+Runtime decision procedure: 0.000s
+BMC program time: 0.006s
 
 ** Results:
 b.c, function f_B
-  PASSED       [f_B.arithmetic-overflow.1]   line 1  arithmetic overflow on add
-  PASSED       [f_B.arithmetic-overflow.2]   line 1  arithmetic overflow on div
-b.c, function main
-  PASSED       [main.arithmetic-overflow.1]  line 6  arithmetic overflow on modulus
+  PASSED       [f_B.arithmetic-overflow.1]  line 1  arithmetic overflow on add
+  PASSED       [f_B.arithmetic-overflow.2]  line 1  arithmetic overflow on div
 
-** 0 of 3 properties failed, 3 passed
+** 0 of 2 properties failed, 2 passed
 
 VERIFICATION SUCCESSFUL

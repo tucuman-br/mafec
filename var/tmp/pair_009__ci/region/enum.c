@@ -31,16 +31,16 @@ int main(void) {
   sigaction(SIGILL, &sa, 0); sigaction(SIGTRAP, &sa, 0); sigaction(SIGFPE, &sa, 0);
   unsigned long long edge = 0, scanned = 0, in_dom = 0, ub_a = 0, ub_b = 0, ub_both = 0, u_mis = 0, o_mis = 0;
   int w_u = 0, w_o = 0;
-  static const long long R0[][2] = {{0LL, 3LL}, {5LL, 5LL}, {11LL, 11LL}, {18LL, 18LL}, {22LL, 22LL}, {25LL, 25LL}, {53LL, 53LL}, {62LL, 62LL}, {90LL, 90LL}, {125LL, 129LL}, {135LL, 135LL}, {152LL, 152LL}, {196LL, 196LL}, {252LL, 255LL}};
+  static const long long R0[][2] = {{0LL, 3LL}, {5LL, 5LL}, {11LL, 11LL}, {18LL, 18LL}, {22LL, 22LL}, {25LL, 25LL}, {53LL, 53LL}, {62LL, 62LL}, {90LL, 90LL}, {125LL, 129LL}, {135LL, 135LL}, {152LL, 152LL}, {196LL, 196LL}, {253LL, 255LL}};
   for (int k0 = 0; k0 < 14; k0++)
   for (long long i0 = R0[k0][0]; i0 <= R0[k0][1]; i0++) {
     unsigned char x = (unsigned char)i0;
-    static const long long R1[][2] = {{0LL, 3LL}, {7LL, 7LL}, {31LL, 31LL}, {70LL, 70LL}, {79LL, 79LL}, {113LL, 113LL}, {125LL, 129LL}, {135LL, 135LL}, {137LL, 137LL}, {142LL, 142LL}, {169LL, 169LL}, {171LL, 171LL}, {180LL, 180LL}, {189LL, 189LL}, {252LL, 255LL}};
+    static const long long R1[][2] = {{0LL, 3LL}, {7LL, 7LL}, {31LL, 31LL}, {70LL, 70LL}, {79LL, 79LL}, {113LL, 113LL}, {125LL, 129LL}, {135LL, 135LL}, {137LL, 137LL}, {142LL, 142LL}, {169LL, 169LL}, {171LL, 171LL}, {180LL, 180LL}, {189LL, 189LL}, {253LL, 255LL}};
     for (int k1 = 0; k1 < 15; k1++)
     for (long long i1 = R1[k1][0]; i1 <= R1[k1][1]; i1++) {
       unsigned char y = (unsigned char)i1;
       scanned++;
-      if (!((((long long)x) + ((long long)y) < 255LL) && (!(1)))) continue;
+      if (!((!(1)))) continue;
       in_dom++;
       if (i0 == R0[0][0] || i0 == R0[13][1] || i1 == R1[0][0] || i1 == R1[14][1]) edge++;
       int ra = 0, rb = 0;

@@ -6,7 +6,7 @@ Parsing /home/wesley/caicsc/mafec/var/tmp/pair_005__loop_0_gemini/reach.c
 Converting
 Generating GOTO Program
 GOTO program creation time: 0.120s
-GOTO program processing time: 0.000s
+GOTO program processing time: 0.001s
 Starting Bounded Model Checking
 Symex completed in: 0.000s (17 assignments)
 Caching time: 0.000s (removed 0 assertions)

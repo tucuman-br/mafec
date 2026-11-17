@@ -5,18 +5,18 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_006/ub_a.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.119s
+GOTO program creation time: 0.116s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
-Symex completed in: 0.001s (31 assignments)
-Caching time: 0.000s (removed 1 assertions)
+Symex completed in: 0.000s (33 assignments)
+Caching time: 0.000s (removed 2 assertions)
 Slicing time: 0.000s (removed 13 assignments)
-Generated 8 VCC(s), 7 remaining after simplification (17 assignments)
+Generated 10 VCC(s), 8 remaining after simplification (18 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.001s
 Solving with solver Z3 v4.13.3
 Runtime decision procedure: 0.004s
-BMC program time: 0.011s
+BMC program time: 0.010s
 
 ** Results:
 a.c, function f_A
@@ -24,12 +24,14 @@ a.c, function f_A
   PASSED       [f_A.arithmetic-overflow.2]   line 1  arithmetic overflow on div
 a.c, function main
   PASSED       [main.arithmetic-overflow.1]  line 7  arithmetic overflow on add
-  PASSED       [main.arithmetic-overflow.2]  line 8  arithmetic overflow on add
-  PASSED       [main.arithmetic-overflow.3]  line 8  arithmetic overflow on neg
-  PASSED       [main.arithmetic-overflow.4]  line 9  arithmetic overflow on modulus [!overflow("mod", (signed long int)mafec_in_x, 2)]
-  PASSED       [main.arithmetic-overflow.5]  line 9  arithmetic overflow on modulus [!overflow("mod", (signed long int)mafec_in_y, 2)]
-  PASSED       [main.arithmetic-overflow.6]  line 9  arithmetic overflow on mul
+  PASSED       [main.arithmetic-overflow.2]  line 7  arithmetic overflow on neg
+  PASSED       [main.arithmetic-overflow.3]  line 8  arithmetic overflow on add
+  PASSED       [main.arithmetic-overflow.4]  line 9  arithmetic overflow on add [!overflow("+", (signed long int)mafec_in_x, (signed long int)mafec_in_y)]
+  PASSED       [main.arithmetic-overflow.5]  line 9  arithmetic overflow on add [!overflow("+", (signed long int)mafec_in_x / 2, (signed long int)mafec_in_y / 2)]
+  PASSED       [main.arithmetic-overflow.6]  line 9  arithmetic overflow on div [!overflow("/", (signed long int)mafec_in_x + (signed long int)mafec_in_y, 2)]
+  PASSED       [main.arithmetic-overflow.7]  line 9  arithmetic overflow on div [!overflow("/", (signed long int)mafec_in_x, 2)]
+  PASSED       [main.arithmetic-overflow.8]  line 9  arithmetic overflow on div [!overflow("/", (signed long int)mafec_in_y, 2)]
 
-** 0 of 8 properties failed, 8 passed
+** 0 of 10 properties failed, 10 passed
 
 VERIFICATION SUCCESSFUL

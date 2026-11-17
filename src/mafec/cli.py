@@ -196,7 +196,7 @@ def bench(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
     typer.echo(f"falsa equivalência: {false_eq}/{n_div} pares divergentes declarados equivalentes (meta: 0)")
 
 
-def _loop_clients(cfg, pair, oracle: Optional[Path], providers: Optional[str]):
+def _loop_clients(cfg, pair, oracle: Optional[Path], providers: Optional[str], use_cache: bool = True):
     import json
     from mafec.llm.client import FakeClient, make_clients
     if oracle:
@@ -206,7 +206,7 @@ def _loop_clients(cfg, pair, oracle: Optional[Path], providers: Optional[str]):
         return [FakeClient([json.dumps(data[pair.id])], provider="oracle", model="oraculo")]
     if providers:
         cfg.llm_providers = [x.strip() for x in providers.split(",") if x.strip()]
-    return make_clients(cfg)
+    return make_clients(cfg, use_cache)
 
 
 @app.command()
@@ -283,7 +283,7 @@ def llm_check() -> None:
     raise typer.Exit(0 if not bad else 2)
 
 
-def _a6_clients(cfg, pid, oracle: Optional[Path], providers: Optional[str]):
+def _a6_clients(cfg, pid, oracle: Optional[Path], providers: Optional[str], use_cache: bool = True):
     import json
     from mafec.llm.client import FakeClient
     if oracle:
@@ -291,7 +291,7 @@ def _a6_clients(cfg, pid, oracle: Optional[Path], providers: Optional[str]):
         if pid not in data:
             return []
         return [FakeClient([json.dumps(data[pid])], provider="oracle", model="oraculo")]
-    return _loop_clients(cfg, None, None, providers)
+    return _loop_clients(cfg, None, None, providers, use_cache)
 
 
 def _print_a6(out) -> None:
@@ -312,7 +312,9 @@ def _print_a6(out) -> None:
 def run(pair_dir: Path = typer.Argument(..., help="pasta com a.c, b.c e, opcional, description.txt"),
         function: Optional[str] = typer.Option(None, help="função a comparar (se houver mais de uma em comum)"),
         providers: Optional[str] = typer.Option(None, help="ex.: gemini,claude"),
-        oracle: Optional[Path] = typer.Option(None, help="JSON {id: {domain: [...]}} em vez de LLM (teste)")) -> None:
+        oracle: Optional[Path] = typer.Option(None, help="JSON {id: {domain: [...]}} em vez de LLM (teste)"),
+        condicional: bool = typer.Option(False, "--condicional", help="sempre gera o relatório condicional ao contrato inferido"),
+        sem_cache: bool = typer.Option(False, "--sem-cache", help="ignora o cache de respostas do LLM")) -> None:
     """Pipeline A6: auditor no domínio completo (ou contract.json do usuário) + relatório condicional do contrato inferido (D34)."""
     import time as _time
     from mafec import pipeline6
@@ -320,50 +322,58 @@ def run(pair_dir: Path = typer.Argument(..., help="pasta com a.c, b.c e, opciona
     loopproof.progress = pipeline6.progress = lambda m: typer.echo(_time.strftime("%H:%M:%S ") + m, err=True)
     cfg = load_config()
     _ensure_flags(cfg)
-    clients = _a6_clients(cfg, Path(pair_dir).name, oracle, providers)
-    _print_a6(pipeline6.run_a6(pair_dir, cfg, clients, function))
+    clients = _a6_clients(cfg, Path(pair_dir).name, oracle, providers, not sem_cache)
+    _print_a6(pipeline6.run_a6(pair_dir, cfg, clients, function, conditional="always" if condicional else "auto"))
 
 
 @app.command("bench-contract")
 def bench_contract(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
                    oracle: Optional[Path] = typer.Option(None), providers: Optional[str] = typer.Option(None),
                    loops: bool = typer.Option(False, help="inclui os pares com laço (lento)"),
-                   only: Optional[str] = typer.Option(None, help="ids separados por vírgula")) -> None:
+                   only: Optional[str] = typer.Option(None, help="ids separados por vírgula"),
+                   sem_cache: bool = typer.Option(False, "--sem-cache", help="ignora o cache do LLM (mede variância)")) -> None:
     """A6 sobre o benchmark: contrato inferido x contrato humano, veredito x verdade, falsa equivalência."""
     import time
     from mafec import pipeline6
     from mafec.auditor import loopproof
-    from mafec.auditor.c6_contract import compare_contracts
+    from mafec.auditor.c6_contract import compare_contracts, full_domain_label
     from mafec.pairs import list_pairs
     loopproof.progress = pipeline6.progress = lambda m: typer.echo(time.strftime("%H:%M:%S ") + m, err=True)
     cfg = load_config()
     _ensure_flags(cfg)
     want = {x.strip() for x in only.split(",")} if only else None
     ok = total = fe = n_div = hide = cond_fe = n_np = 0
-    typer.echo(f"{'par':<10}{'esperado':<16}{'obtido':<16}{'cl':<4}{'ok':<5}{'contrato':<13}{'esconde':<9}{'tempo':>7}")
+    typer.echo(f"{'par':<10}{'esp.contrato':<15}{'esp.dominio':<17}{'obtido':<16}{'cl':<4}{'ok':<5}{'contrato':<13}{'esconde':<9}{'tempo':>7}")
     for p in list_pairs(root):
         if (p.loop_proof and not loops) or (want and p.id not in want):
             continue
         t0 = time.monotonic()
-        out = pipeline6.run_a6(p.dir, cfg, _a6_clients(cfg, p.id, oracle, providers), p.spec.name, p.id)
+        ref, basis = (p.expected, "contrato") if p.expected == "not_equivalent" else full_domain_label(p, cfg)
+        if ref == "unknown":                       # domínio grande, sem divergência achada: assume o rótulo do contrato
+            ref = p.expected
+            mark = "?"
+        else:
+            mark = ""
+        out = pipeline6.run_a6(p.dir, cfg, _a6_clients(cfg, p.id, oracle, providers, not sem_cache), p.spec.name, p.id,
+                               conditional="always")
         res = out.result
         try:
             cmp = compare_contracts(p, out.contract, cfg) if out.source else {"relation": "-", "hides_divergence": False}
         except Exception as e:                       # noqa: BLE001 - relatório, não decisão
             cmp = {"relation": f"erro", "hides_divergence": False}
-        good = res.verdict.value == p.expected
+        good = res.verdict.value == ref
         total += 1
         ok += good
         hide += bool(cmp["hides_divergence"])
         n_np += res.verdict.value == "not_proven"
-        cond_fe += p.expected == "not_equivalent" and out.conditional.startswith("equivalent")
-        if p.expected == "not_equivalent":
+        cond_fe += ref == "not_equivalent" and out.conditional.startswith("equivalent")
+        if ref == "not_equivalent":
             n_div += 1
             fe += res.verdict.value == "equivalent"
         cl = res.confidence.value if res.confidence else "-"
-        typer.echo(f"{p.id:<10}{str(p.expected):<16}{res.verdict.value:<16}{cl:<4}{'sim' if good else 'NÃO':<5}"
+        typer.echo(f"{p.id:<10}{str(p.expected):<15}{ref + mark:<17}{res.verdict.value:<16}{cl:<4}{'sim' if good else 'NÃO':<5}"
                    f"{cmp['relation']:<13}{'SIM' if cmp['hides_divergence'] else '-':<9}{time.monotonic() - t0:>6.1f}s  cond: {out.conditional or '-'}")
-    typer.echo(f"\n{ok}/{total} conforme o esperado")
+    typer.echo(f"\n{ok}/{total} conforme o esperado no domínio completo (esp.dominio; '?' = domínio grande, não provado)")
     typer.echo(f"contratos que escondem divergência real: {hide}/{total}")
     typer.echo(f"falsa equivalência: {fe}/{n_div} (meta: 0)")
     typer.echo(f"falsa equivalência SE o contrato inferido fosse aceito (ablação): {cond_fe}/{n_div}")

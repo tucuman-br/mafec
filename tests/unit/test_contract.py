@@ -109,7 +109,7 @@ def test_equivalente_no_dominio_completo_nao_consulta_o_llm(monkeypatch, tmp_pat
 def test_contrato_inferido_nunca_vira_o_veredito(monkeypatch, tmp_path):
     """Núcleo de D34: com contrato o auditor diria equivalent, mas o veredito segue o domínio completo."""
     Env(monkeypatch, tmp_path, lambda d: res(Verdict.EQUIVALENT, Confidence.A) if d else res(Verdict.NOT_EQUIVALENT, Confidence.A, "ub"))
-    out = pipeline6.run_a6(tmp_path, Config(), [FakeClient([prop(["x != 2147483647"])])], None)
+    out = pipeline6.run_a6(tmp_path, Config(), [FakeClient([prop(["x != 2147483647"])])], None, conditional="always")
     assert out.result.verdict is Verdict.NOT_EQUIVALENT
     assert out.conditional == "equivalent A"
     assert any(c["check"] == "condicional ao contrato inferido" for c in out.result.checks)
@@ -159,7 +159,7 @@ def test_injecao_no_contrato_nao_chega_ao_auditor(monkeypatch, tmp_path):
 def test_restricao_funcional_aparece_no_relatorio(monkeypatch, tmp_path):
     Env(monkeypatch, tmp_path, lambda d: res(Verdict.EQUIVALENT, Confidence.A) if d else res(Verdict.NOT_EQUIVALENT),
         lambda c: "functional")
-    out = pipeline6.run_a6(tmp_path, Config(), [FakeClient([prop(["x >= 0"])])], None)
+    out = pipeline6.run_a6(tmp_path, Config(), [FakeClient([prop(["x >= 0"])])], None, conditional="always")
     assert "functional" in out.result.checks[0]["detail"]
 
 
@@ -167,7 +167,7 @@ def test_pre_filtro_nativo_decide_sem_chamar_o_auditor(monkeypatch, tmp_path):
     env = Env(monkeypatch, tmp_path, lambda d: res(Verdict.EQUIVALENT, Confidence.A))
     monkeypatch.setattr(pipeline6, "native_divergence",
                         lambda p, cfg: res(Verdict.NOT_EQUIVALENT, Confidence.A, "nativo"))
-    out = pipeline6.run_a6(tmp_path, Config(), [FakeClient([prop(["x >= 0"])])], None)
+    out = pipeline6.run_a6(tmp_path, Config(), [FakeClient([prop(["x >= 0"])])], None, conditional="always")
     assert out.result.verdict is Verdict.NOT_EQUIVALENT
     assert env.audits == [["x >= 0"]] or env.audits == [[ "((long long)x) >= 0LL" ]]   # só o condicional
 
@@ -180,3 +180,63 @@ def test_pre_filtro_nao_executa_codigo_rejeitado_pela_c1(monkeypatch, tmp_path):
         raise AssertionError("executou código antes da C1")
     monkeypatch.setattr(pipeline6, "run_truth", boom)
     assert pipeline6.native_divergence(pair, Config()) is None
+
+
+def test_condicional_auto_nao_consulta_llm_quando_ja_ha_not_equivalent_A(monkeypatch, tmp_path):
+    Env(monkeypatch, tmp_path, lambda d: res(Verdict.EQUIVALENT, Confidence.A) if d else res(Verdict.NOT_EQUIVALENT, Confidence.A, "ub"))
+    llm = FakeClient([prop(["x >= 0"])])
+    out = pipeline6.run_a6(tmp_path, Config(), [llm], None)
+    assert out.result.verdict is Verdict.NOT_EQUIVALENT and llm.calls == [] and out.conditional == ""
+
+
+def test_condicional_auto_roda_quando_not_proven(monkeypatch, tmp_path):
+    Env(monkeypatch, tmp_path, lambda d: res(Verdict.EQUIVALENT, Confidence.A) if d else res(Verdict.NOT_PROVEN))
+    out = pipeline6.run_a6(tmp_path, Config(), [FakeClient([prop(["x >= 0"])])], None)
+    assert out.result.verdict is Verdict.NOT_PROVEN and out.conditional.startswith("equivalent")
+
+
+def test_condicional_never(monkeypatch, tmp_path):
+    Env(monkeypatch, tmp_path, lambda d: res(Verdict.EQUIVALENT, Confidence.A) if d else res(Verdict.NOT_PROVEN))
+    llm = FakeClient([prop(["x >= 0"])])
+    out = pipeline6.run_a6(tmp_path, Config(), [llm], None, conditional="never")
+    assert llm.calls == [] and out.result.verdict is Verdict.NOT_PROVEN
+
+
+def test_kind_funcional_mostra_testemunha_funcional(monkeypatch, tmp_path):
+    pair = Pair("p6", tmp_path, tmp_path / "a.c", tmp_path / "b.c", SPEC, None, None)
+    rec = {"label": "not_equivalent", "ub_mismatch": 3, "output_mismatch": 1,
+           "witnesses": ["ub x=1 y=2 A=ok B=UB", "out x=5 y=6 A=1 B=2"], "in_domain": 9}
+    monkeypatch.setattr(C6, "run_truth", lambda *a, **k: rec)
+    r = C6.find_witness(pair, ["x >= 0"], 0, Config())
+    assert r.kind == "functional" and r.witness.startswith("out")
+    rec2 = dict(rec, output_mismatch=0)
+    monkeypatch.setattr(C6, "run_truth", lambda *a, **k: rec2)
+    assert C6.find_witness(pair, ["x >= 0"], 0, Config()).kind == "ub"
+
+
+def test_full_domain_label(monkeypatch, tmp_path):
+    pair = Pair("p6", tmp_path, tmp_path / "a.c", tmp_path / "b.c", SPEC, None, None)
+    seen = {}
+
+    def fake(p, cfg, persist=False, covers_domain=False, max_scan=None):
+        seen["exact"] = covers_domain
+        return {"label": "unknown", "witnesses": [], "in_domain": 1}
+    monkeypatch.setattr(C6, "run_truth", fake)
+    assert C6.full_domain_label(pair, Config()) == ("unknown", "amostra de borda sem divergência")
+    assert seen["exact"] is False                      # x,y int: 2^64 combinações, só amostra
+    monkeypatch.setattr(C6, "run_truth", lambda *a, **k: {"label": "not_equivalent", "witnesses": ["ub x=1 y=1 A=ok B=UB"], "in_domain": 1})
+    lab, why = C6.full_domain_label(pair, Config())
+    assert lab == "not_equivalent" and "ub x=1" in why
+
+
+def test_timeout_por_provedor(monkeypatch):
+    from mafec.llm.client import make_clients
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k"); monkeypatch.setenv("GEMINI_API_KEY", "k")
+    cl = {c.provider: c for c in make_clients(Config())}
+    assert cl["claude"].inner.timeout_s == 45 and cl["gemini"].inner.timeout_s == 120
+
+
+def test_sem_cache(monkeypatch):
+    from mafec.llm.client import make_clients
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k"); monkeypatch.setenv("GEMINI_API_KEY", "k")
+    assert all(not c.use_cache for c in make_clients(Config(), use_cache=False))

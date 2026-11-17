@@ -40,7 +40,7 @@ int main(void) {
     for (long long i1 = R1[k1][0]; i1 <= R1[k1][1]; i1++) {
       int y = (int)i1;
       scanned++;
-      if (!((((long long)x) + ((long long)y) <= 2147483647LL) && (((long long)x) + ((long long)y) >= - 2147483648LL) && (( ((long long)x) % 2LL ) * ( ((long long)y) % 2LL ) <= 0LL) && (!((x >= 0) && (x <= 100) && (y >= 0) && (y <= 100))))) continue;
+      if (!((((long long)x) + ((long long)y) >= - 2147483648LL) && (((long long)x) + ((long long)y) <= 2147483647LL) && (( ((long long)x) + ((long long)y) ) / 2LL == ((long long)x) / 2LL + ((long long)y) / 2LL) && (!((x >= 0) && (x <= 100) && (y >= 0) && (y <= 100))))) continue;
       in_dom++;
       if (i0 == R0[0][0] || i0 == R0[22][1] || i1 == R1[0][0] || i1 == R1[22][1]) edge++;
       int ra = 0, rb = 0;

@@ -5,8 +5,8 @@ Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_019/ub_a.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.287s
-GOTO program processing time: 0.002s
+GOTO program creation time: 0.112s
+GOTO program processing time: 0.000s
 Starting Bounded Model Checking
 Unwinding loop 3 iteration 1   file a.c line 3 column 5 function f_A
 Unwinding loop 3 iteration 2   file a.c line 3 column 5 function f_A
@@ -16,14 +16,14 @@ Unwinding loop 3 iteration 5   file a.c line 3 column 5 function f_A
 Unwinding loop 3 iteration 6   file a.c line 3 column 5 function f_A
 Unwinding loop 3 iteration 7   file a.c line 3 column 5 function f_A
 Not unwinding loop 3 iteration 8   file a.c line 3 column 5 function f_A
-Symex completed in: 0.002s (78 assignments)
+Symex completed in: 0.001s (79 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 47 assignments)
-Generated 17 VCC(s), 17 remaining after simplification (31 assignments)
+Generated 18 VCC(s), 18 remaining after simplification (32 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
-Encoding to solver time: 0.001s
+Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.032s
+Runtime decision procedure: 0.001s
 Building error trace
 
 [Counterexample]
@@ -33,7 +33,7 @@ State 1 file a.c line 9 column 3 function main thread 0
 ----------------------------------------------------
   mafec_in_n = 13573 (00000000 00000000 00110101 00000101)
 
-State 20 file a.c line 3 column 5 function f_A thread 0
+State 21 file a.c line 3 column 5 function f_A thread 0
 ----------------------------------------------------
 Violated property:
   file a.c line 3 column 5 function f_A
@@ -42,11 +42,13 @@ Violated property:
 
 ** Results:
 a.c, function f_A
-  FAILED       [f_A.assertion.1]            line 3  unwinding assertion loop 3
-  NOT CHECKED  [f_A.arithmetic-overflow.1]  line 3  arithmetic overflow on add
-  NOT CHECKED  [f_A.arithmetic-overflow.2]  line 3  arithmetic overflow on add
+  FAILED       [f_A.assertion.1]             line  3  unwinding assertion loop 3
+  NOT CHECKED  [f_A.arithmetic-overflow.1]   line  3  arithmetic overflow on add
+  NOT CHECKED  [f_A.arithmetic-overflow.2]   line  3  arithmetic overflow on add
+a.c, function main
+  NOT CHECKED  [main.arithmetic-overflow.1]  line 10  arithmetic overflow on neg
 
-** 1 of 3 properties failed, 2 not checked
+** 1 of 4 properties failed, 3 not checked
    (this mode stops at the first violation; use --multi-property for a verdict on every property)
 
 VERIFICATION FAILED

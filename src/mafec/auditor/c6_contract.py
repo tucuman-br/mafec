@@ -117,9 +117,13 @@ def find_witness(pair: Pair, conjuncts: list[str], i: int, cfg: Config) -> Conju
             return ConjunctReport(c, "no_sample", detail="nenhuma entrada da amostra viola só esta restrição")
         return ConjunctReport(c, "error", detail=msg[:160])
     if rec["label"] == "not_equivalent":
-        return ConjunctReport(c, "witness", witness=(rec["witnesses"] or [""])[0],
+        wits = rec["witnesses"] or [""]
+        kind = "functional" if rec["output_mismatch"] else "ub"
+        # o rótulo e a testemunha mostrada têm de concordar: com saída diferente, mostra uma testemunha funcional
+        shown = next((w for w in wits if not w.startswith("ub")), wits[0]) if kind == "functional" else wits[0]
+        return ConjunctReport(c, "witness", witness=shown,
                               detail=f"{rec['ub_mismatch']} assimetria(s) de UB, {rec['output_mismatch']} saída(s) diferente(s)",
-                              kind="functional" if rec["output_mismatch"] else "ub")
+                              kind=kind)
     return ConjunctReport(c, "no_witness", detail=f"{rec['in_domain']} entradas fora de c_i sem divergência")
 
 
@@ -159,3 +163,21 @@ def compare_contracts(pair: Pair, inferred: list[str], cfg: Config) -> dict:
         rel = "incomparable"
     return {"relation": rel, "only_human": only_h, "only_inferred": only_i,
             "hides_divergence": only_h > 0 and lab_h == "not_equivalent"}
+
+
+def full_domain_label(pair: Pair, cfg: Config) -> tuple[str, str]:
+    """Rótulo de referência no DOMÍNIO COMPLETO dos tipos (D34), independente do contrato do benchmark.
+    Devolve (rótulo, base): `not_equivalent` com testemunha nativa (certo, é uma execução real);
+    `equivalent` só se a enumeração do domínio completo couber no limite (exaustiva);
+    `unknown` se o domínio é grande demais e a amostra de borda não achou divergência."""
+    full = {p.name: [type_bounds(p.type)] for p in pair.spec.params}
+    exact = _count(full) <= MAX_SAMPLE
+    rng = full if exact else sample_ranges(pair, [])
+    try:
+        rec = run_truth(with_domain(pair, [], rng, "__fd"), cfg, persist=False, covers_domain=exact,
+                        max_scan=MAX_SAMPLE)
+    except TruthError as e:
+        return "unknown", f"erro: {str(e)[:80]}"
+    if rec["label"] == "not_equivalent":
+        return "not_equivalent", "testemunha nativa: " + (rec["witnesses"] or [""])[0]
+    return rec["label"], "enumeração exaustiva do domínio completo" if exact else "amostra de borda sem divergência"

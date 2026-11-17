@@ -1,17 +1,17 @@
-$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_013/ub_b.c --unwind 8 --z3 --timeout 10s --overflow-check --ub-shift-check
+$ /usr/local/bin/esbmc /home/wesley/caicsc/mafec/var/tmp/pair_013/ub_b.c --unwind 8 --z3 --timeout 60s --overflow-check --ub-shift-check
 ESBMC version 8.6.0 64-bit x86_64 linux
 
 Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
 Parsing /home/wesley/caicsc/mafec/var/tmp/pair_013/ub_b.c
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.113s
+GOTO program creation time: 0.112s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
-Symex completed in: 0.000s (20 assignments)
+Symex completed in: 0.000s (21 assignments)
 Caching time: 0.000s (removed 0 assertions)
 Slicing time: 0.000s (removed 13 assignments)
-Generated 3 VCC(s), 3 remaining after simplification (7 assignments)
+Generated 3 VCC(s), 3 remaining after simplification (8 assignments)
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3

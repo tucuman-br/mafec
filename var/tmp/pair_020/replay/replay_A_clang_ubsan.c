@@ -9,7 +9,7 @@ int f(int n) {
 }
 #undef f
 int main(void) {
-  int in_n = (int)(1024LL);
+  int in_n = (int)(4LL);
   int r = f_A(in_n);
   printf("MAFEC_RESULT %lld\n", (long long)r);
   return 0;

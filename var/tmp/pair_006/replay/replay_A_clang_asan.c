@@ -5,8 +5,8 @@
 int f(int x, int y) { return (x + y) / 2; }
 #undef f
 int main(void) {
-  int in_x = (int)(-1073741823LL);
-  int in_y = (int)(1073741824LL);
+  int in_x = (int)(-2147483648LL);
+  int in_y = (int)(-2147483648LL);
   int r = f_A(in_x, in_y);
   printf("MAFEC_RESULT %lld\n", (long long)r);
   return 0;
