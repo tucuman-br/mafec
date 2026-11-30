@@ -34,6 +34,73 @@ def pointer_globals(src: str) -> set[str]:
     return out
 
 
+class Tipos:
+    """Tipos das globais e campos das structs/unions via AST do clang (JSON). Serve para comparar, no ESBMC, campo a
+    campo as globais que alcançam bitfields: o memcmp do ESBMC 8.6.0 falha em objetos idênticos com bitfield."""
+
+    def __init__(self, src: str, inc: list[str]):
+        import json
+        self.glob: dict[str, str] = {}
+        self.rec: dict[str, list[tuple[str, str]]] = {}
+        self._bf: dict[str, bool] = {}
+        cp = subprocess.run(["clang", "-w", "-fsyntax-only", "-Xclang", "-ast-dump=json", *inc, "-x", "c", "-"],
+                            input=src, capture_output=True, text=True)
+        if not cp.stdout.strip():
+            raise RuntimeError("clang sem AST: " + cp.stderr[-200:])
+        for n in json.loads(cp.stdout).get("inner", []):
+            k, nome = n.get("kind"), n.get("name", "")
+            if k == "VarDecl" and GLOB.fullmatch(nome):
+                self.glob[nome] = n["type"]["qualType"]
+            elif k == "RecordDecl" and n.get("completeDefinition") and re.fullmatch(r"[SU]\d+", nome):
+                tag = n.get("tagUsed", "struct")
+                self.rec[f"{tag} {nome}"] = [(f.get("name", ""), f["type"]["qualType"], bool(f.get("isBitfield")))
+                                              for f in n.get("inner", []) if f.get("kind") == "FieldDecl"]
+
+    @staticmethod
+    def partes(q: str) -> tuple[str, list[int], bool]:
+        dims = [int(x) for x in re.findall(r"\[(\d+)\]", q)]
+        base = re.sub(r"\[\d*\]", "", q)
+        ptr = "*" in base or "(" in base
+        base = " ".join(t for t in base.split() if t not in ("const", "volatile", "restrict"))
+        return base, dims, ptr
+
+    def tem_bitfield(self, q: str, vistos: frozenset = frozenset()) -> bool:
+        base, _, ptr = self.partes(q)
+        if ptr or base not in self.rec or base in vistos:
+            return False
+        if base not in self._bf:
+            self._bf[base] = any(bf or self.tem_bitfield(t, vistos | {base}) for _, t, bf in self.rec[base])
+        return self._bf[base]
+
+    def igualdade(self, g: str, a: str, b: str, limite: int = 3000) -> str | None:
+        """Expressão C (conjunção) que compara a e b campo a campo; None se grande demais ou tipo desconhecido."""
+        out: list[str] = []
+
+        def elem(base: str, x: str, y: str) -> None:
+            if len(out) > limite:
+                return
+            if base in self.rec:
+                for nome, t, _bf in self.rec[base]:
+                    if nome:
+                        tipo(t, f"{x}.{nome}", f"{y}.{nome}")
+            elif re.search(r"\b(float|double)\b", base):
+                out.append(f"memcmp((const void *)&{x}, (const void *)&{y}, sizeof({x})) == 0")
+            else:
+                out.append(f"({x} == {y})")
+
+        def tipo(q: str, x: str, y: str) -> None:
+            base, dims, ptr = self.partes(q)
+            if ptr:
+                return                                   # ponteiro: aponta para objetos distintos em A e B
+            import itertools
+            for idx in itertools.product(*[range(d) for d in dims]):
+                suf = "".join(f"[{i}]" for i in idx)
+                elem(base, x + suf, y + suf)
+
+        tipo(self.glob[g], a, b)
+        return None if len(out) > limite or not out else " && ".join(out)
+
+
 def prep(src: str, tag: str) -> tuple[str, set[str]]:
     src = INC.sub("", src)
     names = sorted(set(REN.findall(src)))
@@ -70,7 +137,8 @@ static void __eqb_cmp(const char *name, const void *pa, const void *pb, unsigned
 """
 
 
-def build(a: str, b: str, skip: set[str] | None = None, checks: str = "todos") -> tuple[str, list[str], list[str]]:
+def build(a: str, b: str, skip: set[str] | None = None, checks: str = "todos", inc: list[str] | None = None,
+          campo: bool = True) -> tuple[str, list[str], list[str]]:
     """skip: globais a omitir (ponteiros descobertos na execução nativa). None = todas as candidatas (modo nativo)."""
     sa, ga = prep(a, "A")
     sb, gb = prep(b, "B")
@@ -78,6 +146,12 @@ def build(a: str, b: str, skip: set[str] | None = None, checks: str = "todos") -
     common = [g for g in cand if not (skip and g in skip)]
     emit = common if checks in ("todos", "globais") else []
     skipped = sorted((set(GLOB.findall(a)) | set(GLOB.findall(b))) - set(common))
+    tipos = None
+    if campo and inc is not None and emit:
+        try:
+            tipos = Tipos(a, inc)
+        except Exception as e:                             # sem clang/AST: volta ao memcmp para todas
+            print(f"aviso: AST indisponível ({e}); usando memcmp", file=sys.stderr)
     head = ('#include "csmith.h"\n#include <stdio.h>\n#include <string.h>\n'
             "static unsigned long long __eqb_hA = 1469598103934665603ULL, __eqb_hB = 1469598103934665603ULL;\n"
             "static unsigned long __eqb_nA, __eqb_nB;\n"
@@ -87,7 +161,10 @@ def build(a: str, b: str, skip: set[str] | None = None, checks: str = "todos") -
     chk = ["#ifdef __EQB_VERIF__", "#define EQB(c, m) __ESBMC_assert((c), (m))", "#endif", "int main(void) {",
            "#ifndef __EQB_VERIF__", "  __eqb_maps();", "#endif", "  main_A(1, 0); main_B(1, 0);"]
     for g in emit:
-        chk.append(f"#ifdef __EQB_VERIF__\n  EQB(memcmp((const void *)&{g}_A, (const void *)&{g}_B, sizeof({g}_A)) == 0, \"{g}\");\n#else\n"
+        ver = f"memcmp((const void *)&{g}_A, (const void *)&{g}_B, sizeof({g}_A)) == 0"
+        if tipos and g in tipos.glob and tipos.tem_bitfield(tipos.glob[g]):
+            ver = tipos.igualdade(g, f"{g}_A", f"{g}_B") or ver
+        chk.append(f"#ifdef __EQB_VERIF__\n  EQB({ver}, \"{g}\");\n#else\n"
                    f"  __eqb_cmp(\"{g}\", (const void *)&{g}_A, (const void *)&{g}_B, sizeof({g}_A));\n#endif")
     sink_on = checks in ("todos", "sink")
     chk += ["#ifdef __EQB_VERIF__", '  EQB(' + ('__eqb_nA == __eqb_nB && __eqb_hA == __eqb_hB' if sink_on else '1') + ', "sequencia de escritas em csmith_sink_");',
@@ -110,6 +187,7 @@ def main() -> None:
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--checks", choices=["todos", "sink", "globais"], default="todos", help="o que o ESBMC compara (isola o gargalo)")
     ap.add_argument("--flags", default="--no-bounds-check --no-pointer-check --no-div-by-zero-check --z3", help="flags do ESBMC (padrão = consulta de equivalência do MAFEC)")
+    ap.add_argument("--sem-campo", action="store_true", help="usa memcmp também para globais com bitfield (comportamento antigo)")
     ap.add_argument("--detalhe", action="store_true", help="mostra a propriedade violada completa do ESBMC")
     a = ap.parse_args()
     if a.dados.suffix == ".parquet":
@@ -142,7 +220,7 @@ def main() -> None:
                 except subprocess.TimeoutExpired:
                     nat = "timeout"
         if a.esbmc:
-            src, common, skipped = build(r["program_1_code"], r["program_2_code"], skip=ptrg, checks=a.checks)
+            src, common, skipped = build(r["program_1_code"], r["program_2_code"], skip=ptrg, checks=a.checks, inc=inc, campo=not a.sem_campo)
             f = a.workdir / f"miter_{pid}_esbmc.c"
             f.write_text(src, encoding="utf-8")
         if a.esbmc:
