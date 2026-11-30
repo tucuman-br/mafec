@@ -1,0 +1,31 @@
+par       ref              A1      A3      A4      A5      
+pair_001  equivalent       EQ      EQ      EQ      EQ      
+pair_002  equivalent       EQ      EQ      EQ      EQ      
+pair_003  not_equivalent   NE      NE      NE      NE      
+pair_004  not_equivalent   NE      NE      NE      NE      
+pair_005  not_equivalent   NE      NE      NE      NE      
+pair_006  not_equivalent   NE      NE      NE      NE      
+pair_007  equivalent       EQ      EQ      EQ      EQ      
+pair_008  equivalent       EQ      EQ      EQ      EQ      
+pair_009  not_equivalent   NE      NE      NE      NE      
+pair_010  not_equivalent   NE      NE      NE      NE      
+pair_011  equivalent       EQ      EQ      EQ      EQ      
+pair_012  equivalent       EQ      EQ      NP*     NP*     
+pair_013  not_equivalent   NE      NE      NE      NE      
+pair_014  equivalent       EQ      EQ      EQ      EQ      
+pair_015  not_equivalent   NE      NE      NE      NE      
+pair_016  equivalent       EQ      EQ      EQ      EQ      
+pair_017  not_equivalent   NE      NE      NE      NE      
+pair_018  equivalent       EQ      EQ      EQ      EQ      
+
+(* = diferente do rótulo; EQ equivalent, NE not_equivalent, NP not_proven)
+baseline acertos   falsa equiv.  falso neg.  not_proven  chamadas     tempo
+A1       18/18      0/9           0           0           18            0.0s
+A3       18/18      0/9           0           0           72          343.4s
+A4       17/18      0/9           0           1           18          164.9s
+A5       17/18      0/9           0           1           37          109.3s
+
+motivos dos not_proven (por baseline):
+  A4 x1: z3: invalid resposta sem campo smt2
+  A5 x1: sem formalização aprovada em 3 rodadas (último: invalid resposta sem campo smt2)
+resultado gravado em var/baselines/run_claude.json

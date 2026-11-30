@@ -1,0 +1,38 @@
+par       ref              A1      A2      A3      A4      A5      A7      
+pair_001  equivalent       EQ      EQ      EQ      EQ      EQ      EQ      
+pair_002  equivalent       EQ      EQ      EQ      EQ      EQ      EQ      
+pair_003  not_equivalent   NE      NE      NE      NE      NE      NE      
+pair_004  not_equivalent   NE      NE      NE      NP*     NP*     EQ*     
+pair_005  not_equivalent   NE      NE      NP*     NP*     NP*     NE      
+pair_006  not_equivalent   NP*     NP*     NP*     NP*     NP*     NE      
+pair_007  equivalent       NP*     NP*     NP*     NP*     NP*     EQ      
+pair_008  equivalent       NP*     NP*     NP*     NP*     NP*     EQ      
+pair_009  not_equivalent   NP*     NP*     NP*     NP*     NP*     NE      
+pair_010  not_equivalent   NP*     NP*     NP*     NP*     NP*     NE      
+pair_011  equivalent       NP*     NP*     NP*     NP*     NP*     EQ      
+pair_012  equivalent       NP*     NP*     NP*     NP*     NP*     EQ      
+pair_013  not_equivalent   NP*     NP*     NP*     NP*     NP*     NE      
+pair_014  equivalent       NP*     NP*     NP*     NP*     NP*     EQ      
+pair_015  not_equivalent   NP*     NP*     NP*     NP*     NP*     NE      
+pair_016  equivalent       NP*     NP*     NP*     NP*     NP*     EQ      
+pair_017  not_equivalent   NP*     NP*     NP*     NP*     NP*     NE      
+pair_018  equivalent       NP*     NP*     NP*     NP*     NP*     EQ      
+
+(* = diferente do rótulo; EQ equivalent, NE not_equivalent, NP not_proven)
+baseline acertos   falsa equiv.  falso neg.  not_proven  chamadas     tempo
+A1       5/18      0/9           0           13          5             3.4s
+A2       5/18      0/9           0           13          36            0.0s
+A3       4/18      0/9           0           14          16           16.1s
+A4       3/18      0/9           0           15          3             0.6s
+A5       3/18      0/9           0           15          6            12.2s
+A7       17/18      1/9           0           0           0             6.2s
+
+motivos dos not_proven (por baseline):
+  A1 x13: falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)
+  A2 x7: sem maioria: gemini=not_proven, claude=equivalent
+  A2 x6: sem maioria: gemini=not_proven, claude=not_equivalent
+  A3 x14: falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)
+  A4 x14: falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)
+  A4 x1: falha do LLM: HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. F
+  A5 x15: falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)
+resultado gravado em var/baselines/run1.json

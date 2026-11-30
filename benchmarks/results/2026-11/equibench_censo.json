@@ -1,0 +1,21 @@
+{
+  "programas": 800,
+  "pares": 400,
+  "contagem": {
+    "include_csmith": 800,
+    "macros_safe_math": 779,
+    "volatile": 800,
+    "static": 800,
+    "global_com_ou_sem_init": 800,
+    "struct_ou_union": 456,
+    "campo_de_bits": 292,
+    "ponteiro": 800,
+    "array": 800,
+    "tipo_64_bits": 800,
+    "laco_for_while": 800,
+    "printf_ou_io": 800,
+    "goto": 152,
+    "pragma_ou_define": 156
+  },
+  "linhas_mediana": 276
+}

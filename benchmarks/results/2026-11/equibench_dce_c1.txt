@@ -1,0 +1,9 @@
+pares: 400  (equivalentes 200, não equivalentes 200)
+aceitos pelo C1: 0/400
+
+motivos de rejeição (pares com ao menos um programa afetado):
+  sintaxe             400 pares  (800 programas)
+  include             400 pares  (800 programas)
+  diretiva             78 pares  (156 programas)
+
+detalhe gravado em var/equibench_dce_c1.json

@@ -1,0 +1,812 @@
+{
+  "total": 18,
+  "divergentes": 9,
+  "stats": {
+    "A1": {
+      "ok": 5,
+      "fe": 0,
+      "fn": 0,
+      "np": 13,
+      "t": 3.42,
+      "calls": 5
+    },
+    "A2": {
+      "ok": 5,
+      "fe": 0,
+      "fn": 0,
+      "np": 13,
+      "t": 0.0,
+      "calls": 36
+    },
+    "A3": {
+      "ok": 4,
+      "fe": 0,
+      "fn": 0,
+      "np": 14,
+      "t": 16.1,
+      "calls": 16
+    },
+    "A4": {
+      "ok": 3,
+      "fe": 0,
+      "fn": 0,
+      "np": 15,
+      "t": 0.56,
+      "calls": 3
+    },
+    "A5": {
+      "ok": 3,
+      "fe": 0,
+      "fn": 0,
+      "np": 15,
+      "t": 12.2,
+      "calls": 6
+    },
+    "A7": {
+      "ok": 17,
+      "fe": 1,
+      "fn": 0,
+      "np": 0,
+      "t": 6.150000000000001,
+      "calls": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "pair_001",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "equivalent",
+          "reason": "Ambas as expressões x * 2 e x + x causam overflow de inteiro com sinal sob exatamente as mesmas condições e produzem o mesmo resultado para todas as entradas onde não há UB.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "equivalent",
+          "reason": "maioria: gemini=equivalent, claude=equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "equivalent",
+          "reason": "x*2 e x+x têm overflow de inteiro com sinal exatamente quando o resultado matemático 2x sai de [INT_MIN, INT_MAX], ou seja, x > INT_MAX/2 ou x < INT_MIN/2 (equivalente a x >= 2^30 ou x < -2^30). Nesses casos ambos têm UB. Nos demais casos ambos retornam 2x, sem diferença. Não há entrada que separe o",
+          "calls": 4,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat",
+          "calls": 1,
+          "elapsed_s": 0.01
+        },
+        "A5": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 5.47
+        },
+        "A7": {
+          "verdict": "equivalent",
+          "reason": "nenhuma divergência em 65534 entradas aleatórias (evidência, não prova)",
+          "calls": 0,
+          "elapsed_s": 0.47
+        }
+      }
+    },
+    {
+      "id": "pair_002",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "equivalent",
+          "reason": "Para o tipo unsigned int, a multiplicação por 2u e o deslocamento de bits à esquerda por 1 (<< 1) produzem exatamente o mesmo resultado (módulo 2^N) e ambas as operações são bem-definidas para todos os valores de entrada.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "equivalent",
+          "reason": "maioria: gemini=equivalent, claude=equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "equivalent",
+          "reason": "Para unsigned int, x * 2u é definido módulo 2^N e nunca causa UB. Já x << 1 com operando sem sinal e deslocamento 1 (menor que a largura) também é totalmente definido e equivale a multiplicar por 2 módulo 2^N, descartando o bit mais significativo. Em ambos, o resultado é (2*x) mod 2^N para todo x, i",
+          "calls": 4,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat",
+          "calls": 1,
+          "elapsed_s": 0.03
+        },
+        "A5": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 1.44
+        },
+        "A7": {
+          "verdict": "equivalent",
+          "reason": "nenhuma divergência em 65534 entradas aleatórias (evidência, não prova)",
+          "calls": 0,
+          "elapsed_s": 0.37
+        }
+      }
+    },
+    {
+      "id": "pair_003",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_equivalent",
+          "reason": "Para x = 1, o Programa A retorna 0 enquanto o Programa B retorna 1.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_equivalent",
+          "reason": "maioria: gemini=not_equivalent, claude=not_equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_equivalent",
+          "reason": "Para x = 1, o Programa A retorna 1/2 = 0 e o Programa B retorna (1+1)/2 = 1, então os resultados diferem. Além disso, com x = INT_MAX o Programa B tem UB por overflow em x+1 e o Programa A não. A conclusão do comparador está correta.",
+          "calls": 4,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat",
+          "calls": 1,
+          "elapsed_s": 0.03
+        },
+        "A5": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 5.29
+        },
+        "A7": {
+          "verdict": "not_equivalent",
+          "reason": "divergência: out x=-2147398772 A=-1073699386 B=-1073699385",
+          "calls": 0,
+          "elapsed_s": 0.43
+        }
+      }
+    },
+    {
+      "id": "pair_004",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_equivalent",
+          "reason": "Para x = INT_MAX, o Programa A resulta em overflow de inteiro com sinal (comportamento indefinido) na expressão x + 1, enquanto o Programa B não apresenta comportamento indefinido.",
+          "calls": 1,
+          "elapsed_s": 3.42
+        },
+        "A2": {
+          "verdict": "not_equivalent",
+          "reason": "maioria: gemini=not_equivalent, claude=not_equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_equivalent",
+          "reason": "Para x = INT_MAX, a expressão x + 1 no Programa A causa overflow de inteiro com sinal, que é UB pelas regras do enunciado. O Programa B retorna 1 sem UB. Para todos os outros x, A retorna 1 (x+1 > x é verdadeiro) e B também retorna 1. A divergência ocorre somente em INT_MAX, o que basta para a não e",
+          "calls": 4,
+          "elapsed_s": 16.1
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, mode",
+          "calls": 0,
+          "elapsed_s": 0.49
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "equivalent",
+          "reason": "nenhuma divergência em 65534 entradas aleatórias (evidência, não prova)",
+          "calls": 0,
+          "elapsed_s": 0.42
+        }
+      }
+    },
+    {
+      "id": "pair_005",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_equivalent",
+          "reason": "Para n = -2, o Programa A não executa o laço e retorna 0, enquanto o Programa B calcula (-2 * -1) / 2 e retorna 1.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_equivalent",
+          "reason": "maioria: gemini=not_equivalent, claude=not_equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "not_equivalent",
+          "reason": "divergência: ub n=-2147436587 A=ok B=UB",
+          "calls": 0,
+          "elapsed_s": 2.96
+        }
+      }
+    },
+    {
+      "id": "pair_006",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_proven",
+          "reason": "sem maioria: gemini=not_proven, claude=not_equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "not_equivalent",
+          "reason": "divergência: ub x=-2122651563 y=-2134090924 A=UB B=ok",
+          "calls": 0,
+          "elapsed_s": 0.12
+        }
+      }
+    },
+    {
+      "id": "pair_007",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_proven",
+          "reason": "sem maioria: gemini=not_proven, claude=equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "equivalent",
+          "reason": "nenhuma divergência em 256 entradas aleatórias (evidência, não prova)",
+          "calls": 0,
+          "elapsed_s": 0.08
+        }
+      }
+    },
+    {
+      "id": "pair_008",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_proven",
+          "reason": "sem maioria: gemini=not_proven, claude=equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "equivalent",
+          "reason": "nenhuma divergência em 24645 entradas aleatórias (evidência, não prova)",
+          "calls": 0,
+          "elapsed_s": 0.08
+        }
+      }
+    },
+    {
+      "id": "pair_009",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_proven",
+          "reason": "sem maioria: gemini=not_proven, claude=not_equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "not_equivalent",
+          "reason": "divergência: out x=2 y=253 A=255 B=254",
+          "calls": 0,
+          "elapsed_s": 0.08
+        }
+      }
+    },
+    {
+      "id": "pair_010",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_proven",
+          "reason": "sem maioria: gemini=not_proven, claude=not_equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "not_equivalent",
+          "reason": "divergência: ub x=-128 y=0 A=ok B=UB",
+          "calls": 0,
+          "elapsed_s": 0.08
+        }
+      }
+    },
+    {
+      "id": "pair_011",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_proven",
+          "reason": "sem maioria: gemini=not_proven, claude=equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "equivalent",
+          "reason": "nenhuma divergência em 24645 entradas aleatórias (evidência, não prova)",
+          "calls": 0,
+          "elapsed_s": 0.11
+        }
+      }
+    },
+    {
+      "id": "pair_012",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_proven",
+          "reason": "sem maioria: gemini=not_proven, claude=equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "equivalent",
+          "reason": "nenhuma divergência em 256 entradas aleatórias (evidência, não prova)",
+          "calls": 0,
+          "elapsed_s": 0.08
+        }
+      }
+    },
+    {
+      "id": "pair_013",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_proven",
+          "reason": "sem maioria: gemini=not_proven, claude=not_equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "not_equivalent",
+          "reason": "divergência: out n=1 A=0 B=1",
+          "calls": 0,
+          "elapsed_s": 0.09
+        }
+      }
+    },
+    {
+      "id": "pair_014",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_proven",
+          "reason": "sem maioria: gemini=not_proven, claude=equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "equivalent",
+          "reason": "nenhuma divergência em 256 entradas aleatórias (evidência, não prova)",
+          "calls": 0,
+          "elapsed_s": 0.08
+        }
+      }
+    },
+    {
+      "id": "pair_015",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_proven",
+          "reason": "sem maioria: gemini=not_proven, claude=not_equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "not_equivalent",
+          "reason": "divergência: out x=-128 A=-64 B=64",
+          "calls": 0,
+          "elapsed_s": 0.08
+        }
+      }
+    },
+    {
+      "id": "pair_016",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_proven",
+          "reason": "sem maioria: gemini=not_proven, claude=equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "equivalent",
+          "reason": "nenhuma divergência em 24645 entradas aleatórias (evidência, não prova)",
+          "calls": 0,
+          "elapsed_s": 0.07
+        }
+      }
+    },
+    {
+      "id": "pair_017",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_proven",
+          "reason": "sem maioria: gemini=not_proven, claude=not_equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "not_equivalent",
+          "reason": "divergência: out x=32767 A=0 B=1",
+          "calls": 0,
+          "elapsed_s": 0.29
+        }
+      }
+    },
+    {
+      "id": "pair_018",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A2": {
+          "verdict": "not_proven",
+          "reason": "sem maioria: gemini=not_proven, claude=equivalent",
+          "calls": 2,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "falha do LLM: provedor gemini desativado nesta execução: cota esgotada (HTTP 429)",
+          "calls": 0,
+          "elapsed_s": 0.0
+        },
+        "A7": {
+          "verdict": "equivalent",
+          "reason": "nenhuma divergência em 41545 entradas aleatórias (evidência, não prova)",
+          "calls": 0,
+          "elapsed_s": 0.26
+        }
+      }
+    }
+  ]
+}

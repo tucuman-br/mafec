@@ -1,0 +1,29 @@
+par       ref              A8      
+pair_001  equivalent       NP*     
+pair_002  equivalent       EQ      
+pair_003  not_equivalent   NE      
+pair_004  not_equivalent   NE      
+pair_005  not_equivalent   NP*     
+pair_006  not_equivalent   NE      
+pair_007  equivalent       EQ      
+pair_008  equivalent       EQ      
+pair_009  not_equivalent   NE      
+pair_010  not_equivalent   NE      
+pair_011  equivalent       NP*     
+pair_012  equivalent       NP*     
+pair_013  not_equivalent   NP*     
+pair_014  equivalent       EQ      
+pair_015  not_equivalent   NE      
+pair_016  equivalent       EQ      
+pair_017  not_equivalent   NE      
+pair_018  equivalent       EQ      
+
+(* = diferente do rótulo; EQ equivalent, NE not_equivalent, NP not_proven)
+baseline acertos   falsa equiv.  falso neg.  not_proven  chamadas     tempo
+A8       13/18      0/9           0           5           0             8.2s
+
+motivos dos not_proven (por baseline):
+  A8 x2: UB nos dois programas: assimetria exige consulta conjunta (Etapa 4)
+  A8 x2: ub_a: limite de desenrolamento insuficiente (k=10)
+  A8 x1: ub_a: limite de desenrolamento insuficiente (k=12)
+resultado gravado em var/baselines/run_a8_full.json

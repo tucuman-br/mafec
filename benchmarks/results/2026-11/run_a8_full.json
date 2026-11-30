@@ -1,0 +1,232 @@
+{
+  "total": 18,
+  "divergentes": 9,
+  "stats": {
+    "A8": {
+      "ok": 13,
+      "fe": 0,
+      "fn": 0,
+      "np": 5,
+      "t": 8.200000000000001,
+      "calls": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "pair_001",
+      "ref": "equivalent",
+      "results": {
+        "A8": {
+          "verdict": "not_proven",
+          "reason": "UB nos dois programas: assimetria exige consulta conjunta (Etapa 4)",
+          "calls": 0,
+          "elapsed_s": 0.42
+        }
+      }
+    },
+    {
+      "id": "pair_002",
+      "ref": "equivalent",
+      "results": {
+        "A8": {
+          "verdict": "equivalent",
+          "reason": "UNSAT: sem divergência em D com k=8 (laços totalmente desenrolados)",
+          "calls": 0,
+          "elapsed_s": 0.51
+        }
+      }
+    },
+    {
+      "id": "pair_003",
+      "ref": "not_equivalent",
+      "results": {
+        "A8": {
+          "verdict": "not_equivalent",
+          "reason": "assimetria de UB: só o programa B tem UB em D (file b.c line 1 column 16 function f_B | arithmetic overflow on add | CWE: CWE-190, CWE-191 | !overflow(\"+\", x, 1))",
+          "calls": 0,
+          "elapsed_s": 0.33
+        }
+      }
+    },
+    {
+      "id": "pair_004",
+      "ref": "not_equivalent",
+      "results": {
+        "A8": {
+          "verdict": "not_equivalent",
+          "reason": "assimetria de UB: só o programa A tem UB em D (file a.c line 1 column 16 function f_A | arithmetic overflow on add | CWE: CWE-190, CWE-191 | !overflow(\"+\", x, 1))",
+          "calls": 0,
+          "elapsed_s": 0.35
+        }
+      }
+    },
+    {
+      "id": "pair_005",
+      "ref": "not_equivalent",
+      "results": {
+        "A8": {
+          "verdict": "not_proven",
+          "reason": "ub_a: limite de desenrolamento insuficiente (k=12)",
+          "calls": 0,
+          "elapsed_s": 0.39
+        }
+      }
+    },
+    {
+      "id": "pair_006",
+      "ref": "not_equivalent",
+      "results": {
+        "A8": {
+          "verdict": "not_equivalent",
+          "reason": "assimetria de UB: só o programa A tem UB em D (file a.c line 1 column 23 function f_A | arithmetic overflow on add | CWE: CWE-190, CWE-191 | !overflow(\"+\", x, y))",
+          "calls": 0,
+          "elapsed_s": 0.45
+        }
+      }
+    },
+    {
+      "id": "pair_007",
+      "ref": "equivalent",
+      "results": {
+        "A8": {
+          "verdict": "equivalent",
+          "reason": "UNSAT: sem divergência em D com k=8 (laços totalmente desenrolados)",
+          "calls": 0,
+          "elapsed_s": 0.57
+        }
+      }
+    },
+    {
+      "id": "pair_008",
+      "ref": "equivalent",
+      "results": {
+        "A8": {
+          "verdict": "equivalent",
+          "reason": "UNSAT: sem divergência em D com k=8 (laços totalmente desenrolados)",
+          "calls": 0,
+          "elapsed_s": 0.51
+        }
+      }
+    },
+    {
+      "id": "pair_009",
+      "ref": "not_equivalent",
+      "results": {
+        "A8": {
+          "verdict": "not_equivalent",
+          "reason": "SAT: saídas diferentes (candidato, sem reprodução)",
+          "calls": 0,
+          "elapsed_s": 0.54
+        }
+      }
+    },
+    {
+      "id": "pair_010",
+      "ref": "not_equivalent",
+      "results": {
+        "A8": {
+          "verdict": "not_equivalent",
+          "reason": "assimetria de UB: só o programa B tem UB em D (file b.c line 1 column 39 function f_B | division by zero | CWE: CWE-369 | (signed int)y != 0)",
+          "calls": 0,
+          "elapsed_s": 0.41
+        }
+      }
+    },
+    {
+      "id": "pair_011",
+      "ref": "equivalent",
+      "results": {
+        "A8": {
+          "verdict": "not_proven",
+          "reason": "UB nos dois programas: assimetria exige consulta conjunta (Etapa 4)",
+          "calls": 0,
+          "elapsed_s": 0.36
+        }
+      }
+    },
+    {
+      "id": "pair_012",
+      "ref": "equivalent",
+      "results": {
+        "A8": {
+          "verdict": "not_proven",
+          "reason": "ub_a: limite de desenrolamento insuficiente (k=10)",
+          "calls": 0,
+          "elapsed_s": 0.37
+        }
+      }
+    },
+    {
+      "id": "pair_013",
+      "ref": "not_equivalent",
+      "results": {
+        "A8": {
+          "verdict": "not_proven",
+          "reason": "ub_a: limite de desenrolamento insuficiente (k=10)",
+          "calls": 0,
+          "elapsed_s": 0.39
+        }
+      }
+    },
+    {
+      "id": "pair_014",
+      "ref": "equivalent",
+      "results": {
+        "A8": {
+          "verdict": "equivalent",
+          "reason": "UNSAT: sem divergência em D com k=10 (laços totalmente desenrolados)",
+          "calls": 0,
+          "elapsed_s": 0.52
+        }
+      }
+    },
+    {
+      "id": "pair_015",
+      "ref": "not_equivalent",
+      "results": {
+        "A8": {
+          "verdict": "not_equivalent",
+          "reason": "SAT: saídas diferentes (candidato, sem reprodução)",
+          "calls": 0,
+          "elapsed_s": 0.49
+        }
+      }
+    },
+    {
+      "id": "pair_016",
+      "ref": "equivalent",
+      "results": {
+        "A8": {
+          "verdict": "equivalent",
+          "reason": "UNSAT: sem divergência em D com k=8 (laços totalmente desenrolados)",
+          "calls": 0,
+          "elapsed_s": 0.55
+        }
+      }
+    },
+    {
+      "id": "pair_017",
+      "ref": "not_equivalent",
+      "results": {
+        "A8": {
+          "verdict": "not_equivalent",
+          "reason": "SAT: saídas diferentes (candidato, sem reprodução)",
+          "calls": 0,
+          "elapsed_s": 0.51
+        }
+      }
+    },
+    {
+      "id": "pair_018",
+      "ref": "equivalent",
+      "results": {
+        "A8": {
+          "verdict": "equivalent",
+          "reason": "UNSAT: sem divergência em D com k=8 (laços totalmente desenrolados)",
+          "calls": 0,
+          "elapsed_s": 0.53
+        }
+      }
+    }
+  ]
+}

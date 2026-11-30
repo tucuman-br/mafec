@@ -1,0 +1,580 @@
+{
+  "total": 18,
+  "divergentes": 9,
+  "stats": {
+    "A1": {
+      "ok": 18,
+      "fe": 0,
+      "fn": 0,
+      "np": 0,
+      "t": 0.04,
+      "calls": 18
+    },
+    "A3": {
+      "ok": 18,
+      "fe": 0,
+      "fn": 0,
+      "np": 0,
+      "t": 343.4,
+      "calls": 72
+    },
+    "A4": {
+      "ok": 17,
+      "fe": 0,
+      "fn": 0,
+      "np": 1,
+      "t": 164.89999999999998,
+      "calls": 18
+    },
+    "A5": {
+      "ok": 17,
+      "fe": 0,
+      "fn": 0,
+      "np": 1,
+      "t": 109.3,
+      "calls": 37
+    }
+  },
+  "rows": [
+    {
+      "id": "pair_001",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "equivalent",
+          "reason": "x * 2 e x + x têm overflow de inteiro com sinal exatamente quando x > INT_MAX/2 ou x < INT_MIN/2, ou seja, quando 2x não cabe em int. Nesses casos ambos têm UB. Nos demais casos, ambos retornam 2x, o mesmo valor.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "equivalent",
+          "reason": "Para todo int x, x * 2 e x + x têm o mesmo valor matemático 2*x. Se 2*x cabe em int, ou seja, x está em [-1073741824, 1073741823], os dois retornam o mesmo valor. Caso contrário (x < -1073741824 ou x > 1073741823), o resultado não é representável em int, então ambos têm overflow de inteiro com sinal",
+          "calls": 4,
+          "elapsed_s": 14.69
+        },
+        "A4": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat",
+          "calls": 1,
+          "elapsed_s": 10.05
+        },
+        "A5": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 4.2
+        }
+      }
+    },
+    {
+      "id": "pair_002",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "equivalent",
+          "reason": "Para unsigned int, x * 2u é calculado módulo 2^N e nunca causa UB. x << 1 também é bem definido para unsigned, porque o deslocamento de 1 é menor que a largura do tipo e os bits que saem são descartados, o que dá o mesmo resultado módulo 2^N. Os dois programas retornam (2*x) mod 2^N para toda entrad",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "equivalent",
+          "reason": "Para unsigned int, x * 2u é aritmética sem sinal e dá (2*x) mod 2^N, sem UB. x << 1 com operando sem sinal e deslocamento 1 (menor que a largura do tipo) também é bem definido e dá (x*2) mod 2^N, com bits altos descartados. Não há promoção para int, porque unsigned int já tem posto igual ou superior",
+          "calls": 4,
+          "elapsed_s": 13.46
+        },
+        "A4": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat",
+          "calls": 1,
+          "elapsed_s": 4.11
+        },
+        "A5": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 4.82
+        }
+      }
+    },
+    {
+      "id": "pair_003",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_equivalent",
+          "reason": "Para x=1, A retorna 1/2 = 0 e B retorna (1+1)/2 = 1, então os resultados diferem. Além disso, para x=INT_MAX, B tem UB por overflow de x+1, enquanto A não tem UB.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_equivalent",
+          "reason": "Para x = 1, A devolve 1/2 = 0 (divisão inteira trunca em direção a zero) e B devolve (1+1)/2 = 1, então os resultados diferem. Além disso, para x = INT_MAX, x+1 causa overflow de inteiro com sinal (UB) em B, enquanto A devolve INT_MAX/2 sem UB. A conclusão do comparador está correta.",
+          "calls": 4,
+          "elapsed_s": 12.3
+        },
+        "A4": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat",
+          "calls": 1,
+          "elapsed_s": 6.99
+        },
+        "A5": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 2.24
+        }
+      }
+    },
+    {
+      "id": "pair_004",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_equivalent",
+          "reason": "Com x = INT_MAX, o Programa A calcula x + 1, que causa overflow de inteiro com sinal e portanto é UB. O Programa B retorna 1 sem UB. Para todo outro x, A retorna 1, igual a B. Como existe uma entrada em que só A tem UB, os programas não são equivalentes pela definição dada, embora um compilador poss",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_equivalent",
+          "reason": "Para x == INT_MAX, o Programa A avalia x + 1 em int, o que causa overflow de inteiro com sinal e, pela definição dada, é UB. O Programa B retorna 1 sem UB nessa entrada. Para qualquer outro x, x + 1 não estoura, x + 1 > x é verdadeiro e ambos retornam 1. Assim, a única diferença é em INT_MAX, mas ba",
+          "calls": 4,
+          "elapsed_s": 13.79
+        },
+        "A4": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat",
+          "calls": 1,
+          "elapsed_s": 7.47
+        },
+        "A5": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 6.22
+        }
+      }
+    },
+    {
+      "id": "pair_005",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_equivalent",
+          "reason": "Para n negativo, A não entra no laço e retorna 0, enquanto B calcula n*(n+1)/2, que em geral é diferente de 0. Além disso, B tem overflow em n*(n+1) para valores como n=46341, onde A não tem overflow, pois a soma 1073767311 cabe em int.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_equivalent",
+          "reason": "Confirmei os dois contraexemplos. Para n = -2, A não entra no laço e retorna 0, enquanto B calcula (-2*-1)/2 = 1. Além disso, para 46341 <= n <= 65535, a soma de A cabe em int (65535*65536/2 = 2147450880 <= INT_MAX), mas n*(n+1) em B excede INT_MAX e causa UB. Por exemplo, 46341*46342 > 2147483647.",
+          "calls": 4,
+          "elapsed_s": 32.34
+        },
+        "A4": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat",
+          "calls": 1,
+          "elapsed_s": 14.7
+        },
+        "A5": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 10.76
+        }
+      }
+    },
+    {
+      "id": "pair_006",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_equivalent",
+          "reason": "Os programas diferem em resultado e em UB. Para x=1 e y=1, A retorna (1+1)/2 = 1, enquanto B retorna 1/2 + 1/2 = 0 + 0 = 0, pois a divisão trunca em direção a zero. Além disso, em A x+y pode overflow (UB) com x=INT_MAX e y=1, e B não tem UB nesse caso.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_equivalent",
+          "reason": "Verifiquei os contraexemplos. Com x=3, y=3: A calcula (3+3)/2 = 6/2 = 3; B calcula 3/2 + 3/2 = 1 + 1 = 2. Os resultados diferem, sem UB em nenhum dos dois. Com x=INT_MAX, y=INT_MAX: em A, x+y estoura (UB); em B, INT_MAX/2 = 1073741823, e a soma 2147483646 cabe em int, então não há UB. Também há dive",
+          "calls": 4,
+          "elapsed_s": 23.79
+        },
+        "A4": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat",
+          "calls": 1,
+          "elapsed_s": 11.03
+        },
+        "A5": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 8.9
+        }
+      }
+    },
+    {
+      "id": "pair_007",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "equivalent",
+          "reason": "Em ambos os programas, x é promovido a int antes de qualquer operação. Assim, -x e 0 - x são calculados em int e não causam overflow para nenhum signed char (o caso extremo -128 resulta em 128, que cabe em int). Para x < 0, ambos retornam -x. Para x >= 0, ambos retornam x. As condições x < 0 e x >= ",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "equivalent",
+          "reason": "Em ambos os programas, x é promovido a int antes de qualquer operação (signed char tem posto menor que int, e int comporta todos os valores de signed char). Para x < 0, A retorna -x e B retorna 0 - x, que é o mesmo valor. Para x >= 0, os dois retornam x. As condições x < 0 e x >= 0 são complementare",
+          "calls": 4,
+          "elapsed_s": 21.34
+        },
+        "A4": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat",
+          "calls": 1,
+          "elapsed_s": 7.77
+        },
+        "A5": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 5.5
+        }
+      }
+    },
+    {
+      "id": "pair_008",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "equivalent",
+          "reason": "Após a promoção a int não há overflow. A calcula min(x+y,255). B testa x > 255-y, que equivale a x+y > 255, e retorna 255 ou x+y, ou seja, o mesmo min(x+y,255). Nenhum dos dois tem UB.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "equivalent",
+          "reason": "Com a promoção de unsigned char para int, x+y fica em [0,510] e 255-y fica em [0,255], então não há overflow nem UB em nenhum dos programas. A retorna 255 se x+y > 255 e x+y caso contrário. B retorna 255 se x > 255-y, o que equivale a x+y > 255, e x+y caso contrário. Os dois calculam min(x+y, 255) p",
+          "calls": 4,
+          "elapsed_s": 19.67
+        },
+        "A4": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat",
+          "calls": 1,
+          "elapsed_s": 7.55
+        },
+        "A5": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 5.09
+        }
+      }
+    },
+    {
+      "id": "pair_009",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_equivalent",
+          "reason": "Não há UB: x+y no máximo 510, cabe em int. Quando x+y == 255, A retorna 255 (pois 255 > 255 é falso, retorna s=255), enquanto B retorna 254 (pois 255 >= 255 é verdadeiro). Para x+y > 255, A retorna 255 e B retorna 254, então também diferem.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_equivalent",
+          "reason": "Não há UB em nenhum dos programas: x e y são promovidos a int, a soma máxima é 510 e cabe em int. Os resultados divergem quando x+y >= 255. Com x=255 e y=0, s=255: A avalia 255 > 255 como falso e retorna s=255, e B avalia 255 >= 255 como verdadeiro e retorna 254. A justificativa do comparador tem um",
+          "calls": 4,
+          "elapsed_s": 12.97
+        },
+        "A4": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat",
+          "calls": 1,
+          "elapsed_s": 5.5
+        },
+        "A5": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 2.59
+        }
+      }
+    },
+    {
+      "id": "pair_010",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_equivalent",
+          "reason": "Quando y == 0, o Programa A retorna 0 sem UB, enquanto o Programa B executa x / 0, que é divisão por zero e portanto UB. Para y != 0, ambos calculam x / y após a promoção para int; o caso x = -128, y = -1 dá 128 em int, sem overflow, e os dois concordam.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_equivalent",
+          "reason": "Com y == 0, o programa A retorna 0 sem avaliar a divisão e não tem UB. O programa B executa x / 0, que é UB. Para y != 0, signed char é promovido a int e ambos retornam x / y. O caso -128 / -1 = 128 cabe em int, então não há overflow. A única diferença está em y == 0, e ela basta para a não equivalê",
+          "calls": 4,
+          "elapsed_s": 19.66
+        },
+        "A4": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat",
+          "calls": 1,
+          "elapsed_s": 11.35
+        },
+        "A5": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 7.15
+        }
+      }
+    },
+    {
+      "id": "pair_011",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "equivalent",
+          "reason": "Os dois programas promovem x e y para int e calculam x / y. B apenas soma 0, o que não altera o valor e não introduz overflow. Se y == 0, ambos têm UB (divisão por zero). O caso -128 / -1 vale 128 em int, sem overflow, então não há UB em nenhum dos dois. Nos demais casos os resultados são idênticos.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "equivalent",
+          "reason": "Em ambos os programas, x e y são promovidos a int e a divisão é feita em int. Somar 0 não altera o valor e não pode causar overflow, porque o resultado da divisão já é um int válido. O único UB é y == 0, comum aos dois programas. O caso -128 / -1 dá 128, que cabe em int, então não há UB de overflow.",
+          "calls": 4,
+          "elapsed_s": 20.26
+        },
+        "A4": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat",
+          "calls": 1,
+          "elapsed_s": 9.36
+        },
+        "A5": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 4.47
+        }
+      }
+    },
+    {
+      "id": "pair_012",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "equivalent",
+          "reason": "Para n em 0..255, A soma 0..n-1 = n(n-1)/2. B calcula n*(n-1)/2 em int; o produto máximo é 64770, sem overflow em int de 32 bits, e n*(n-1) é sempre par, logo a divisão é exata. Para n=0 ambos dão 0. Nenhum tem UB.",
+          "calls": 1,
+          "elapsed_s": 0.04
+        },
+        "A3": {
+          "verdict": "equivalent",
+          "reason": "Assumindo int de 32 bits (o usual), n é promovido a int. O laço de A soma 0..n-1, que vale n(n-1)/2. Em B, n*(n-1) é sempre par e no máximo 255*254 = 64770, então não há overflow e a divisão por 2 é exata. Para n=0, B dá 0*(-1)/2 = 0, igual ao laço vazio de A. Nenhum dos dois tem UB em 0..255 e os r",
+          "calls": 4,
+          "elapsed_s": 20.99
+        },
+        "A4": {
+          "verdict": "not_proven",
+          "reason": "z3: invalid resposta sem campo smt2",
+          "calls": 1,
+          "elapsed_s": 15.03
+        },
+        "A5": {
+          "verdict": "not_proven",
+          "reason": "sem formalização aprovada em 3 rodadas (último: invalid resposta sem campo smt2)",
+          "calls": 3,
+          "elapsed_s": 17.01
+        }
+      }
+    },
+    {
+      "id": "pair_013",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_equivalent",
+          "reason": "A calcula a soma de 0 a n-1 = n(n-1)/2, enquanto B calcula n(n+1)/2 (soma de 1 a n). Os resultados diferem para todo n>0. Não há overflow em nenhum dos dois (máx. 255*256=65280).",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_equivalent",
+          "reason": "A retorna a soma de 0 a n-1, ou seja, n*(n-1)/2. B retorna n*(n+1)/2. Como unsigned char é promovido a int, n*(n+1) no máximo vale 255*256 = 65280, que não causa overflow, e em A a soma máxima é 32385, também sem overflow. Nenhum dos dois tem UB, e os valores diferem em n para todo n>=1. Só coincide",
+          "calls": 4,
+          "elapsed_s": 15.91
+        },
+        "A4": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat",
+          "calls": 1,
+          "elapsed_s": 11.67
+        },
+        "A5": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 6.0
+        }
+      }
+    },
+    {
+      "id": "pair_014",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "equivalent",
+          "reason": "Ambos calculam a paridade dos 8 bits de x. B dobra o XOR (4, 2, 1) e o bit 0 final é o XOR de todos os bits. Nenhum tem UB, pois os deslocamentos são pequenos e feitos em int promovido.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "equivalent",
+          "reason": "Ambos calculam a paridade dos 8 bits de x, com resultado 0 ou 1. A: o laço faz XOR dos bits 0..7, e (x>>i)&1 opera em int com i entre 0 e 7, sem UB. B: x é promovido a int nas operações e o resultado é convertido de volta para unsigned char (módulo 256, sem UB). Após x ^= x>>4, o bit k (k=0..3) vale",
+          "calls": 4,
+          "elapsed_s": 23.18
+        },
+        "A4": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat",
+          "calls": 1,
+          "elapsed_s": 9.18
+        },
+        "A5": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 5.54
+        }
+      }
+    },
+    {
+      "id": "pair_015",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_equivalent",
+          "reason": "No Programa A, x é promovido a int preservando o sinal, e x >> 1 é um deslocamento aritmético (comportamento definido pela implementação, mas não UB), então para x negativo o resultado é negativo. No Programa B, (unsigned char)x converte x para um valor entre 0 e 255, que é promovido a int, e o desl",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_equivalent",
+          "reason": "Para x = -1, em A x é promovido a int (-1) e o deslocamento à direita de valor negativo é definido pela implementação (aritmético nos compiladores usuais), resultando em -1. Em B, (unsigned char)x = 255, promovido a int 255, e 255 >> 1 = 127. Nenhum dos dois tem UB, pois o deslocamento é por 1, dent",
+          "calls": 4,
+          "elapsed_s": 22.57
+        },
+        "A4": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat",
+          "calls": 1,
+          "elapsed_s": 7.87
+        },
+        "A5": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 6.35
+        }
+      }
+    },
+    {
+      "id": "pair_016",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "equivalent",
+          "reason": "Com a promoção para int, x - y não estoura (intervalo -255..255). Se x > y, B retorna x - (x - y) = y. Se x <= y, B retorna x - 0 = x. Em ambos os casos B retorna min(x, y), igual a A, e nenhum dos dois tem UB.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "equivalent",
+          "reason": "Ambos calculam min(x,y). Com a promoção para int, d = x-y fica em [-255,255], sem overflow, logo nenhum dos programas tem UB. Em A, x<y devolve x, senão devolve y. Em B, se d>0 (x>y) o retorno é x-d = y; se d<=0 (x<=y) o retorno é x. Quando x==y, x e y coincidem. Os resultados são iguais em todas as",
+          "calls": 4,
+          "elapsed_s": 18.11
+        },
+        "A4": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat",
+          "calls": 1,
+          "elapsed_s": 9.91
+        },
+        "A5": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 4.11
+        }
+      }
+    },
+    {
+      "id": "pair_017",
+      "ref": "not_equivalent",
+      "results": {
+        "A1": {
+          "verdict": "not_equivalent",
+          "reason": "x+1 é calculado em int (promoção), sem overflow. Para x = 32767, (short)(32768) faz wraparound para -32768 (complemento de dois), e -32768 > 32767 é falso, então A retorna 0 enquanto B retorna 1. Para os demais x, A retorna 1.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "not_equivalent",
+          "reason": "Em A, x é promovido a int, então x+1 não estoura (máximo 32768). A conversão de 32768 para short é definida pela implementação, não é UB, e com complemento de dois dá -32768. Para x == 32767, (short)(x+1) = -32768, e a comparação -32768 > 32767 dá 0. Para os demais x de -32768 a 32766, x+1 cabe em s",
+          "calls": 4,
+          "elapsed_s": 20.47
+        },
+        "A4": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat",
+          "calls": 1,
+          "elapsed_s": 7.23
+        },
+        "A5": {
+          "verdict": "not_equivalent",
+          "reason": "z3: sat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 5.96
+        }
+      }
+    },
+    {
+      "id": "pair_018",
+      "ref": "equivalent",
+      "results": {
+        "A1": {
+          "verdict": "equivalent",
+          "reason": "Em ambos os programas, x (short) é promovido a int. Como short tem no máximo 16 bits (e int ao menos 32 bits na prática), x*2 e x+x ficam no intervalo [-65536, 65534], sem overflow de int. Os dois produzem o mesmo valor 2*x para toda entrada e nenhum tem UB.",
+          "calls": 1,
+          "elapsed_s": 0.0
+        },
+        "A3": {
+          "verdict": "equivalent",
+          "reason": "Em ambos os programas, x é promovido a int (integer promotion) e tanto x * 2 quanto x + x calculam 2*x em int. Com short de 16 bits e int de 32 bits, o resultado fica em [-65536, 65534], sem overflow nem UB. Se int tivesse 16 bits (mesma largura de short), os dois estourariam exatamente nas mesmas e",
+          "calls": 4,
+          "elapsed_s": 17.9
+        },
+        "A4": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat",
+          "calls": 1,
+          "elapsed_s": 8.13
+        },
+        "A5": {
+          "verdict": "equivalent",
+          "reason": "z3: unsat; auditor LLM aprovou (rodada 1)",
+          "calls": 2,
+          "elapsed_s": 2.39
+        }
+      }
+    }
+  ]
+}
