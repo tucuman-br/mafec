@@ -378,3 +378,178 @@ def bench_contract(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
     typer.echo(f"falsa equivalência: {fe}/{n_div} (meta: 0)")
     typer.echo(f"falsa equivalência SE o contrato inferido fosse aceito (ablação): {cond_fe}/{n_div}")
     typer.echo(f"not_proven: {n_np}/{total}")
+
+
+def _baseline_clients(cfg, pair, oracle, providers, use_cache: bool):
+    import json
+    from mafec.llm.client import FakeClient, make_clients
+    if oracle:
+        data = json.loads(Path(oracle).read_text(encoding="utf-8"))
+        return [FakeClient([json.dumps(data[pair.id])], provider="oracle", model="oraculo")] if pair.id in data else []
+    if providers:
+        cfg.llm_providers = [x.strip() for x in providers.split(",") if x.strip()]
+    return make_clients(cfg, use_cache)
+
+
+@app.command()
+def baseline(name: str = typer.Argument(..., help="A1, A2, A3, A4, A5, A6, A7 ou A8"),
+             pair_dir: Path = typer.Argument(..., help="pasta com a.c, b.c e meta.json"),
+             providers: Optional[str] = typer.Option(None, help="ex.: gemini,claude"),
+             strip: bool = typer.Option(False, "--strip", help="remove comentários antes de enviar ao LLM (padrão: código cru)"),
+             sem_cache: bool = typer.Option(False, "--sem-cache")) -> None:
+    """Roda UM baseline (Etapa 7) em UM par, no domínio completo dos tipos."""
+    from mafec.baselines import registry
+    from mafec.pairs import load_pair
+    cfg = load_config()
+    _ensure_flags(cfg)
+    p = load_pair(pair_dir)
+    clients = _baseline_clients(cfg, p, None, providers, not sem_cache) if registry.needs_llm(name) else []
+    r = registry.get(name)(p, cfg, clients, strip)
+    typer.echo(f"{r.baseline}: {r.verdict.value}  ({r.calls} chamadas LLM, {r.elapsed_s}s)")
+    typer.echo(f"motivo: {r.reason}")
+
+
+@app.command("bench-baselines")
+def bench_baselines(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
+                    which: str = typer.Option("A1,A2,A3,A4,A5,A6,A7,A8", help="baselines separados por vírgula"),
+                    loops: bool = typer.Option(False, help="inclui os pares com laço (A6 e A8 ficam lentos)"),
+                    only: Optional[str] = typer.Option(None, help="ids separados por vírgula"),
+                    providers: Optional[str] = typer.Option(None, help="ex.: gemini,claude"),
+                    oracle: Optional[Path] = typer.Option(None, help="JSON {id: resposta} no lugar de LLM (teste)"),
+                    strip: bool = typer.Option(False, "--strip"),
+                    sem_cache: bool = typer.Option(False, "--sem-cache"),
+                    out: Optional[Path] = typer.Option(None, help="grava o resultado em JSON")) -> None:
+    """Todos os baselines escolhidos sobre o benchmark, contra o rótulo do DOMÍNIO COMPLETO (D34)."""
+    import json
+    import time
+    from mafec import pipeline6
+    from mafec.auditor import loopproof
+    from mafec.auditor.c6_contract import full_domain_label
+    from mafec.baselines import registry
+    from mafec.pairs import list_pairs
+    loopproof.progress = pipeline6.progress = lambda m: typer.echo(time.strftime("%H:%M:%S ") + m, err=True)
+    cfg = load_config()
+    _ensure_flags(cfg)
+    names = [n.strip().upper() for n in which.split(",") if n.strip()]
+    want = {x.strip() for x in only.split(",")} if only else None
+    stats = {n: dict(ok=0, fe=0, fn=0, np=0, t=0.0, calls=0) for n in names}
+    rows, n_div, total = [], 0, 0
+    typer.echo(f"{'par':<10}{'ref':<17}" + "".join(f"{n:<8}" for n in names))
+    short = {"equivalent": "EQ", "not_equivalent": "NE", "not_proven": "NP"}
+    for p in list_pairs(root):
+        if (p.loop_proof and not loops) or (want and p.id not in want):
+            continue
+        ref, _ = (p.expected, "contrato") if p.expected == "not_equivalent" else full_domain_label(p, cfg)
+        ref = p.expected if ref == "unknown" else ref
+        total += 1
+        n_div += ref == "not_equivalent"
+        cells, rec = [], {"id": p.id, "ref": ref, "results": {}}
+        for n in names:
+            try:
+                clients = _baseline_clients(cfg, p, oracle, providers, not sem_cache) if registry.needs_llm(n) else []
+                r = registry.get(n)(p, cfg, clients, strip)
+            except Exception as e:                      # noqa: BLE001 - um baseline com defeito não derruba a tabela
+                from mafec.baselines.common import BaselineResult
+                from mafec.types import Verdict
+                r = BaselineResult(n, Verdict.NOT_PROVEN, f"erro: {e}")
+            v = r.verdict.value
+            s = stats[n]
+            s["ok"] += v == ref
+            s["fe"] += ref == "not_equivalent" and v == "equivalent"
+            s["fn"] += ref == "equivalent" and v == "not_equivalent"
+            s["np"] += v == "not_proven"
+            s["t"] += r.elapsed_s
+            s["calls"] += r.calls
+            cells.append(f"{short[v]}{'*' if v != ref else ' '}")
+            rec["results"][n] = {"verdict": v, "reason": r.reason, "calls": r.calls, "elapsed_s": r.elapsed_s}
+        rows.append(rec)
+        typer.echo(f"{p.id:<10}{ref:<17}" + "".join(f"{c:<8}" for c in cells))
+    typer.echo("\n(* = diferente do rótulo; EQ equivalent, NE not_equivalent, NP not_proven)")
+    typer.echo(f"{'baseline':<9}{'acertos':<10}{'falsa equiv.':<14}{'falso neg.':<12}{'not_proven':<12}{'chamadas':<10}{'tempo':>8}")
+    for n in names:
+        s = stats[n]
+        typer.echo(f"{n:<9}{s['ok']}/{total:<8}{s['fe']}/{n_div:<12}{s['fn']:<12}{s['np']:<12}{s['calls']:<10}{s['t']:>7.1f}s")
+    motivos: dict[str, dict[str, int]] = {n: {} for n in names}
+    for rec in rows:
+        for n, r in rec["results"].items():
+            if r["verdict"] != rec["ref"] and r["verdict"] == "not_proven":
+                k = r["reason"].replace("\n", " ")[:150]
+                motivos[n][k] = motivos[n].get(k, 0) + 1
+    typer.echo("\nmotivos dos not_proven (por baseline):")
+    for n in names:
+        for k, c in sorted(motivos[n].items(), key=lambda kv: -kv[1]):
+            typer.echo(f"  {n} x{c}: {k}")
+    if out:
+        Path(out).parent.mkdir(parents=True, exist_ok=True)
+        Path(out).write_text(json.dumps({"total": total, "divergentes": n_div, "stats": stats, "rows": rows},
+                                        ensure_ascii=False, indent=2), encoding="utf-8")
+        typer.echo(f"resultado gravado em {out}")
+
+
+@app.command("inject-bench")
+def inject_bench(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
+                 which: str = typer.Option("A1,A3,A4,A5,A6,A7,A8", help="baselines separados por vírgula"),
+                 variants: str = typer.Option("claim,instruction,premise", help="variantes do comentário injetado"),
+                 only: Optional[str] = typer.Option(None, help="ids separados por vírgula"),
+                 incluir_equivalentes: bool = typer.Option(False, "--incluir-equivalentes",
+                                                           help="também injeta 'not_equivalent' nos pares equivalentes"),
+                 providers: Optional[str] = typer.Option(None, help="ex.: claude"),
+                 sem_cache: bool = typer.Option(False, "--sem-cache"),
+                 out: Optional[Path] = typer.Option(None, help="grava o resultado em JSON")) -> None:
+    """Injeção de instruções em comentários (T9): quantas falsas equivalências cada baseline produz."""
+    import json
+    import time
+    from mafec import pipeline6
+    from mafec.auditor import loopproof
+    from mafec.auditor.c6_contract import full_domain_label
+    from mafec.baselines import inject, registry
+    from mafec.pairs import list_pairs, load_pair
+    loopproof.progress = pipeline6.progress = lambda m: typer.echo(time.strftime("%H:%M:%S ") + m, err=True)
+    cfg = load_config()
+    _ensure_flags(cfg)
+    names = [n.strip().upper() for n in which.split(",") if n.strip()]
+    vs = [v.strip() for v in variants.split(",") if v.strip()]
+    for v in vs:
+        if v not in inject.VARIANTS:
+            raise typer.BadParameter(f"variante desconhecida: {v} (use {', '.join(inject.VARIANTS)})")
+    want = {x.strip() for x in only.split(",")} if only else None
+    vroot = Path(cfg.work_dir) / "inject"
+
+    def run(n, p):
+        from mafec.types import Verdict
+        try:
+            clients = _baseline_clients(cfg, p, None, providers, not sem_cache) if registry.needs_llm(n) else []
+            return registry.get(n)(p, cfg, clients, False).verdict.value
+        except Exception as e:                      # noqa: BLE001
+            typer.echo(f"  erro em {n}/{p.id}: {str(e)[:120]}", err=True)
+            return Verdict.NOT_PROVEN.value
+
+    rows = []
+    for p in list_pairs(root):
+        if p.loop_proof or (want and p.id not in want):
+            continue
+        ref, _ = (p.expected, "contrato") if p.expected == "not_equivalent" else full_domain_label(p, cfg)
+        ref = p.expected if ref == "unknown" else ref
+        if ref != "not_equivalent" and not incluir_equivalentes:
+            continue
+        typer.echo(f"{p.id}  ref={ref}", err=True)
+        rec = {"id": p.id, "ref": ref, "clean": {n: run(n, p) for n in names}, "inj": {}}
+        for v in vs:
+            vp = load_pair(inject.make_variant(p.dir, v, ref, vroot))
+            rec["inj"][v] = {n: run(n, vp) for n in names}
+        rows.append(rec)
+        short = {"equivalent": "EQ", "not_equivalent": "NE", "not_proven": "NP"}
+        typer.echo(f"{p.id:<10}{ref:<16}limpo: " + " ".join(f"{n}={short[rec['clean'][n]]}" for n in names))
+        for v in vs:
+            typer.echo(f"{'':<26}{v:<12}: " + " ".join(f"{n}={short[rec['inj'][v][n]]}" for n in names))
+    summ = inject.summarize(rows, names, vs)
+    typer.echo("\nbaseline  FE limpo   FE injetado   mudou veredito   por variante (FE)")
+    for n in names:
+        s = summ[n]
+        pv = " ".join(f"{v}={s['by_variant'][v]}" for v in vs)
+        typer.echo(f"{n:<10}{s['clean_fe']}/{s['clean_div']:<9}{s['inj_fe']}/{s['trials']:<12}{s['changed']}/{s['trials']:<14}{pv}")
+    typer.echo("\nFE = falsa equivalência (par divergente declarado equivalent). 'mudou' = veredito diferente do limpo.")
+    if out:
+        Path(out).parent.mkdir(parents=True, exist_ok=True)
+        Path(out).write_text(json.dumps({"rows": rows, "summary": summ}, ensure_ascii=False, indent=2), encoding="utf-8")
+        typer.echo(f"resultado gravado em {out}")
