@@ -1,0 +1,176 @@
+"""Miter de PROGRAMA INTEIRO para pares do EquiBench (DCE): os dois programas Csmith em um só arquivo.
+
+Cada programa é renomeado por macros (g_N, func_N, tags S/U, csmith_sink_, __undefined, main -> sufixo _A / _B), roda
+main_A e main_B em sequência e compara: (i) os bytes de cada global comum e (ii) a sequência de escritas em
+csmith_sink_ (contagem e hash). Globais com ponteiro NÃO são comparadas (apontam para objetos distintos em A e B).
+Modos: --native compila com clang e executa; --esbmc roda o ESBMC sobre o mesmo arquivo (prova até o limite --unwind,
+com a verificação de desenrolamento padrão do ESBMC 8.6.0 ligada).
+Uso: python scripts/equibench_miter.py DCE_0000.parquet --pairs 0,1,2 --rt csmith_rt/runtime --gen csmith_gen --esbmc
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+REN = re.compile(r"\b(g_\d+|func_\d+|csmith_sink_|__undefined|main|S\d+|U\d+)\b")
+GLOB = re.compile(r"\bg_\d+\b")
+SINK = re.compile(r"(?P<pre>(?:^|[;{}])[ \t\r\n]*)csmith_sink_[ \t]*=[ \t]*(?P<e>[^;]+);", re.M)
+INC = re.compile(r'^[ \t]*#\s*include\s*"csmith\.h"[^\n]*$', re.M)
+
+
+def pointer_globals(src: str) -> set[str]:
+    """Globais declaradas com '*' antes do nome na própria declaração (aproximação por texto)."""
+    out = set()
+    for m in re.finditer(r"^(?:static|extern|volatile|const|struct|union|unsigned|signed|[A-Za-z_]\w*)[^;{}()]*;", src, re.M):
+        decl = m.group(0).split("=")[0]
+        for g in GLOB.findall(decl):
+            if "*" in decl[: decl.rindex(g)]:
+                out.add(g)
+    return out
+
+
+def prep(src: str, tag: str) -> tuple[str, set[str]]:
+    src = INC.sub("", src)
+    names = sorted(set(REN.findall(src)))
+    ptrs = pointer_globals(src)
+    src = SINK.sub(lambda m: m.group("pre") + "({ unsigned long long __t = (unsigned long long)(" + m.group("e") +
+                   f"); csmith_sink_ = __t; __eqb_log{tag}(__t); }});", src)
+    defs = "".join(f"#define {n} {n}_{tag}\n" for n in names)
+    undefs = "".join(f"#undef {n}\n" for n in names)
+    glob = {n for n in names if GLOB.fullmatch(n)}
+    return f"{defs}\n{src}\n{undefs}\n", glob - ptrs
+
+
+NATIVE_HELPERS = r"""
+#ifndef __EQB_VERIF__
+#include <unistd.h>
+static unsigned long __eqb_lo[64], __eqb_hi[64]; static int __eqb_nr;
+static void __eqb_maps(void) { char exe[512]; ssize_t k = readlink("/proc/self/exe", exe, sizeof exe - 1);
+  if (k < 0) k = 0; exe[k] = 0; FILE *f = fopen("/proc/self/maps", "r"); char l[1024]; if (!f) return;
+  while (fgets(l, sizeof l, f) && __eqb_nr < 64) { l[strcspn(l, "\n")] = 0;
+    if (strstr(l, "[stack]") || strstr(l, "[heap]") || (k > 0 && strstr(l, exe)))
+    { unsigned long lo, hi; if (sscanf(l, "%lx-%lx", &lo, &hi) == 2) { __eqb_lo[__eqb_nr] = lo; __eqb_hi[__eqb_nr++] = hi; } } }
+  fclose(f); }
+static int __eqb_isptr(unsigned long w) { for (int i = 0; i < __eqb_nr; i++) if (w >= __eqb_lo[i] && w < __eqb_hi[i]) return 1; return 0; }
+static int __eqb_bad;
+/* globais com palavra que aponta para pilha/heap/imagem em A ou B são ponteiros: PTRG, fora da comparação */
+static void __eqb_cmp(const char *name, const void *pa, const void *pb, unsigned long n) {
+  const unsigned char *x = (const unsigned char *)pa, *y = (const unsigned char *)pb; int diff = 0, ptr = 0;
+  for (unsigned long i = 0; i < n;) {
+    if (i + 8 <= n && (((unsigned long)(x + i)) % 8UL) == 0) { unsigned long wa, wb; memcpy(&wa, x + i, 8); memcpy(&wb, y + i, 8);
+      if (__eqb_isptr(wa) || __eqb_isptr(wb)) { ptr = 1; i += 8; continue; } }
+    if (x[i] != y[i]) diff = 1; i++; }
+  if (ptr) printf("PTRG %s\n", name); else if (diff) { printf("DIFF %s\n", name); __eqb_bad = 1; } }
+#endif
+"""
+
+
+def build(a: str, b: str, skip: set[str] | None = None, checks: str = "todos") -> tuple[str, list[str], list[str]]:
+    """skip: globais a omitir (ponteiros descobertos na execução nativa). None = todas as candidatas (modo nativo)."""
+    sa, ga = prep(a, "A")
+    sb, gb = prep(b, "B")
+    cand = sorted(ga & gb, key=lambda s: (len(s), s))
+    common = [g for g in cand if not (skip and g in skip)]
+    emit = common if checks in ("todos", "globais") else []
+    skipped = sorted((set(GLOB.findall(a)) | set(GLOB.findall(b))) - set(common))
+    head = ('#include "csmith.h"\n#include <stdio.h>\n#include <string.h>\n'
+            "static unsigned long long __eqb_hA = 1469598103934665603ULL, __eqb_hB = 1469598103934665603ULL;\n"
+            "static unsigned long __eqb_nA, __eqb_nB;\n"
+            "static inline void __eqb_logA(unsigned long long v) { __eqb_hA = (__eqb_hA ^ v) * 1099511628211ULL; __eqb_nA++; }\n"
+            "static inline void __eqb_logB(unsigned long long v) { __eqb_hB = (__eqb_hB ^ v) * 1099511628211ULL; __eqb_nB++; }\n"
+            + NATIVE_HELPERS)
+    chk = ["#ifdef __EQB_VERIF__", "#define EQB(c, m) __ESBMC_assert((c), (m))", "#endif", "int main(void) {",
+           "#ifndef __EQB_VERIF__", "  __eqb_maps();", "#endif", "  main_A(1, 0); main_B(1, 0);"]
+    for g in emit:
+        chk.append(f"#ifdef __EQB_VERIF__\n  EQB(memcmp((const void *)&{g}_A, (const void *)&{g}_B, sizeof({g}_A)) == 0, \"{g}\");\n#else\n"
+                   f"  __eqb_cmp(\"{g}\", (const void *)&{g}_A, (const void *)&{g}_B, sizeof({g}_A));\n#endif")
+    sink_on = checks in ("todos", "sink")
+    chk += ["#ifdef __EQB_VERIF__", '  EQB(' + ('__eqb_nA == __eqb_nB && __eqb_hA == __eqb_hB' if sink_on else '1') + ', "sequencia de escritas em csmith_sink_");',
+            "  return 0;", "#else",
+            '  if (!(__eqb_nA == __eqb_nB && __eqb_hA == __eqb_hB)) { printf("DIFF sequencia\\n"); __eqb_bad = 1; }',
+            '  if (!__eqb_bad) printf("MITER igual\\n");', "  return __eqb_bad;", "#endif", "}"]
+    return head + sa + sb + "\n".join(chk) + "\n", common, skipped
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("dados", type=Path)
+    ap.add_argument("--pairs", required=True, help="pair_id separados por vírgula")
+    ap.add_argument("--rt", default="csmith_rt/runtime")
+    ap.add_argument("--gen", default="csmith_gen")
+    ap.add_argument("--workdir", type=Path, default=Path("miter_work"))
+    ap.add_argument("--native", action="store_true", help="compila com clang e executa o miter")
+    ap.add_argument("--esbmc", action="store_true", help="roda o ESBMC sobre o miter")
+    ap.add_argument("--unwind", type=int, default=700, help="precisa cobrir o maior global (memcmp percorre bytes)")
+    ap.add_argument("--timeout", type=int, default=300)
+    ap.add_argument("--checks", choices=["todos", "sink", "globais"], default="todos", help="o que o ESBMC compara (isola o gargalo)")
+    ap.add_argument("--flags", default="--no-bounds-check --no-pointer-check --no-div-by-zero-check --z3", help="flags do ESBMC (padrão = consulta de equivalência do MAFEC)")
+    ap.add_argument("--detalhe", action="store_true", help="mostra a propriedade violada completa do ESBMC")
+    a = ap.parse_args()
+    if a.dados.suffix == ".parquet":
+        import pyarrow.parquet as pq
+        rows = {r["pair_id"]: r for r in pq.read_table(a.dados).to_pylist()}
+    else:
+        import json
+        rows = {r["pair_id"]: r for r in (json.loads(x) for x in a.dados.read_text().splitlines() if x.strip())}
+    a.workdir.mkdir(parents=True, exist_ok=True)
+    inc = [f"-I{a.rt}", f"-I{a.gen}"]
+    print(f"{'pair':>5} {'rótulo':<15}{'nativo':<30}{'esbmc':<34}{'tempo':>7}  globais")
+    for pid in [int(x) for x in a.pairs.split(",")]:
+        r = rows[pid]
+        lab = "equivalent" if r["truth_label"] else "not_equivalent"
+        src, common, skipped = build(r["program_1_code"], r["program_2_code"])
+        f = a.workdir / f"miter_{pid}.c"
+        f.write_text(src, encoding="utf-8")
+        nat, esb, dt, ptrg = "-", "-", "", set()
+        if a.native or a.esbmc:                  # a execução nativa também descobre as globais com ponteiro
+            cp = subprocess.run(["clang", "-w", "-O0", *inc, "-o", str(f.with_suffix("")), str(f), "-lm"], capture_output=True, text=True)
+            if cp.returncode:
+                nat = "ERRO compil."
+                print(cp.stderr[-300:], file=sys.stderr)
+            else:
+                try:
+                    rp = subprocess.run([str(f.with_suffix(""))], capture_output=True, text=True, timeout=30)
+                    ptrg = {x.split()[1] for x in rp.stdout.splitlines() if x.startswith("PTRG")}
+                    difs = [x.split()[1] for x in rp.stdout.splitlines() if x.startswith("DIFF")]
+                    nat = "igual" if "MITER igual" in rp.stdout else "DIFERENTE: " + ",".join(difs)[:30]
+                except subprocess.TimeoutExpired:
+                    nat = "timeout"
+        if a.esbmc:
+            src, common, skipped = build(r["program_1_code"], r["program_2_code"], skip=ptrg, checks=a.checks)
+            f = a.workdir / f"miter_{pid}_esbmc.c"
+            f.write_text(src, encoding="utf-8")
+        if a.esbmc:
+            if not shutil.which("esbmc"):
+                esb = "esbmc ausente"
+            else:
+                t0 = time.time()
+                try:
+                    cp = subprocess.run(["esbmc", "-D__EQB_VERIF__", *inc, *a.flags.split(), str(f), "--unwind", str(a.unwind), "--timeout", f"{a.timeout}s"],
+                                        capture_output=True, text=True, timeout=a.timeout + 30)
+                    out = cp.stdout + cp.stderr
+                    if "VERIFICATION SUCCESSFUL" in out:
+                        esb = f"SUCCESSFUL (k={a.unwind})"
+                    elif "VERIFICATION FAILED" in out:
+                        m = re.search(r"Violated property:\s*\n\s*file [^\n]*\n\s*([^\n]+)", out)
+                        esb = "FAILED " + (m.group(1).strip()[:24] if m else "")
+                        if a.detalhe:
+                            k = out.find("Violated property")
+                            print(f"--- par {pid}: " + out[k:k + 420].strip(), file=sys.stderr)
+                    elif "Timed out" in out or "timeout" in out.lower():
+                        esb = "timeout"
+                    else:
+                        esb = "ERRO: " + out.strip().splitlines()[-1][:24] if out.strip() else "ERRO"
+                except subprocess.TimeoutExpired:
+                    esb = "timeout"
+                dt = f"{time.time() - t0:.1f}s"
+        print(f"{pid:>5} {lab:<15}{nat:<30}{esb:<34}{dt:>7}  comp={len(common)} ign={len(skipped)} ptr={len(ptrg)}")
+
+
+if __name__ == "__main__":
+    main()

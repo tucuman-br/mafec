@@ -1,0 +1,3 @@
+ pair rótulo         nativo                        esbmc                               tempo  globais
+    0 equivalent     igual                         SUCCESSFUL (k=20)                    0.8s  comp=19 ign=5 ptr=2
+    7 not_equivalent DIFERENTE: sequencia          SUCCESSFUL (k=20)                    0.8s  comp=11 ign=3 ptr=1

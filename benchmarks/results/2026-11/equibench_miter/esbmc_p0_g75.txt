@@ -1,0 +1,495 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing miter_work/miter_0_esbmc.c
+In file included from miter_work/miter_0_esbmc.c:1:
+In file included from csmith_rt/runtime/csmith.h:45:
+In file included from csmith_rt/runtime/random_inc.h:99:
+csmith_gen/safe_math.h:1201:36: warning: implicit conversion from 'int' to 'float' changes value from 2147483647 to 2147483648 [-Wimplicit-const-int-float-conversion]
+ 1201 |     ((sf1 <= INT32_MIN) || (sf1 >= INT32_MAX)) ?
+      |                                 ~~ ^~~~~~~~~
+/usr/include/stdint.h:118:22: note: expanded from macro 'INT32_MAX'
+  118 | # define INT32_MAX              (2147483647)
+      |                                  ^~~~~~~~~~
+miter_work/miter_0_esbmc.c:99:92: warning: implicit conversion from 'unsigned long' to 'uint32_t' (aka 'unsigned int') changes value from 18446744073709551607 to 4294967287 [-Wconstant-conversion]
+   99 | static const volatile struct S0 g_75 = {0x76L,0,0x6AAB061DL,-4L,0xA56D442F441AF38FLL,322,5,18446744073709551607UL,0x24L};
+      |                                        ~                                                   ^~~~~~~~~~~~~~~~~~~~~~
+miter_work/miter_0_esbmc.c:177:26: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+  177 |     for (p_18 = 0; (p_18 == 40); p_18 = safe_add_func_int16_t_s_s(p_18, 6))
+      |                     ~~~~~^~~~~
+miter_work/miter_0_esbmc.c:177:26: note: remove extraneous parentheses around the comparison to silence this warning
+  177 |     for (p_18 = 0; (p_18 == 40); p_18 = safe_add_func_int16_t_s_s(p_18, 6))
+      |                    ~     ^    ~
+miter_work/miter_0_esbmc.c:177:26: note: use '=' to turn this equality comparison into an assignment
+  177 |     for (p_18 = 0; (p_18 == 40); p_18 = safe_add_func_int16_t_s_s(p_18, 6))
+      |                          ^~
+      |                          =
+miter_work/miter_0_esbmc.c:213:38: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+  213 |                 for (l_51 = 0; (l_51 == (-4)); --l_51)
+      |                                 ~~~~~^~~~~~~
+miter_work/miter_0_esbmc.c:213:38: note: remove extraneous parentheses around the comparison to silence this warning
+  213 |                 for (l_51 = 0; (l_51 == (-4)); --l_51)
+      |                                ~     ^      ~
+miter_work/miter_0_esbmc.c:213:38: note: use '=' to turn this equality comparison into an assignment
+  213 |                 for (l_51 = 0; (l_51 == (-4)); --l_51)
+      |                                      ^~
+      |                                      =
+miter_work/miter_0_esbmc.c:227:85: warning: left operand of comma operator has no effect [-Wunused-value]
+  227 |     (*l_155) = func_19(((*l_150) = ((*l_36) = (((g_26[7].f0 != (0UL != g_35[1].f0)) | ((*l_39) >= g_7)) , (safe_div_func_uint8_t_u_u(0xDFL, (safe_mul_func_int16_t_s_s((g_149 &= (safe_unary_minus_func_uint8_t_u(((safe_div_func_int8_t_s_s((*l_38), (safe_sub_func_uint8_t_u_u((~g_25), g_75.f3)))) || (*l_39))))), g_41[2][0]))))))), p_16, g_33.f0, &g_7, p_16);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~
+miter_work/miter_0_esbmc.c:269:374: warning: use of logical '&&' with constant operand [-Wconstant-logical-operand]
+  269 |         g_104 ^= (g_41[0][0] = ((g_75 , (safe_rshift_func_int8_t_s_u(p_56, ((*l_99) = (safe_mod_func_uint8_t_u_u((((safe_lshift_func_int16_t_s_s((l_82 >= l_83), 7)) == (++(*l_84))) , (g_75.f7 ^ ((((((((safe_sub_func_uint8_t_u_u((p_56 , ((safe_mod_func_int64_t_s_s((g_92 == (l_94 , l_95)), 1L)) ^ l_83)), 0x31L)) != 0x7B5E453FL) != 0xC2C21BE7L) >= g_25) , l_97) != (*p_58)) && 0xAB54L) != g_37))), g_33.f0)))))) , p_56));
+      |                                                                                                                                                                                                                                                                                                                                                                                      ^  ~~~~~~~
+miter_work/miter_0_esbmc.c:269:374: note: use '&' for a bitwise operation
+  269 |         g_104 ^= (g_41[0][0] = ((g_75 , (safe_rshift_func_int8_t_s_u(p_56, ((*l_99) = (safe_mod_func_uint8_t_u_u((((safe_lshift_func_int16_t_s_s((l_82 >= l_83), 7)) == (++(*l_84))) , (g_75.f7 ^ ((((((((safe_sub_func_uint8_t_u_u((p_56 , ((safe_mod_func_int64_t_s_s((g_92 == (l_94 , l_95)), 1L)) ^ l_83)), 0x31L)) != 0x7B5E453FL) != 0xC2C21BE7L) >= g_25) , l_97) != (*p_58)) && 0xAB54L) != g_37))), g_33.f0)))))) , p_56));
+      |                                                                                                                                                                                                                                                                                                                                                                                      ^~
+      |                                                                                                                                                                                                                                                                                                                                                                                      &
+miter_work/miter_0_esbmc.c:269:374: note: remove constant to silence this warning
+  269 |         g_104 ^= (g_41[0][0] = ((g_75 , (safe_rshift_func_int8_t_s_u(p_56, ((*l_99) = (safe_mod_func_uint8_t_u_u((((safe_lshift_func_int16_t_s_s((l_82 >= l_83), 7)) == (++(*l_84))) , (g_75.f7 ^ ((((((((safe_sub_func_uint8_t_u_u((p_56 , ((safe_mod_func_int64_t_s_s((g_92 == (l_94 , l_95)), 1L)) ^ l_83)), 0x31L)) != 0x7B5E453FL) != 0xC2C21BE7L) >= g_25) , l_97) != (*p_58)) && 0xAB54L) != g_37))), g_33.f0)))))) , p_56));
+      |                                                                                                                                                                                                                                                                                                                                                                                      ^~~~~~~~~~
+miter_work/miter_0_esbmc.c:269:275: warning: left operand of comma operator has no effect [-Wunused-value]
+  269 |         g_104 ^= (g_41[0][0] = ((g_75 , (safe_rshift_func_int8_t_s_u(p_56, ((*l_99) = (safe_mod_func_uint8_t_u_u((((safe_lshift_func_int16_t_s_s((l_82 >= l_83), 7)) == (++(*l_84))) , (g_75.f7 ^ ((((((((safe_sub_func_uint8_t_u_u((p_56 , ((safe_mod_func_int64_t_s_s((g_92 == (l_94 , l_95)), 1L)) ^ l_83)), 0x31L)) != 0x7B5E453FL) != 0xC2C21BE7L) >= g_25) , l_97) != (*p_58)) && 0xAB54L) != g_37))), g_33.f0)))))) , p_56));
+      |                                                                                                                                                                                                                                                                                   ^~~~
+miter_work/miter_0_esbmc.c:269:230: warning: left operand of comma operator has no effect [-Wunused-value]
+  269 |         g_104 ^= (g_41[0][0] = ((g_75 , (safe_rshift_func_int8_t_s_u(p_56, ((*l_99) = (safe_mod_func_uint8_t_u_u((((safe_lshift_func_int16_t_s_s((l_82 >= l_83), 7)) == (++(*l_84))) , (g_75.f7 ^ ((((((((safe_sub_func_uint8_t_u_u((p_56 , ((safe_mod_func_int64_t_s_s((g_92 == (l_94 , l_95)), 1L)) ^ l_83)), 0x31L)) != 0x7B5E453FL) != 0xC2C21BE7L) >= g_25) , l_97) != (*p_58)) && 0xAB54L) != g_37))), g_33.f0)))))) , p_56));
+      |                                                                                                                                                                                                                                      ^~~~
+miter_work/miter_0_esbmc.c:269:345: warning: left operand of comma operator has no effect [-Wunused-value]
+  269 |         g_104 ^= (g_41[0][0] = ((g_75 , (safe_rshift_func_int8_t_s_u(p_56, ((*l_99) = (safe_mod_func_uint8_t_u_u((((safe_lshift_func_int16_t_s_s((l_82 >= l_83), 7)) == (++(*l_84))) , (g_75.f7 ^ ((((((((safe_sub_func_uint8_t_u_u((p_56 , ((safe_mod_func_int64_t_s_s((g_92 == (l_94 , l_95)), 1L)) ^ l_83)), 0x31L)) != 0x7B5E453FL) != 0xC2C21BE7L) >= g_25) , l_97) != (*p_58)) && 0xAB54L) != g_37))), g_33.f0)))))) , p_56));
+      |                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~
+miter_work/miter_0_esbmc.c:269:166: warning: left operand of comma operator has no effect [-Wunused-value]
+  269 |         g_104 ^= (g_41[0][0] = ((g_75 , (safe_rshift_func_int8_t_s_u(p_56, ((*l_99) = (safe_mod_func_uint8_t_u_u((((safe_lshift_func_int16_t_s_s((l_82 >= l_83), 7)) == (++(*l_84))) , (g_75.f7 ^ ((((((((safe_sub_func_uint8_t_u_u((p_56 , ((safe_mod_func_int64_t_s_s((g_92 == (l_94 , l_95)), 1L)) ^ l_83)), 0x31L)) != 0x7B5E453FL) != 0xC2C21BE7L) >= g_25) , l_97) != (*p_58)) && 0xAB54L) != g_37))), g_33.f0)))))) , p_56));
+      |                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~
+miter_work/miter_0_esbmc.c:269:329: warning: result of comparison of constant 3267501031 with boolean expression is always true [-Wtautological-constant-out-of-range-compare]
+  269 |         g_104 ^= (g_41[0][0] = ((g_75 , (safe_rshift_func_int8_t_s_u(p_56, ((*l_99) = (safe_mod_func_uint8_t_u_u((((safe_lshift_func_int16_t_s_s((l_82 >= l_83), 7)) == (++(*l_84))) , (g_75.f7 ^ ((((((((safe_sub_func_uint8_t_u_u((p_56 , ((safe_mod_func_int64_t_s_s((g_92 == (l_94 , l_95)), 1L)) ^ l_83)), 0x31L)) != 0x7B5E453FL) != 0xC2C21BE7L) >= g_25) , l_97) != (*p_58)) && 0xAB54L) != g_37))), g_33.f0)))))) , p_56));
+      |                                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~
+miter_work/miter_0_esbmc.c:269:313: warning: result of comparison of constant 2069775679 with expression of type 'uint8_t' (aka 'unsigned char') is always true [-Wtautological-constant-out-of-range-compare]
+  269 |         g_104 ^= (g_41[0][0] = ((g_75 , (safe_rshift_func_int8_t_s_u(p_56, ((*l_99) = (safe_mod_func_uint8_t_u_u((((safe_lshift_func_int16_t_s_s((l_82 >= l_83), 7)) == (++(*l_84))) , (g_75.f7 ^ ((((((((safe_sub_func_uint8_t_u_u((p_56 , ((safe_mod_func_int64_t_s_s((g_92 == (l_94 , l_95)), 1L)) ^ l_83)), 0x31L)) != 0x7B5E453FL) != 0xC2C21BE7L) >= g_25) , l_97) != (*p_58)) && 0xAB54L) != g_37))), g_33.f0)))))) , p_56));
+      |                                                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~
+miter_work/miter_0_esbmc.c:272:307: warning: result of comparison of constant 14339139955732798604 with boolean expression is always true [-Wtautological-constant-out-of-range-compare]
+  272 |     l_119 |= (1UL != (safe_div_func_int64_t_s_s((safe_lshift_func_uint8_t_u_u((safe_mod_func_uint64_t_u_u(((&l_94 != &l_94) == (((((safe_div_func_int32_t_s_s(((safe_add_func_uint8_t_u_u(((safe_sub_func_int16_t_s_s((l_83 >= 65535UL), ((l_118 = (((((void*)0 != l_117) && (g_75 , l_83)) >= l_83) != 0x92F1L)) <= 0xC6FEDBD156105C8CLL))) == g_98[3][3].f0), p_56)) , 0x24636B98L), 0x2D4483B5L)) >= g_93[2].f0) != l_94) >= 1L) & l_83)), g_100)), 0)), g_41[2][0])));
+      |                                                                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~
+miter_work/miter_0_esbmc.c:272:294: warning: result of comparison of constant 37617 with boolean expression is always true [-Wtautological-constant-out-of-range-compare]
+  272 |     l_119 |= (1UL != (safe_div_func_int64_t_s_s((safe_lshift_func_uint8_t_u_u((safe_mod_func_uint64_t_u_u(((&l_94 != &l_94) == (((((safe_div_func_int32_t_s_s(((safe_add_func_uint8_t_u_u(((safe_sub_func_int16_t_s_s((l_83 >= 65535UL), ((l_118 = (((((void*)0 != l_117) && (g_75 , l_83)) >= l_83) != 0x92F1L)) <= 0xC6FEDBD156105C8CLL))) == g_98[3][3].f0), p_56)) , 0x24636B98L), 0x2D4483B5L)) >= g_93[2].f0) != l_94) >= 1L) & l_83)), g_100)), 0)), g_41[2][0])));
+      |                                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~
+miter_work/miter_0_esbmc.c:459:41: warning: implicit conversion from 'unsigned long' to 'uint32_t' (aka 'unsigned int') changes value from 18446744073709551607 to 4294967287 [-Wconstant-conversion]
+  452 | static const volatile struct S0 g_75 = {0x76L,
+      |                                        ~
+  453 |                                         0,
+  454 |                                         0x6AAB061DL,
+  455 |                                         -4L,
+  456 |                                         0xA56D442F441AF38FLL,
+  457 |                                         322,
+  458 |                                         5,
+  459 |                                         18446744073709551607UL,
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~
+miter_work/miter_0_esbmc.c:558:24: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+  558 |   for (p_18 = 0; (p_18 == 40); p_18 = safe_add_func_int16_t_s_s(p_18, 6)) {
+      |                   ~~~~~^~~~~
+miter_work/miter_0_esbmc.c:558:24: note: remove extraneous parentheses around the comparison to silence this warning
+  558 |   for (p_18 = 0; (p_18 == 40); p_18 = safe_add_func_int16_t_s_s(p_18, 6)) {
+      |                  ~     ^    ~
+miter_work/miter_0_esbmc.c:558:24: note: use '=' to turn this equality comparison into an assignment
+  558 |   for (p_18 = 0; (p_18 == 40); p_18 = safe_add_func_int16_t_s_s(p_18, 6)) {
+      |                        ^~
+      |                        =
+miter_work/miter_0_esbmc.c:563:55: warning: left operand of comma operator has no effect [-Wunused-value]
+  563 |                 (((g_26[7].f0 != (0UL != g_35[1].f0)) | ((*l_39) >= g_7)),
+      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~
+miter_work/miter_0_esbmc.c:613:75: warning: result of comparison of constant 14339139955732798604 with boolean expression is always true [-Wtautological-constant-out-of-range-compare]
+  611 |                                            ((l_118 = (((((void *)0 != l_117) &&
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  612 |                                                         (g_75, l_83)) >=
+      |                                                         ~~~~~~~~~~~~~~~~
+  613 |                                                        l_83) != 0x92F1L)) <=
+      |                                                        ~~~~~~~~~~~~~~~~~~ ^
+  614 |                                             0xC6FEDBD156105C8CLL))) ==
+      |                                             ~~~~~~~~~~~~~~~~~~~~
+miter_work/miter_0_esbmc.c:613:62: warning: result of comparison of constant 37617 with boolean expression is always true [-Wtautological-constant-out-of-range-compare]
+  611 |                                            ((l_118 = (((((void *)0 != l_117) &&
+      |                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~
+  612 |                                                         (g_75, l_83)) >=
+      |                                                         ~~~~~~~~~~~~~~~~
+  613 |                                                        l_83) != 0x92F1L)) <=
+      |                                                        ~~~~~ ^  ~~~~~~~
+Converting
+WARNING: no definition for external symbol signgam declared at file /usr/include/math.h line 991 column 1
+WARNING: no definition for external symbol stdin declared at file /esbmc-vfs/libc/headers/stdio.h line 29 column 1
+WARNING: no definition for external symbol stdout declared at file /esbmc-vfs/libc/headers/stdio.h line 30 column 1
+WARNING: no definition for external symbol stderr declared at file /esbmc-vfs/libc/headers/stdio.h line 31 column 1
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 13 column 1
+Generating GOTO Program
+GOTO program creation time: 0.677s
+GOTO program processing time: 0.023s
+Starting Bounded Model Checking
+Unwinding loop 71 iteration 1   file miter_work/miter_0_esbmc.c line 153 column 5 function func_8_A
+Unwinding loop 34 iteration 1   file miter_work/miter_0_esbmc.c line 304 column 9 function main_A
+Unwinding loop 35 iteration 1   file miter_work/miter_0_esbmc.c line 302 column 5 function main_A
+Unwinding loop 34 iteration 1   file miter_work/miter_0_esbmc.c line 304 column 9 function main_A
+Unwinding loop 35 iteration 2   file miter_work/miter_0_esbmc.c line 302 column 5 function main_A
+Unwinding loop 34 iteration 1   file miter_work/miter_0_esbmc.c line 304 column 9 function main_A
+Unwinding loop 35 iteration 3   file miter_work/miter_0_esbmc.c line 302 column 5 function main_A
+Unwinding loop 34 iteration 1   file miter_work/miter_0_esbmc.c line 304 column 9 function main_A
+Unwinding loop 35 iteration 4   file miter_work/miter_0_esbmc.c line 302 column 5 function main_A
+Unwinding loop 34 iteration 1   file miter_work/miter_0_esbmc.c line 304 column 9 function main_A
+Unwinding loop 35 iteration 5   file miter_work/miter_0_esbmc.c line 302 column 5 function main_A
+Unwinding loop 34 iteration 1   file miter_work/miter_0_esbmc.c line 304 column 9 function main_A
+Unwinding loop 35 iteration 6   file miter_work/miter_0_esbmc.c line 302 column 5 function main_A
+Unwinding loop 34 iteration 1   file miter_work/miter_0_esbmc.c line 304 column 9 function main_A
+Unwinding loop 35 iteration 7   file miter_work/miter_0_esbmc.c line 302 column 5 function main_A
+Unwinding loop 36 iteration 1   file miter_work/miter_0_esbmc.c line 324 column 5 function main_A
+Unwinding loop 36 iteration 2   file miter_work/miter_0_esbmc.c line 324 column 5 function main_A
+Unwinding loop 36 iteration 3   file miter_work/miter_0_esbmc.c line 324 column 5 function main_A
+Unwinding loop 36 iteration 4   file miter_work/miter_0_esbmc.c line 324 column 5 function main_A
+Unwinding loop 36 iteration 5   file miter_work/miter_0_esbmc.c line 324 column 5 function main_A
+Unwinding loop 36 iteration 6   file miter_work/miter_0_esbmc.c line 324 column 5 function main_A
+Unwinding loop 36 iteration 7   file miter_work/miter_0_esbmc.c line 324 column 5 function main_A
+Unwinding loop 37 iteration 1   file miter_work/miter_0_esbmc.c line 336 column 5 function main_A
+Unwinding loop 37 iteration 2   file miter_work/miter_0_esbmc.c line 336 column 5 function main_A
+Unwinding loop 72 iteration 1   file miter_work/miter_0_esbmc.c line 532 column 3 function func_8_B
+Unwinding loop 38 iteration 1   file miter_work/miter_0_esbmc.c line 647 column 5 function main_B
+Unwinding loop 39 iteration 1   file miter_work/miter_0_esbmc.c line 645 column 3 function main_B
+Unwinding loop 38 iteration 1   file miter_work/miter_0_esbmc.c line 647 column 5 function main_B
+Unwinding loop 39 iteration 2   file miter_work/miter_0_esbmc.c line 645 column 3 function main_B
+Unwinding loop 38 iteration 1   file miter_work/miter_0_esbmc.c line 647 column 5 function main_B
+Unwinding loop 39 iteration 3   file miter_work/miter_0_esbmc.c line 645 column 3 function main_B
+Unwinding loop 38 iteration 1   file miter_work/miter_0_esbmc.c line 647 column 5 function main_B
+Unwinding loop 39 iteration 4   file miter_work/miter_0_esbmc.c line 645 column 3 function main_B
+Unwinding loop 38 iteration 1   file miter_work/miter_0_esbmc.c line 647 column 5 function main_B
+Unwinding loop 39 iteration 5   file miter_work/miter_0_esbmc.c line 645 column 3 function main_B
+Unwinding loop 38 iteration 1   file miter_work/miter_0_esbmc.c line 647 column 5 function main_B
+Unwinding loop 39 iteration 6   file miter_work/miter_0_esbmc.c line 645 column 3 function main_B
+Unwinding loop 38 iteration 1   file miter_work/miter_0_esbmc.c line 647 column 5 function main_B
+Unwinding loop 39 iteration 7   file miter_work/miter_0_esbmc.c line 645 column 3 function main_B
+Unwinding loop 40 iteration 1   file miter_work/miter_0_esbmc.c line 665 column 3 function main_B
+Unwinding loop 40 iteration 2   file miter_work/miter_0_esbmc.c line 665 column 3 function main_B
+Unwinding loop 40 iteration 3   file miter_work/miter_0_esbmc.c line 665 column 3 function main_B
+Unwinding loop 40 iteration 4   file miter_work/miter_0_esbmc.c line 665 column 3 function main_B
+Unwinding loop 40 iteration 5   file miter_work/miter_0_esbmc.c line 665 column 3 function main_B
+Unwinding loop 40 iteration 6   file miter_work/miter_0_esbmc.c line 665 column 3 function main_B
+Unwinding loop 40 iteration 7   file miter_work/miter_0_esbmc.c line 665 column 3 function main_B
+Unwinding loop 41 iteration 1   file miter_work/miter_0_esbmc.c line 675 column 3 function main_B
+Unwinding loop 41 iteration 2   file miter_work/miter_0_esbmc.c line 675 column 3 function main_B
+Unwinding loop 4 iteration 1   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 2   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 3   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 4   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 1   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 2   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 3   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 4   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 5   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 6   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 7   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 8   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 9   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 10   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 11   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 12   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 13   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 14   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 15   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 16   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 17   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 18   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 19   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 20   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 21   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 22   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 23   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 24   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 25   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 26   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 27   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 28   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 29   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 30   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 31   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 32   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 33   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 34   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 35   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 36   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 37   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 38   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 39   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 40   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 1   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 2   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 3   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 4   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 1   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 2   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 3   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 4   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 5   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 6   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 7   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 8   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 9   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 10   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 11   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 12   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 13   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 14   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 15   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 16   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 17   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 18   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 19   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 20   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 21   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 22   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 23   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 24   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 25   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 26   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 27   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 28   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 29   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 30   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 31   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 32   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 33   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 34   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 35   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 36   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 37   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 38   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 39   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 40   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 41   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 42   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 43   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 44   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 45   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 46   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 47   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 48   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 49   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 50   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 51   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 52   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 53   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 54   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 55   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 56   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 57   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 58   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 59   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 60   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 61   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 62   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 63   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 64   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 65   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 66   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 67   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 68   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 69   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 70   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 71   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 72   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 73   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 74   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 75   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 76   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 77   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 78   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 79   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 80   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 81   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 82   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 83   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 84   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 85   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 86   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 87   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 88   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 89   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 90   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 91   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 92   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 93   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 94   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 95   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 96   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 97   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 98   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 99   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 100   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 101   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 102   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 103   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 104   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 105   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 106   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 107   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 108   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 109   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 110   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 111   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 112   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 113   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 114   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 115   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 116   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 117   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 118   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 119   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 120   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 121   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 122   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 123   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 124   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 125   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 126   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 127   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 128   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 129   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 130   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 131   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 132   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 133   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 134   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 135   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 136   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 137   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 138   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 139   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 140   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 141   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 142   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 143   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 144   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 145   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 146   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 147   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 148   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 149   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 150   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 151   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 152   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 153   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 154   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 155   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 156   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 157   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 158   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 159   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 160   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 161   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 162   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 163   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 164   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 165   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 166   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 167   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 168   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 169   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 170   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 171   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 172   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 173   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 174   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 175   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 176   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 177   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 178   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 179   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 180   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 181   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 182   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 183   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 184   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 185   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 186   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 187   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 188   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 189   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 190   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 191   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 192   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 193   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 194   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 195   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 196   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 197   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 198   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 199   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 200   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 201   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 202   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 203   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 204   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 205   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 206   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 207   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 208   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 209   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 210   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 211   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 212   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 213   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 214   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 215   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 216   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 217   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 218   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 219   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 220   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 221   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 222   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 223   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Unwinding loop 4 iteration 224   file /esbmc-vfs/libc/library/string.c line 402 column 3 function __memcmp_impl
+Symex completed in: 0.162s (5449 assignments)
+Caching time: 0.001s (removed 0 assertions)
+Slicing time: 0.010s (removed 4486 assignments)
+Generated 20 VCC(s), 7 remaining after simplification (963 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.059s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.015s
+Building error trace
+
+[Counterexample]
+
+checksum = 0
+
+checksum = 0
+
+
+State 6 file miter_work/miter_0_esbmc.c line 767 column 3 function main thread 0
+----------------------------------------------------
+Violated property:
+  file miter_work/miter_0_esbmc.c line 767 column 3 function main
+  g_75
+  return_value$_memcmp$9 == 0
+
+
+** Results:
+miter_work/miter_0_esbmc.c, function main
+  PASSED       [main.assertion.1]   line 727  g_2
+  PASSED       [main.assertion.2]   line 732  g_7
+  PASSED       [main.assertion.3]   line 737  g_25
+  NOT CHECKED  [main.assertion.4]   line 742  g_26
+  NOT CHECKED  [main.assertion.5]   line 747  g_33
+  NOT CHECKED  [main.assertion.6]   line 752  g_35
+  PASSED       [main.assertion.7]   line 757  g_37
+  PASSED       [main.assertion.8]   line 762  g_41
+  FAILED       [main.assertion.9]   line 767  g_75
+  PASSED       [main.assertion.10]  line 772  g_85
+  NOT CHECKED  [main.assertion.11]  line 777  g_93
+  NOT CHECKED  [main.assertion.12]  line 782  g_96
+  NOT CHECKED  [main.assertion.13]  line 787  g_98
+  PASSED       [main.assertion.14]  line 792  g_100
+  PASSED       [main.assertion.15]  line 797  g_104
+  PASSED       [main.assertion.16]  line 802  g_149
+  PASSED       [main.assertion.17]  line 807  g_151
+  PASSED       [main.assertion.18]  line 812  g_158
+  PASSED       [main.assertion.19]  line 817  g_162
+  PASSED       [main.assertion.20]  line 822  sequencia de escritas em csmith_sink_
+
+** 1 of 20 properties failed, 13 passed, 6 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+
+VERIFICATION FAILED
+ESBMC version 8.6.0 64-bit x86_64 linux
