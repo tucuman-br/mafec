@@ -26,6 +26,8 @@ V = B.veredito
     ("igual", "timeout", None, ("not_proven", "")),
     ("igual", "ERRO", None, ("not_proven", "")),
     ("timeout", "SUCCESSFUL", "SUCCESSFUL", ("inconclusive", "")),
+    ("igual", "UNWIND", None, ("not_proven", "")),                 # só o limite de desenrolamento falhou
+    ("igual", "SUCCESSFUL", "UNWIND", ("equivalent", "B")),        # 2º solver sem resposta
 ])
 def test_veredito_truth_table(nat, z3, bw, esperado):
     v, c, _ = V(nat, z3, bw)

@@ -35,8 +35,10 @@ def veredito(nat: str, z3: str, bw: str | None) -> tuple[str, str, str]:
     """(veredito, classe, motivo). nat: igual|DIFERENTE|ERRO|timeout; z3/bw: SUCCESSFUL|FAILED|timeout|ERRO|None."""
     if nat == "ERRO":
         return "inconclusive", "", "o miter não compila (fora do escopo)"
-    silenciosos = ("timeout", "ERRO", None)
+    silenciosos = ("timeout", "ERRO", "UNWIND", None)
     if z3 in silenciosos and bw in silenciosos:
+        if "UNWIND" in (z3, bw):
+            return "not_proven", "", "limite de desenrolamento: só a asserção de desenrolamento falhou"
         return "not_proven", "", f"sem resposta do verificador (z3={z3}, bitwuzla={bw})"
     res = [r for r in (z3, bw) if r not in silenciosos]
     if "FAILED" in res and "SUCCESSFUL" in res:
@@ -54,20 +56,26 @@ def veredito(nat: str, z3: str, bw: str | None) -> tuple[str, str, str]:
            ("equivalent", "B", "ESBMC prova em um solver; nativo igual")
 
 
-def esbmc(f: Path, inc: list[str], solver: str, unwind: int, timeout: int) -> str:
+def esbmc(f: Path, inc: list[str], solver: str, unwind: int, timeout: int, log: Path | None = None) -> tuple[str, list[str]]:
+    """(resultado, asserções que falharam). O log completo é gravado quando o resultado não é SUCCESSFUL."""
     if not shutil.which("esbmc"):
-        return "ERRO"
+        return "ERRO", []
     try:
         cp = subprocess.run(["esbmc", "-D__EQB_VERIF__", *inc, *BASE_FLAGS.split(), solver, str(f), "--unwind", str(unwind),
                              "--timeout", f"{timeout}s"], capture_output=True, text=True, timeout=timeout + 30)
     except subprocess.TimeoutExpired:
-        return "timeout"
+        return "timeout", []
     out = cp.stdout + cp.stderr
+    falhas = re.findall(r"FAILED\s+\[[^\]]+\]\s+line \d+\s+(\S+)", out)
     if "VERIFICATION SUCCESSFUL" in out:
-        return "SUCCESSFUL"
+        return "SUCCESSFUL", []
+    if log is not None:
+        log.write_text(out, encoding="utf-8")
     if "VERIFICATION FAILED" in out:
-        return "FAILED"
-    return "timeout" if ("Timed out" in out or "timeout" in out.lower()) else "ERRO"
+        if falhas and all(x == "unwinding" for x in falhas):
+            return "UNWIND", falhas                        # só o limite --unwind foi excedido; não há contraexemplo de valores
+        return "FAILED", falhas
+    return ("timeout" if ("Timed out" in out or "timeout" in out.lower()) else "ERRO"), []
 
 
 def um_par(r: dict, a: argparse.Namespace) -> dict:
@@ -94,18 +102,27 @@ def um_par(r: dict, a: argparse.Namespace) -> dict:
         nat = "ERRO"
         print(f"par {pid}: {e}", file=sys.stderr)
     z3 = bw = None
+    unw = a.unwind
+    falhas: list[str] = []
     if nat != "ERRO":
         try:
             src, _, _ = M.build(p1, p2, skip=ptrg, checks="todos", inc=inc, campo=True, virgula=True)
             f = a.workdir / f"miter_{pid}_esbmc.c"
             f.write_text(src, encoding="utf-8")
-            z3 = esbmc(f, inc, "--z3", a.unwind, a.timeout)
+            for unw in [a.unwind] + [u for u in (2000, 8000) if u > a.unwind]:      # escalona só se a única falha for o desenrolamento
+                z3, falhas = esbmc(f, inc, "--z3", unw, a.timeout, a.workdir / f"esbmc_{pid}_z3.log")
+                if z3 != "UNWIND":
+                    break
             if a.segundo and z3 in ("SUCCESSFUL", "FAILED"):
-                bw = esbmc(f, inc, "--bitwuzla", a.unwind, a.timeout)
+                bw, _ = esbmc(f, inc, "--bitwuzla", unw, a.timeout, a.workdir / f"esbmc_{pid}_bw.log")
         except Exception as e:
             z3 = "ERRO"
             print(f"par {pid}: {e}", file=sys.stderr)
     v, c, m = veredito(nat, z3, bw)
+    if unw != a.unwind:
+        m += f" [unwind {unw}]"
+    if falhas and v == "inconclusive":
+        m += f" [asserções: {', '.join(dict.fromkeys(falhas))[:80]}]"
     return {"pair": pid, "rotulo": lab, "nativo": nat, "esbmc_z3": z3 or "-", "esbmc_bw": bw or "-",
             "tempo_s": f"{time.time() - t0:.1f}", "tokens_iguais": int(tok_eq), "veredito": v, "classe": c, "motivo": m}
 
