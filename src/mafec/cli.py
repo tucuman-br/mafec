@@ -196,6 +196,13 @@ def bench(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
     typer.echo(f"falsa equivalência: {false_eq}/{n_div} pares divergentes declarados equivalentes (meta: 0)")
 
 
+def _set_modo(cfg, modo: Optional[str]) -> None:
+    if modo:
+        if modo not in ("llm", "mined", "hybrid"):
+            raise typer.BadParameter("use llm, mined ou hybrid")
+        cfg.invariant_mode = modo
+
+
 def _loop_clients(cfg, pair, oracle: Optional[Path], providers: Optional[str], use_cache: bool = True):
     import json
     from mafec.llm.client import FakeClient, make_clients
@@ -212,17 +219,19 @@ def _loop_clients(cfg, pair, oracle: Optional[Path], providers: Optional[str], u
 @app.command()
 def loopcheck(pair_dir: Path = typer.Argument(...),
               oracle: Optional[Path] = typer.Option(None, help="JSON {par: {invariant, variant}}: sem LLM (valida o verificador)"),
-              providers: Optional[str] = typer.Option(None, help="ex.: gemini,claude")) -> None:
-    """Auditor + prova de laço por invariante (LLM propõe, ESBMC decide)."""
+              providers: Optional[str] = typer.Option(None, help="ex.: gemini,claude"),
+              modo: Optional[str] = typer.Option(None, help="origem das invariantes: llm | mined (sem LLM) | hybrid")) -> None:
+    """Auditor + prova de laço por invariante (LLM ou mineração propõe, ESBMC decide)."""
     from mafec.auditor import loopproof
     from mafec.auditor.loopproof import loop_audit
     from mafec.pairs import load_pair
     import time as _time
     loopproof.progress = lambda m: typer.echo(_time.strftime('%H:%M:%S ') + m, err=True)
     cfg = load_config()
+    _set_modo(cfg, modo)
     _ensure_flags(cfg)
     pair = load_pair(pair_dir)
-    out = loop_audit(pair, cfg, _loop_clients(cfg, pair, oracle, providers))
+    out = loop_audit(pair, cfg, [] if cfg.invariant_mode == "mined" else _loop_clients(cfg, pair, oracle, providers))
     res = out.result
     typer.echo(f"par:       {pair.id}")
     typer.echo(f"veredito:  {res.verdict.value}" + (f"  (classe {res.confidence.value})" if res.confidence else ""))
@@ -235,7 +244,8 @@ def loopcheck(pair_dir: Path = typer.Argument(...),
 
 @app.command("bench-loops")
 def bench_loops(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
-                oracle: Optional[Path] = typer.Option(None), providers: Optional[str] = typer.Option(None)) -> None:
+                oracle: Optional[Path] = typer.Option(None), providers: Optional[str] = typer.Option(None),
+                modo: Optional[str] = typer.Option(None, help="origem das invariantes: llm | mined (sem LLM) | hybrid")) -> None:
     """Pares que exigem invariante de laço: verdade x auditor com prova de laço."""
     from mafec.auditor import loopproof
     from mafec.auditor.loopproof import loop_audit
@@ -243,6 +253,7 @@ def bench_loops(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
     import time as _time
     loopproof.progress = lambda m: typer.echo(_time.strftime('%H:%M:%S ') + m, err=True)
     cfg = load_config()
+    _set_modo(cfg, modo)
     _ensure_flags(cfg)
     ok = total = false_eq = n_div = 0
     times: list[float] = []
@@ -250,7 +261,7 @@ def bench_loops(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
     for p in (q for q in list_pairs(root) if q.loop_proof):
         import time
         t0 = time.monotonic()
-        out = loop_audit(p, cfg, _loop_clients(cfg, p, oracle, providers))
+        out = loop_audit(p, cfg, [] if cfg.invariant_mode == "mined" else _loop_clients(cfg, p, oracle, providers))
         res = out.result
         good = res.verdict.value == p.expected
         total += 1

@@ -229,11 +229,29 @@ def test_flow_two_vendors_either_can_win(monkeypatch):
 
 
 def test_flow_lying_solver_and_false_invariant_are_stopped_by_dynamic_check(monkeypatch):
-    """Mesmo que o solver dissesse UNSAT em tudo, uma invariante falsa é pega pela execução nativa."""
+    """Mesmo que o solver dissesse UNSAT em tudo, uma invariante falsa é pega pela execução nativa
+    (aqui sem o portão: V-LOOP na pós-auditoria)."""
     _patch(monkeypatch, fake_esbmc())
     fake_llm = FakeClient([json.dumps({"invariant": "2*s == (i-1)*i + 2", "variant": "n + 1 - i"})])
-    out = loop_audit(load_pair(PAIRS / "pair_019"), _cfg(), [fake_llm])
+    cfg = _cfg()
+    cfg.invariant_gate = False
+    out = loop_audit(load_pair(PAIRS / "pair_019"), cfg, [fake_llm])
     assert out.result.verdict is Verdict.INCONCLUSIVE and "V-LOOP" in out.result.reason
+
+
+def test_flow_gate_rejects_false_invariant_before_any_esbmc_call(monkeypatch):
+    calls = []
+    base = fake_esbmc()
+
+    def fake(cfg, c_file, flags, unwind, query, tag, solver=None):
+        calls.append(query)
+        return base(cfg, c_file, flags, unwind, query, tag, solver)
+    _patch(monkeypatch, fake)
+    fake_llm = FakeClient([json.dumps({"invariant": "2*s == (i-1)*i + 2", "variant": "n + 1 - i"})])
+    out = loop_audit(load_pair(PAIRS / "pair_019"), _cfg(), [fake_llm])
+    assert out.result.verdict is not Verdict.EQUIVALENT
+    assert "portão dinâmico" in out.result.reason
+    assert not any(q.startswith("loop_") for q in calls)          # nenhuma obrigação foi enviada ao ESBMC
 
 
 def test_flow_second_solver_missing_on_obligations_downgrades_to_class_b(monkeypatch):
@@ -306,3 +324,72 @@ def test_flow_repeated_proposal_is_not_reverified(monkeypatch):
     out = loop_audit(load_pair(PAIRS / "pair_019"), _cfg(), [_client("pair_019")])
     assert [q for _, q, s in f.seen if q == "loop_STEP" and s is None].__len__() == 1
     assert any(e.get("repetida") for e in out.proposals)
+
+
+# --- portão dinâmico e geração sem LLM (diretriz do orientador, item ii) ---
+from mafec.auditor.invgate import (MinedClient, gate_proposal, mine_equalities, nullspace_int,  # noqa: E402
+                                   split_conjuncts)
+
+
+def test_split_conjuncts_respects_precedence():
+    names = {"a", "b", "c"}
+    assert split_conjuncts("a >= 0 && b <= 3 && (a == b)", names) == ["a >= 0", "b <= 3", "( a == b )"]
+    assert split_conjuncts("a >= 0 || b <= 3", names) == ["a >= 0 || b <= 3"]       # || no topo: não separa
+    assert split_conjuncts("a >= 0 && (b <= 3 || c == 1)", names) == ["a >= 0", "( b <= 3 || c == 1 )"]
+
+
+def test_nullspace_finds_the_exact_relation():
+    rows = [[1, x, y, 2 * x + 3 * y] for x, y in [(0, 1), (1, 0), (2, 5), (3, 3), (7, 1)]]
+    vecs = nullspace_int(rows)
+    assert any(v == [0, 2, 3, -1] or v == [0, -2, -3, 1] for v in vecs)
+
+
+def test_mine_equalities_recovers_triangular_sum():
+    rows = [(i, i * (i - 1) // 2) for i in range(0, 25)]
+    eqs = mine_equalities(rows, ["i", "s"])
+    assert any(e in ("i*i == i + 2*s", "i + 2*s == i*i", "2*s + i == i*i") or "i*i" in e for e in eqs), eqs
+
+
+def test_gate_keeps_the_correct_invariant_untouched():
+    info, p, cfg = _info("pair_019")
+    g = gate_proposal(cfg, info, p.spec, ORACLE["pair_019"]["invariant"], ORACLE["pair_019"]["variant"], cfg.work_dir / "g")
+    assert g.status == "ok" and not g.dropped
+
+
+def test_gate_drops_only_the_refuted_conjunct_and_keeps_the_rest():
+    info, p, cfg = _info("pair_019")
+    g = gate_proposal(cfg, info, p.spec, "i >= 1 && i <= n + 1 && 2*s == (i-1)*i + 2", "n + 1 - i", cfg.work_dir / "g")
+    assert g.status == "ok" and [c.replace(" ", "") for c, _ in g.dropped] == ["2*s==(i-1)*i+2"]
+    assert "i >= 1" in g.invariant and "+ 2" not in g.invariant
+
+
+def test_gate_rejects_when_every_conjunct_is_refuted_and_when_the_variant_does_not_decrease():
+    info, p, cfg = _info("pair_019")
+    g = gate_proposal(cfg, info, p.spec, "s == i && i == 99", "n + 1 - i", cfg.work_dir / "g1")
+    assert g.status == "rejected" and "refutados" in g.detail
+    g = gate_proposal(cfg, info, p.spec, ORACLE["pair_019"]["invariant"], "i", cfg.work_dir / "g2")
+    assert g.status == "rejected" and "variante" in g.detail
+
+
+@pytest.mark.parametrize("pid", ["pair_019", "pair_021", "pair_022", "pair_014"])
+def test_mined_proposal_is_valid_on_every_native_iteration(pid):
+    info, p, cfg = _info(pid) if pid != "pair_014" else _info_b("pair_014")
+    inv, var = MinedClient(cfg, info, p.spec, cfg.work_dir / "m").propose()
+    names = allowed_names(info)
+    dyn, msg = run_dynamic(cfg, info, p.spec, to_c(validate_expr(inv, names)), to_c(validate_expr(var, names)), cfg.work_dir / "dyn")
+    assert dyn == "ok", (inv, var, msg)
+
+
+def _info_b(pid):
+    cfg = _cfg()
+    p = load_pair(PAIRS / pid)
+    return decompose(p.a_path.read_text(), p.spec, cfg, cfg.work_dir / "d"), p, cfg
+
+
+def test_flow_mined_mode_needs_no_llm_and_reaches_class_a(monkeypatch):
+    _patch(monkeypatch, fake_esbmc())
+    cfg = _cfg()
+    cfg.invariant_mode = "mined"
+    out = loop_audit(load_pair(PAIRS / "pair_019"), cfg, [])           # nenhum cliente LLM
+    assert out.result.verdict is Verdict.EQUIVALENT and out.result.confidence is Confidence.A, out.result.reason
+    assert out.proposals and out.proposals[0]["provider"] == "mined"

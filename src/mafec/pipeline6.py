@@ -66,7 +66,8 @@ def prepare(src_dir: Path, cfg: Config, function: str | None, pair_id: str | Non
 
 def _audit(pair: Pair, cfg: Config, clients: list[LLMClient]) -> CheckResult:
     res = audit_pair(pair, cfg)
-    if res.verdict in (Verdict.NOT_PROVEN, Verdict.INCONCLUSIVE) and clients and "V-C1" not in res.reason:
+    if res.verdict in (Verdict.NOT_PROVEN, Verdict.INCONCLUSIVE) and (clients or cfg.invariant_mode == "mined") \
+            and "V-C1" not in res.reason:
         res = loopproof.loop_audit(pair, cfg, clients).result
     return res
 

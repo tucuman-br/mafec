@@ -43,6 +43,8 @@ class Config:
     loop_budget_s: int = 300
     loop_base_timeout_s: int = 10          # auditor comum no laço original (só tenta; k pequeno raramente fecha)
     loop_obligation_timeout_s: int = 120   # cada obrigação INIT/STEP/TERM (aritmética não linear é pesada)
+    invariant_mode: str = "llm"            # llm | mined (sem LLM, por traços) | hybrid (mined + LLM)
+    invariant_gate: bool = True            # portão dinâmico (execução nativa) antes das obrigações do ESBMC
     work_dir: Path = ROOT / "var" / "tmp"
     log_dir: Path = ROOT / "var" / "logs"
     llm_dir: Path = ROOT / "var" / "llm"
@@ -88,6 +90,10 @@ def load_config(path: Path | None = None) -> Config:
     cfg.loop_budget_s = int(lp.get("budget_s", cfg.loop_budget_s))
     cfg.loop_base_timeout_s = int(lp.get("base_timeout_s", cfg.loop_base_timeout_s))
     cfg.loop_obligation_timeout_s = int(lp.get("obligation_timeout_s", cfg.loop_obligation_timeout_s))
+    cfg.invariant_mode = str(lp.get("invariant_mode", cfg.invariant_mode))
+    cfg.invariant_gate = bool(lp.get("gate", cfg.invariant_gate))
+    if cfg.invariant_mode not in ("llm", "mined", "hybrid"):
+        raise ValueError(f"loop.invariant_mode inválido: {cfg.invariant_mode}")
     ppath = path.parent / "policy.toml"
     if ppath.exists():
         pol = tomllib.loads(ppath.read_text(encoding="utf-8")).get("policy", {})

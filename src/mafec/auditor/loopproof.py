@@ -23,6 +23,7 @@ from pathlib import Path
 
 from mafec.agents.invariants import (Proposal, ProposalError, SYSTEM, allowed_names, build_prompt,
                                      parse_proposal, to_c, validate_expr)
+from mafec.auditor.invgate import MinedClient, gate_proposal
 from mafec.auditor.pipeline import audit_pair
 from mafec.config import Config
 from mafec.encoder.miter import (EQUIV_MSG, IN_PREFIX, MiterError, _domain_expr, _nondet, _norm, _prelude)
@@ -321,9 +322,15 @@ def loop_audit(pair: Pair, cfg: Config, clients: list[LLMClient], unwind: int | 
     history: list[str] = []                 # motivos reais das falhas (vão para o relatório)
     import time as _t
     t_start = _t.monotonic()
-    for it in range(cfg.max_iterations):
+    mode = cfg.invariant_mode
+    proposers = list(clients)
+    if mode in ("mined", "hybrid"):          # gerador sem LLM entra pelo mesmo canal das propostas
+        mined = MinedClient(cfg, info, pair.spec, work / "mined")
+        proposers = [mined] if mode == "mined" else [mined] + proposers
+    n_iter = 1 if mode == "mined" else cfg.max_iterations
+    for it in range(n_iter):
         new_feedback: list[str] = []
-        for cl in clients:
+        for cl in proposers:
             if _t.monotonic() - t_start > cfg.loop_budget_s:
                 history.append(f"orçamento de tempo do laço esgotado ({cfg.loop_budget_s}s)")
                 break
@@ -350,9 +357,27 @@ def loop_audit(pair: Pair, cfg: Config, clients: list[LLMClient], unwind: int | 
                 continue
             tried.add((prop.invariant, prop.variant))
             names = allowed_names(info)
-            inv_c, var_c = to_c(validate_expr(prop.invariant, names)), to_c(validate_expr(prop.variant, names))
             wk = work / tag
             wk.mkdir(parents=True, exist_ok=True)
+            gate_note = ""
+            if cfg.invariant_gate:
+                # portão pré-ESBMC: execução nativa refuta conjuntos da invariante e variantes que não decrescem
+                g = gate_proposal(cfg, info, pair.spec, prop.invariant, prop.variant, wk / "gate")
+                entry["portao"] = {"status": g.status, "detalhe": g.detail,
+                                   "refutados": [c for c, _ in g.dropped]}
+                if g.dropped:
+                    gate_note = "; conjuntos refutados por execução nativa: " + " | ".join(
+                        f"`{c}` falsa em {st}" for c, st in g.dropped[:3])
+                if g.status == "rejected":
+                    msg = f"{cl.provider}: portão dinâmico rejeitou a proposta ({g.detail}){gate_note}"
+                    progress(f"  [{pair.id}] {msg[:200]}")
+                    new_feedback.append(msg)
+                    history.append(msg)
+                    continue
+                if g.status == "ok" and g.dropped:
+                    prop = replace(prop, invariant=g.invariant)     # só enfraquece I; o ESBMC decide
+                    entry["invariant_filtrada"] = prop.invariant
+            inv_c, var_c = to_c(validate_expr(prop.invariant, names)), to_c(validate_expr(prop.variant, names))
             progress(f"  [{pair.id}] {cl.provider}: I = {prop.invariant} | V = {prop.variant}")
             t_obl = _t.monotonic()
             obl = check_obligations(cfg, pair, info, inv_c, var_c, wk)
@@ -361,7 +386,7 @@ def loop_audit(pair: Pair, cfg: Config, clients: list[LLMClient], unwind: int | 
             bad = [o for o in obl if o.status != "proved"]
             if bad or len(obl) < len(OBLIGATIONS):
                 o = bad[0]
-                msg = f"{cl.provider}: obrigação {o.name} {o.status} ({o.detail}) com invariante `{prop.invariant}`, variante `{prop.variant}`"
+                msg = f"{cl.provider}: obrigação {o.name} {o.status} ({o.detail}) com invariante `{prop.invariant}`, variante `{prop.variant}`{gate_note}"
                 if o.counterexample:
                     msg += f"; entradas {({k[len(IN_PREFIX):]: v for k, v in o.counterexample.items()})}"
                 new_feedback.append(msg)
@@ -375,7 +400,7 @@ def loop_audit(pair: Pair, cfg: Config, clients: list[LLMClient], unwind: int | 
             extra = {"loop_proof": True, "loop_dynamic": dyn, "loop_second": loop_second}
             res = audit_pair(synth, cfg, unwind, orig=pair, c1=False, extra=extra)
             res.checks[:0] = [{"check": f"laço ({cl.provider})", "result": "obrigações provadas",
-                               "detail": f"I: {prop.invariant} | V: {prop.variant} | dinâmica: {dyn} ({dyn_msg})"}]
+                               "detail": f"I: {prop.invariant} | V: {prop.variant} | dinâmica: {dyn} ({dyn_msg}){gate_note}"}]
             entry["resultado"] = f"{res.verdict.value} {res.confidence.value if res.confidence else '-'}"
             if res.verdict not in (Verdict.NOT_PROVEN, Verdict.INCONCLUSIVE):
                 return LoopProofResult(replace(res, reason=f"[invariante de {cl.provider}] {res.reason}"), log)
