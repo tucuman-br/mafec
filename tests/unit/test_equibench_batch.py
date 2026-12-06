@@ -32,3 +32,11 @@ V = B.veredito
 def test_veredito_truth_table(nat, z3, bw, esperado):
     v, c, _ = V(nat, z3, bw)
     assert (v, c) == esperado
+
+
+def test_falhas_do_log_aceita_numero_de_linha_alinhado_com_espacos():
+    log = ("  FAILED       [__memcmp_impl.assertion.1]  line 402  unwinding assertion loop 4\n"
+           "  FAILED       [__memcmp_impl.assertion.1]  line  402  unwinding assertion loop 4\n"
+           "  FAILED       [main.assertion.3]   line  747  g_8\n"
+           "  PASSED       [main.assertion.1]   line  737  g_4\n")
+    assert B.falhas_do_log(log) == ["unwinding", "unwinding", "g_8"]

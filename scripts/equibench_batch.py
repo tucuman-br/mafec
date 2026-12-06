@@ -56,6 +56,13 @@ def veredito(nat: str, z3: str, bw: str | None) -> tuple[str, str, str]:
            ("equivalent", "B", "ESBMC prova em um solver; nativo igual")
 
 
+FALHA = re.compile(r"FAILED\s+\[[^\]]+\]\s+line\s+\d+\s+(\S+)")     # o ESBMC alinha o nº da linha com espaços variáveis
+
+
+def falhas_do_log(out: str) -> list[str]:
+    return FALHA.findall(out)
+
+
 def esbmc(f: Path, inc: list[str], solver: str, unwind: int, timeout: int, log: Path | None = None) -> tuple[str, list[str]]:
     """(resultado, asserções que falharam). O log completo é gravado quando o resultado não é SUCCESSFUL."""
     if not shutil.which("esbmc"):
@@ -66,7 +73,7 @@ def esbmc(f: Path, inc: list[str], solver: str, unwind: int, timeout: int, log: 
     except subprocess.TimeoutExpired:
         return "timeout", []
     out = cp.stdout + cp.stderr
-    falhas = re.findall(r"FAILED\s+\[[^\]]+\]\s+line \d+\s+(\S+)", out)
+    falhas = falhas_do_log(out)
     if "VERIFICATION SUCCESSFUL" in out:
         return "SUCCESSFUL", []
     if log is not None:

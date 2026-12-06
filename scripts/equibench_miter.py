@@ -274,7 +274,7 @@ def main() -> None:
                                         capture_output=True, text=True, timeout=a.timeout + 30)
                     out = cp.stdout + cp.stderr
                     (a.workdir / f"esbmc_{pid}{a.rotulo}.log").write_text(out, encoding="utf-8")
-                    falhas = re.findall(r"FAILED\s+\[[^\]]+\]\s+line \d+\s+(\S+)", out)
+                    falhas = re.findall(r"FAILED\s+\[[^\]]+\]\s+line\s+\d+\s+(\S+)", out)
                     if falhas:
                         print(f"par {pid}{a.rotulo}: asserções FALHAS: {', '.join(falhas)}", file=sys.stderr)
                     if a.grep and "VERIFICATION FAILED" in out:
