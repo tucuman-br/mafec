@@ -137,14 +137,44 @@ static void __eqb_cmp(const char *name, const void *pa, const void *pb, unsigned
 """
 
 
+VOL = re.compile(r"\bvolatile\b")
+# (id_ou_literal , resto) -> (resto). O ESBMC 8.6.0 perde o alvo de um ponteiro que passa por um operador vírgula,
+# como em f((g_4 , &g_12), g_8): a leitura de *p vira valor livre e o programa deixa de bater com a execução nativa.
+# O operando da esquerda é só um identificador ou literal (sem efeito colateral), então descartá-lo preserva a semântica.
+# Não casa chamadas nem macros (parêntese colado a identificador, ')' ou ']'), nem 'if (' e similares.
+VIRG = re.compile(r"(?<![\w\)\]])(?<!\w\s)\(\s*(?:[A-Za-z_]\w*|\d\w*)\s*,\s*")
+
+
+def sem_virgula(src: str) -> tuple[str, int]:
+    n = 0
+    while True:
+        src, k = VIRG.subn("(", src)
+        if not k:
+            return src, n
+        n += k
+
+
 def build(a: str, b: str, skip: set[str] | None = None, checks: str = "todos", inc: list[str] | None = None,
-          campo: bool = True) -> tuple[str, list[str], list[str]]:
-    """skip: globais a omitir (ponteiros descobertos na execução nativa). None = todas as candidatas (modo nativo)."""
+          campo: bool = True, sem_volatile: bool = False, asserts: list[str] | None = None,
+          dump: list[str] | None = None, virgula: bool = False) -> tuple[str, list[str], list[str]]:
+    """skip: globais a omitir (ponteiros descobertos na execução nativa). None = todas as candidatas (modo nativo).
+    sem_volatile: diagnóstico; remove o qualificador volatile só do arquivo do ESBMC (a execução nativa usa o original)."""
+    if sem_volatile:
+        a, b = VOL.sub("", a), VOL.sub("", b)
+    if virgula:
+        (a, na), (b, nb) = sem_virgula(a), sem_virgula(b)
+        print(f"normalização do ESBMC: {na} vírgulas eliminadas em A, {nb} em B", file=sys.stderr)
     sa, ga = prep(a, "A")
     sb, gb = prep(b, "B")
     cand = sorted(ga & gb, key=lambda s: (len(s), s))
     common = [g for g in cand if not (skip and g in skip)]
     emit = common if checks in ("todos", "globais") else []
+    # diagnóstico: DUMP imprime g_N_A/g_N_B no modo nativo; asserts são asserções extras só do ESBMC (ex.: "g_8_A == 60")
+    extra = []
+    for g in dump or []:
+        extra.append(f'#ifndef __EQB_VERIF__\n  printf("DUMP {g}_A=%lld {g}_B=%lld\\n", (long long){g}_A, (long long){g}_B);\n#endif')
+    for e in asserts or []:
+        extra.append(f'#ifdef __EQB_VERIF__\n  EQB(({e}), "{e}");\n#endif')
     skipped = sorted((set(GLOB.findall(a)) | set(GLOB.findall(b))) - set(common))
     tipos = None
     if campo and inc is not None and emit:
@@ -166,6 +196,7 @@ def build(a: str, b: str, skip: set[str] | None = None, checks: str = "todos", i
             ver = tipos.igualdade(g, f"{g}_A", f"{g}_B") or ver
         chk.append(f"#ifdef __EQB_VERIF__\n  EQB({ver}, \"{g}\");\n#else\n"
                    f"  __eqb_cmp(\"{g}\", (const void *)&{g}_A, (const void *)&{g}_B, sizeof({g}_A));\n#endif")
+    chk += extra
     sink_on = checks in ("todos", "sink")
     chk += ["#ifdef __EQB_VERIF__", '  EQB(' + ('__eqb_nA == __eqb_nB && __eqb_hA == __eqb_hB' if sink_on else '1') + ', "sequencia de escritas em csmith_sink_");',
             "  return 0;", "#else",
@@ -185,10 +216,16 @@ def main() -> None:
     ap.add_argument("--esbmc", action="store_true", help="roda o ESBMC sobre o miter")
     ap.add_argument("--unwind", type=int, default=700, help="precisa cobrir o maior global (memcmp percorre bytes)")
     ap.add_argument("--timeout", type=int, default=300)
-    ap.add_argument("--checks", choices=["todos", "sink", "globais"], default="todos", help="o que o ESBMC compara (isola o gargalo)")
+    ap.add_argument("--checks", choices=["todos", "sink", "globais", "nenhum"], default="todos", help="o que o ESBMC compara (isola o gargalo)")
     ap.add_argument("--flags", default="--no-bounds-check --no-pointer-check --no-div-by-zero-check --z3", help="flags do ESBMC (padrão = consulta de equivalência do MAFEC)")
     ap.add_argument("--sem-campo", action="store_true", help="usa memcmp também para globais com bitfield (comportamento antigo)")
     ap.add_argument("--detalhe", action="store_true", help="mostra a propriedade violada completa do ESBMC")
+    ap.add_argument("--dump", default="", help="diagnóstico: globais (ex.: g_8,g_12) cujos valores finais o modo nativo imprime em A e B")
+    ap.add_argument("--assert", dest="asserts", action="append", default=[], help="diagnóstico: asserção extra só do ESBMC (ex.: \"g_8_A == 60\"); repetível")
+    ap.add_argument("--com-virgula", action="store_true", help="NÃO normaliza (id , expr) no arquivo do ESBMC (comportamento antigo; reproduz o defeito)")
+    ap.add_argument("--sem-volatile", action="store_true", help="diagnóstico: remove 'volatile' do arquivo do ESBMC")
+    ap.add_argument("--rotulo", default="", help="sufixo dos arquivos de saída (permite comparar variantes lado a lado)")
+    ap.add_argument("--grep", default="", help="regex: imprime do contraexemplo as linhas que casam (ex.: g_8)")
     a = ap.parse_args()
     if a.dados.suffix == ".parquet":
         import pyarrow.parquet as pq
@@ -202,7 +239,7 @@ def main() -> None:
     for pid in [int(x) for x in a.pairs.split(",")]:
         r = rows[pid]
         lab = "equivalent" if r["truth_label"] else "not_equivalent"
-        src, common, skipped = build(r["program_1_code"], r["program_2_code"])
+        src, common, skipped = build(r["program_1_code"], r["program_2_code"], dump=[x for x in a.dump.split(",") if x])
         f = a.workdir / f"miter_{pid}.c"
         f.write_text(src, encoding="utf-8")
         nat, esb, dt, ptrg = "-", "-", "", set()
@@ -217,11 +254,15 @@ def main() -> None:
                     ptrg = {x.split()[1] for x in rp.stdout.splitlines() if x.startswith("PTRG")}
                     difs = [x.split()[1] for x in rp.stdout.splitlines() if x.startswith("DIFF")]
                     nat = "igual" if "MITER igual" in rp.stdout else "DIFERENTE: " + ",".join(difs)[:30]
+                    for x in rp.stdout.splitlines():
+                        if x.startswith("DUMP"):
+                            print(f"par {pid} nativo: {x}", file=sys.stderr)
                 except subprocess.TimeoutExpired:
                     nat = "timeout"
         if a.esbmc:
-            src, common, skipped = build(r["program_1_code"], r["program_2_code"], skip=ptrg, checks=a.checks, inc=inc, campo=not a.sem_campo)
-            f = a.workdir / f"miter_{pid}_esbmc.c"
+            src, common, skipped = build(r["program_1_code"], r["program_2_code"], skip=ptrg, checks=a.checks, inc=inc, campo=not a.sem_campo,
+                                         sem_volatile=a.sem_volatile, asserts=a.asserts, virgula=not a.com_virgula)
+            f = a.workdir / f"miter_{pid}_esbmc{a.rotulo}.c"
             f.write_text(src, encoding="utf-8")
         if a.esbmc:
             if not shutil.which("esbmc"):
@@ -232,6 +273,15 @@ def main() -> None:
                     cp = subprocess.run(["esbmc", "-D__EQB_VERIF__", *inc, *a.flags.split(), str(f), "--unwind", str(a.unwind), "--timeout", f"{a.timeout}s"],
                                         capture_output=True, text=True, timeout=a.timeout + 30)
                     out = cp.stdout + cp.stderr
+                    (a.workdir / f"esbmc_{pid}{a.rotulo}.log").write_text(out, encoding="utf-8")
+                    falhas = re.findall(r"FAILED\s+\[[^\]]+\]\s+line \d+\s+(\S+)", out)
+                    if falhas:
+                        print(f"par {pid}{a.rotulo}: asserções FALHAS: {', '.join(falhas)}", file=sys.stderr)
+                    if a.grep and "VERIFICATION FAILED" in out:
+                        rx = re.compile(a.grep)
+                        ls = [l.rstrip() for l in out.splitlines() if rx.search(l)]
+                        print(f"par {pid}{a.rotulo}: {len(ls)} linhas do contraexemplo casam {a.grep!r} (primeiras 30):", file=sys.stderr)
+                        print("\n".join("  " + l for l in ls[:30]), file=sys.stderr)
                     if "VERIFICATION SUCCESSFUL" in out:
                         esb = f"SUCCESSFUL (k={a.unwind})"
                     elif "VERIFICATION FAILED" in out:
