@@ -1,0 +1,6 @@
+{
+ "pair_019": {
+  "invariant": "i >= 1 && i <= n + 1 && 2*s == (i-1)*i",
+  "variant": "i"
+ }
+}
