@@ -305,7 +305,7 @@ def loop_audit(pair: Pair, cfg: Config, clients: list[LLMClient], unwind: int | 
     """Auditor completo + prova de laço. Só tenta o laço se o auditor comum não decidiu."""
     base = audit_pair(pair, replace(cfg, timeout_s=min(cfg.timeout_s, cfg.loop_base_timeout_s)), unwind)
     log: list[dict] = []
-    if base.verdict is not Verdict.NOT_PROVEN or "V-C1" in base.reason:
+    if base.verdict not in (Verdict.NOT_PROVEN, Verdict.INCONCLUSIVE) or "V-C1" in base.reason:
         return LoopProofResult(base, log)
     work = Path(cfg.work_dir) / pair.id / "loopproof"
     work.mkdir(parents=True, exist_ok=True)
@@ -377,7 +377,7 @@ def loop_audit(pair: Pair, cfg: Config, clients: list[LLMClient], unwind: int | 
             res.checks[:0] = [{"check": f"laço ({cl.provider})", "result": "obrigações provadas",
                                "detail": f"I: {prop.invariant} | V: {prop.variant} | dinâmica: {dyn} ({dyn_msg})"}]
             entry["resultado"] = f"{res.verdict.value} {res.confidence.value if res.confidence else '-'}"
-            if res.verdict is not Verdict.NOT_PROVEN:
+            if res.verdict not in (Verdict.NOT_PROVEN, Verdict.INCONCLUSIVE):
                 return LoopProofResult(replace(res, reason=f"[invariante de {cl.provider}] {res.reason}"), log)
             new_feedback.append(f"{cl.provider}: obrigações ok, mas o programa resumido não bate com a outra função: {res.reason[:200]}")
             history.append(new_feedback[-1])

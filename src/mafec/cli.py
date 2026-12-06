@@ -342,7 +342,7 @@ def bench_contract(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
     cfg = load_config()
     _ensure_flags(cfg)
     want = {x.strip() for x in only.split(",")} if only else None
-    ok = total = fe = n_div = hide = cond_fe = n_np = 0
+    ok = total = fe = n_div = hide = cond_fe = n_np = n_inc = 0
     typer.echo(f"{'par':<10}{'esp.contrato':<15}{'esp.dominio':<17}{'obtido':<16}{'cl':<4}{'ok':<5}{'contrato':<13}{'esconde':<9}{'tempo':>7}")
     for p in list_pairs(root):
         if (p.loop_proof and not loops) or (want and p.id not in want):
@@ -366,6 +366,7 @@ def bench_contract(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
         ok += good
         hide += bool(cmp["hides_divergence"])
         n_np += res.verdict.value == "not_proven"
+        n_inc += res.verdict.value == "inconclusive"
         cond_fe += ref == "not_equivalent" and out.conditional.startswith("equivalent")
         if ref == "not_equivalent":
             n_div += 1
@@ -377,6 +378,7 @@ def bench_contract(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
     typer.echo(f"contratos que escondem divergência real: {hide}/{total}")
     typer.echo(f"falsa equivalência: {fe}/{n_div} (meta: 0)")
     typer.echo(f"falsa equivalência SE o contrato inferido fosse aceito (ablação): {cond_fe}/{n_div}")
+    typer.echo(f"inconclusive: {n_inc}/{total}")
     typer.echo(f"not_proven: {n_np}/{total}")
 
 
@@ -435,7 +437,7 @@ def bench_baselines(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
     stats = {n: dict(ok=0, fe=0, fn=0, np=0, t=0.0, calls=0) for n in names}
     rows, n_div, total = [], 0, 0
     typer.echo(f"{'par':<10}{'ref':<17}" + "".join(f"{n:<8}" for n in names))
-    short = {"equivalent": "EQ", "not_equivalent": "NE", "not_proven": "NP"}
+    short = {"equivalent": "EQ", "not_equivalent": "NE", "inconclusive": "INC", "not_proven": "NP"}
     for p in list_pairs(root):
         if (p.loop_proof and not loops) or (want and p.id not in want):
             continue
@@ -464,7 +466,7 @@ def bench_baselines(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
             rec["results"][n] = {"verdict": v, "reason": r.reason, "calls": r.calls, "elapsed_s": r.elapsed_s}
         rows.append(rec)
         typer.echo(f"{p.id:<10}{ref:<17}" + "".join(f"{c:<8}" for c in cells))
-    typer.echo("\n(* = diferente do rótulo; EQ equivalent, NE not_equivalent, NP not_proven)")
+    typer.echo("\n(* = diferente do rótulo; EQ equivalent, NE not_equivalent, INC inconclusive, NP not_proven)")
     typer.echo(f"{'baseline':<9}{'acertos':<10}{'falsa equiv.':<14}{'falso neg.':<12}{'not_proven':<12}{'chamadas':<10}{'tempo':>8}")
     for n in names:
         s = stats[n]
@@ -538,7 +540,7 @@ def inject_bench(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
             vp = load_pair(inject.make_variant(p.dir, v, ref, vroot))
             rec["inj"][v] = {n: run(n, vp) for n in names}
         rows.append(rec)
-        short = {"equivalent": "EQ", "not_equivalent": "NE", "not_proven": "NP"}
+        short = {"equivalent": "EQ", "not_equivalent": "NE", "inconclusive": "INC", "not_proven": "NP"}
         typer.echo(f"{p.id:<10}{ref:<16}limpo: " + " ".join(f"{n}={short[rec['clean'][n]]}" for n in names))
         for v in vs:
             typer.echo(f"{'':<26}{v:<12}: " + " ".join(f"{n}={short[rec['inj'][v][n]]}" for n in names))

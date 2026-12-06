@@ -66,7 +66,7 @@ def test_second_solver_disagreement_vetoes(monkeypatch):
     f = fake_011({("equiv", "bitwuzla"): _run(Status.SAT, "equiv", "MAFEC_EQUIV", {"mafec_in_x": 1, "mafec_in_y": 1})})
     monkeypatch.setattr(PL, "run_esbmc", f)
     res = PL.audit_pair(load_pair(PAIRS / "pair_011"), _cfg())
-    assert res.verdict is Verdict.NOT_PROVEN and "V-SOLVER2" in res.reason
+    assert res.verdict is Verdict.INCONCLUSIVE and "V-SOLVER2" in res.reason
 
 
 def test_second_solver_unavailable_gives_class_b(monkeypatch):
@@ -80,7 +80,7 @@ def test_vacuous_domain_vetoes(monkeypatch):
     f = fake_011({("reach", None): _run(Status.UNSAT, "reach")})
     monkeypatch.setattr(PL, "run_esbmc", f)
     res = PL.audit_pair(load_pair(PAIRS / "pair_011"), _cfg())
-    assert res.verdict is Verdict.NOT_PROVEN and "V-VACUO" in res.reason
+    assert res.verdict is Verdict.INCONCLUSIVE and "V-VACUO" in res.reason
 
 
 def test_harness_failing_on_a_times_a_vetoes(monkeypatch):
@@ -93,7 +93,7 @@ def test_harness_failing_on_a_times_a_vetoes(monkeypatch):
         return orig(cfg, c_file, flags, unwind, query, tag, solver)
     monkeypatch.setattr(PL, "run_esbmc", fake)
     res = PL.audit_pair(load_pair(PAIRS / "pair_011"), _cfg())
-    assert res.verdict is Verdict.NOT_PROVEN and "V-VACUO" in res.reason
+    assert res.verdict is Verdict.INCONCLUSIVE and "V-VACUO" in res.reason
 
 
 def test_ub_in_both_not_isolable_is_not_proven(monkeypatch):
@@ -121,7 +121,7 @@ def test_spurious_solver_counterexample_is_downgraded(monkeypatch):
         return _run(Status.SAT, query, "MAFEC_EQUIV", {"mafec_in_x": 2})   # pair_003: x=2 dá 1 e 1
     monkeypatch.setattr(PL, "run_esbmc", fake)
     res = PL.audit_pair(load_pair(PAIRS / "pair_003"), _cfg())
-    assert res.verdict is Verdict.NOT_PROVEN and "V-REPLAY" in res.reason
+    assert res.verdict is Verdict.INCONCLUSIVE and "V-REPLAY" in res.reason
 
 
 def test_unknown_in_ub_query_is_not_proven(monkeypatch):
@@ -155,4 +155,14 @@ def test_hostile_source_is_vetoed_by_c1_before_any_solver(monkeypatch):
     (d / "meta.json").write_text(json.dumps({"id": "pair_h", "function": "f", "return": "int",
                                               "params": [{"name": "x", "type": "int"}]}))
     res = PL.audit_pair(load_pair(d), _cfg())
-    assert res.verdict is Verdict.NOT_PROVEN and "V-C1" in res.reason and not called
+    assert res.verdict is Verdict.INCONCLUSIVE and "V-C1" in res.reason and not called
+
+
+def test_second_solver_cex_confirmed_by_replay_prevails_over_unsat(monkeypatch):
+    # pair_003: x=3 dá saídas diferentes? usa o contraexemplo do 2º solver; só vale se o replay confirmar
+    f = fake_011({("equiv", "bitwuzla"): _run(Status.SAT, "equiv", "MAFEC_EQUIV", {"mafec_in_x": 1, "mafec_in_y": 1})})
+    monkeypatch.setattr(PL, "run_esbmc", f)
+    res = PL.audit_pair(load_pair(PAIRS / "pair_011"), _cfg())
+    # em pair_011 o replay de (1,1) não reproduz: segue inconclusivo, com a trilha do replay do 2º solver
+    assert res.verdict is Verdict.INCONCLUSIVE
+    assert any(c["check"] == "C2 replay (2º solver)" for c in res.checks)

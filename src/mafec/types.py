@@ -27,7 +27,8 @@ class ReplayOutcome(str, Enum):
 class Verdict(str, Enum):
     EQUIVALENT = "equivalent"
     NOT_EQUIVALENT = "not_equivalent"
-    NOT_PROVEN = "not_proven"
+    INCONCLUSIVE = "inconclusive"   # evidências contraditórias (ex.: um verificador SAT, outro UNSAT)
+    NOT_PROVEN = "not_proven"       # sem conclusão: timeout, UNKNOWN, erro ou fora do escopo (C1)
 
 
 @dataclass(frozen=True)

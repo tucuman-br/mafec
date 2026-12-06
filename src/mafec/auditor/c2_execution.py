@@ -2,7 +2,7 @@
 
 Regra (decisions.md, D7): um NOT_EQUIVALENT do solver só vira "não equivalente, classe A"
 se a divergência for reproduzida nos programas compilados. Se não for reproduzida, o resultado
-é rebaixado para NOT_PROVEN, porque o modelo do solver e a execução discordam, e isso é um
+é rebaixado para INCONCLUSIVE, porque o modelo do solver e a execução discordam, e isso é um
 sinal de erro de modelo ou de bug (T5, T6). Resultados EQUIVALENT não são tocados aqui
 (dependem de C1, C3, vacuidade e segundo solver, Etapa 4).
 """
@@ -78,12 +78,12 @@ def replay_counterexample(pair: Pair, cfg: Config, res: CheckResult) -> ReplayRe
 
 
 def apply_c2(pair: Pair, cfg: Config, res: CheckResult) -> CheckResult:
-    """Promove (classe A) ou rebaixa (NOT_PROVEN) um NOT_EQUIVALENT do solver."""
+    """Promove (classe A) ou rebaixa (INCONCLUSIVE: contraexemplo não reproduzido) um NOT_EQUIVALENT do solver."""
     if res.verdict is not Verdict.NOT_EQUIVALENT:
         return res
     rep = replay_counterexample(pair, cfg, res)
     if rep.outcome is ReplayOutcome.CONFIRMED:
         return replace(res, confidence=Confidence.A, replay=rep,
                        reason=f"{res.reason} | C2: {rep.detail}")
-    return replace(res, verdict=Verdict.NOT_PROVEN, confidence=None, replay=rep,
+    return replace(res, verdict=Verdict.INCONCLUSIVE, confidence=None, replay=rep,
                    reason=f"C2 {rep.outcome.value}: {rep.detail} (solver: {res.reason})")

@@ -80,7 +80,7 @@ def test_spurious_counterexample_is_downgraded():
     _need_gcc()
     p = load_pair(PAIRS / "pair_003")
     out = apply_c2(p, _cfg(), _res("output_divergence", {"mafec_in_x": 2}))  # 1 e 1: iguais
-    assert out.verdict is Verdict.NOT_PROVEN and out.confidence is None
+    assert out.verdict is Verdict.INCONCLUSIVE and out.confidence is None
     assert out.replay.outcome is ReplayOutcome.NOT_REPRODUCED
 
 
@@ -95,7 +95,7 @@ def test_ub_asymmetry_not_reproduced_is_downgraded():
     _need_gcc()
     p = _make_pair(UB_A, UB_B)
     out = apply_c2(p, _cfg(), _res("ub_asymmetry", {"mafec_in_x": 0}, "A"))
-    assert out.verdict is Verdict.NOT_PROVEN
+    assert out.verdict is Verdict.INCONCLUSIVE
 
 
 def test_pair_004_needs_clang_to_confirm_ub():
@@ -124,7 +124,7 @@ def test_incomplete_counterexample_is_inconclusive():
     _need_gcc()
     p = load_pair(PAIRS / "pair_006")
     out = apply_c2(p, _cfg(), _res("output_divergence", {"mafec_in_x": 39}))
-    assert out.verdict is Verdict.NOT_PROVEN
+    assert out.verdict is Verdict.INCONCLUSIVE
     assert out.replay.outcome is ReplayOutcome.INCONCLUSIVE
 
 

@@ -24,7 +24,7 @@ from mafec.config import Config
 from mafec.encoder.miter import EQUIV_MSG, REACH_MSG, MiterError, write_miter
 from mafec.pairs import Pair
 from mafec.solvers.esbmc_runner import EsbmcConfigError, run_esbmc
-from mafec.types import CheckResult, EsbmcRun, Status, Verdict
+from mafec.types import CheckResult, Confidence, EsbmcRun, ReplayOutcome, Status, Verdict
 
 
 class _Ctx:
@@ -59,6 +59,8 @@ class _Ctx:
         self.runs.append(run)
         self._cache[key] = run
         return run
+
+    s2_sat: "EsbmcRun | None" = None     # SAT do 2º solver na consulta de equivalência (candidato a contraexemplo)
 
     def note(self, name: str, result: str, detail: str = "") -> None:
         self.checks.append({"check": name, "result": result, "detail": detail})
@@ -140,6 +142,7 @@ def _second_solver(ctx: _Ctx, excl: list[str], fully_covered: bool) -> str:
             return "unavailable"
         if r.status is Status.SAT:
             ctx.note("2º solver", "DISCORDA", f"{mode}: {s2} encontrou violação")
+            ctx.s2_sat = r if (mode == "equiv" and r.violated_property and EQUIV_MSG in r.violated_property) else None
             return "disagree"
         if r.status is not Status.UNSAT:
             ctx.note("2º solver", "inconclusivo", f"{mode}: {r.error or r.status.value}")
@@ -194,7 +197,7 @@ def _audit(ctx: _Ctx) -> CheckResult:
         if not ok:
             dec = decide(Evidence(solver=Verdict.NOT_PROVEN, c1_ok=False))
             why = "; ".join(f.msg for f in finds if f.level == "reject")[:200]
-            return replace(_np(ctx, ""), reason=f"C1: {why} | política: {dec.reason}")
+            return replace(_np(ctx, ""), verdict=dec.verdict, reason=f"C1: {why} | política: {dec.reason}")
         ctx.note("C1 estrutura", "ok", f"A={metrics['A']} B={metrics['B']}")
     partial, excl = _ub_phase(ctx)
     covered = False
@@ -234,6 +237,16 @@ def _audit(ctx: _Ctx) -> CheckResult:
         res = replace(res, replay=rep)
         ev.replay = rep.outcome
         ctx.note("C2 replay", rep.outcome.value, rep.detail)
+    if res.verdict is Verdict.EQUIVALENT and ev.second_solver == "disagree" and ctx.s2_sat is not None:
+        # solvers discordam: o contraexemplo do 2º solver é validado por execução concreta
+        cand = CheckResult(Verdict.NOT_EQUIVALENT, f"SAT do 2º solver ({cfg.solver2}) contradiz o UNSAT de {cfg.solver}",
+                           ctx.k, list(pair.spec.domain), ctx.s2_sat.counterexample, ctx.runs,
+                           kind="output_divergence", checks=ctx.checks)
+        rep2 = replay_counterexample(ctx.orig, cfg, cand)
+        ctx.note("C2 replay (2º solver)", rep2.outcome.value, rep2.detail)
+        if rep2.outcome is ReplayOutcome.CONFIRMED:
+            return replace(cand, confidence=Confidence.A, replay=rep2, runs=ctx.runs, checks=ctx.checks,
+                           reason=f"{cand.reason} | C2: {rep2.detail} | política: contraexemplo reproduzido prevalece sobre o UNSAT")
     dec = decide(ev, require_second_solver_for_a=cfg.require_second_solver_for_a,
                  require_vacuity=cfg.vacuity_checks)
     reason = res.reason + (f" | regiões: {len(excl)}" if excl else "") + f" | política: {dec.reason}"

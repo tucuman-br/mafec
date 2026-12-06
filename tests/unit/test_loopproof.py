@@ -233,7 +233,7 @@ def test_flow_lying_solver_and_false_invariant_are_stopped_by_dynamic_check(monk
     _patch(monkeypatch, fake_esbmc())
     fake_llm = FakeClient([json.dumps({"invariant": "2*s == (i-1)*i + 2", "variant": "n + 1 - i"})])
     out = loop_audit(load_pair(PAIRS / "pair_019"), _cfg(), [fake_llm])
-    assert out.result.verdict is Verdict.NOT_PROVEN and "V-LOOP" in out.result.reason
+    assert out.result.verdict is Verdict.INCONCLUSIVE and "V-LOOP" in out.result.reason
 
 
 def test_flow_second_solver_missing_on_obligations_downgrades_to_class_b(monkeypatch):
