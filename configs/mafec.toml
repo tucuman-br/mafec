@@ -55,3 +55,5 @@ key_env = "ANTHROPIC_API_KEY"
 base_timeout_s = 10         # tentativa do auditor comum no laço original antes de chamar o LLM
 obligation_timeout_s = 120  # cada obrigação INIT/STEP/TERM do laço
 budget_s = 300              # teto de tempo (LLM + obrigações) por par; passado dele, desiste do par
+invariant_mode = "llm"
+gate = true

@@ -393,3 +393,36 @@ def test_flow_mined_mode_needs_no_llm_and_reaches_class_a(monkeypatch):
     out = loop_audit(load_pair(PAIRS / "pair_019"), cfg, [])           # nenhum cliente LLM
     assert out.result.verdict is Verdict.EQUIVALENT and out.result.confidence is Confidence.A, out.result.reason
     assert out.proposals and out.proposals[0]["provider"] == "mined"
+
+
+def test_skip_base_forces_the_invariant_path_on_a_pair_the_plain_auditor_decides(monkeypatch):
+    _patch(monkeypatch, fake_esbmc())
+    cfg = _cfg()
+    cfg.invariant_mode = "mined"
+    cfg.loop_skip_base = True
+    out = loop_audit(load_pair(PAIRS / "pair_012"), cfg, [])
+    assert out.proposals and out.proposals[0]["provider"] == "mined"      # o minerador foi consultado
+
+
+def test_gate_rescues_a_correct_invariant_with_one_false_extra_conjunct(monkeypatch):
+    _patch(monkeypatch, fake_esbmc())
+    bad = FakeClient([json.dumps({"invariant": "i >= 1 && i <= n + 1 && 2*s == (i-1)*i && i <= 3", "variant": "n + 1 - i"})])
+    out = loop_audit(load_pair(PAIRS / "pair_019"), _cfg(), [bad])
+    assert out.result.verdict is Verdict.EQUIVALENT and out.result.confidence is Confidence.A
+    assert out.proposals[0]["portao"]["refutados"] and "i <= 3" in out.proposals[0]["portao"]["refutados"][0]
+
+
+def test_dynamic_enumerates_a_small_domain_instead_of_sampling():
+    from mafec.auditor.invgate import enumerable
+    info, p, cfg = _info("pair_012")
+    assert enumerable(info)                                   # unsigned char: 256 entradas
+    inv, var = MinedClient(cfg, info, p.spec, cfg.work_dir / "m012").propose()
+    names = allowed_names(info)
+    st, msg = run_dynamic(cfg, info, p.spec, to_c(validate_expr(inv, names)), to_c(validate_expr(var, names)), cfg.work_dir / "dyn_e")
+    assert st == "ok" and "exaustivo: 9 execuções" in msg, (inv, var, st, msg)
+
+
+def test_wide_types_are_still_sampled():
+    from mafec.auditor.invgate import enumerable
+    info, _, _ = _info("pair_019")                            # int: 2^32 entradas
+    assert not enumerable(info)

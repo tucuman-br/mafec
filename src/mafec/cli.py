@@ -220,7 +220,9 @@ def _loop_clients(cfg, pair, oracle: Optional[Path], providers: Optional[str], u
 def loopcheck(pair_dir: Path = typer.Argument(...),
               oracle: Optional[Path] = typer.Option(None, help="JSON {par: {invariant, variant}}: sem LLM (valida o verificador)"),
               providers: Optional[str] = typer.Option(None, help="ex.: gemini,claude"),
-              modo: Optional[str] = typer.Option(None, help="origem das invariantes: llm | mined (sem LLM) | hybrid")) -> None:
+              modo: Optional[str] = typer.Option(None, help="origem das invariantes: llm | mined (sem LLM) | hybrid"),
+              sem_base: bool = typer.Option(False, "--sem-base", help="não tenta o auditor comum antes: força o caminho da invariante"),
+              sem_portao: bool = typer.Option(False, "--sem-portao", help="desliga o portão dinâmico (para medir a sua contribuição)")) -> None:
     """Auditor + prova de laço por invariante (LLM ou mineração propõe, ESBMC decide)."""
     from mafec.auditor import loopproof
     from mafec.auditor.loopproof import loop_audit
@@ -229,6 +231,9 @@ def loopcheck(pair_dir: Path = typer.Argument(...),
     loopproof.progress = lambda m: typer.echo(_time.strftime('%H:%M:%S ') + m, err=True)
     cfg = load_config()
     _set_modo(cfg, modo)
+    cfg.loop_skip_base = sem_base
+    if sem_portao:
+        cfg.invariant_gate = False
     _ensure_flags(cfg)
     pair = load_pair(pair_dir)
     out = loop_audit(pair, cfg, [] if cfg.invariant_mode == "mined" else _loop_clients(cfg, pair, oracle, providers))

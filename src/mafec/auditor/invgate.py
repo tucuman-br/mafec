@@ -75,6 +75,56 @@ class ProbeResult:
     rows: list[tuple[int, ...]] = field(default_factory=list)
     names: list[str] = field(default_factory=list)
     heads: int = 0
+    exhaustive: bool = False                       # o domínio D inteiro foi enumerado
+
+
+# ---------------------------------------------------------------- entradas: enumeração ou amostragem
+
+_ENUM_TYPES = {"char": (8, True), "signed char": (8, True), "int8_t": (8, True), "unsigned char": (8, False),
+               "uint8_t": (8, False), "short": (16, True), "int16_t": (16, True), "unsigned short": (16, False),
+               "uint16_t": (16, False)}
+ENUM_SPACE = 1 << 16          # produto máximo dos espaços de entrada para tentar a enumeração
+ENUM_BUDGET = 30_000_000      # iterações de laço somadas; acima disso a enumeração é truncada
+
+
+def enumerable(info: LoopInfo) -> bool:
+    """Todos os parâmetros têm tipo estreito e o espaço de entradas cabe em ENUM_SPACE."""
+    space = 1
+    for _, t in info.params:
+        if _norm(t) not in _ENUM_TYPES:
+            return False
+        space *= 1 << _ENUM_TYPES[_norm(t)][0]
+    return bool(info.params) and space <= ENUM_SPACE
+
+
+def input_loops(info: LoopInfo, spec: FuncSpec, samples: int, exhaustive: bool = True) -> tuple[list[str], list[str], bool]:
+    """Linhas C que abrem o(s) laço(s) de entradas, já com o filtro do domínio D e as cópias n__in, e as que
+    os fecham. Enumera o domínio todo quando ele é pequeno; caso contrário, amostra."""
+    enum = exhaustive and enumerable(info)
+    op: list[str] = []
+    cl: list[str] = []
+    if enum:
+        for n, t in info.params:
+            bits, signed = _ENUM_TYPES[_norm(t)]
+            lo, hi = (-(1 << (bits - 1)), (1 << (bits - 1)) - 1) if signed else (0, (1 << bits) - 1)
+            op.append(f"  for (long long mafec_e_{n} = {lo}LL; mafec_e_{n} <= {hi}LL; mafec_e_{n}++) {{")
+            cl.append("  }")
+        for n, t in info.params:
+            op.append(f"    {_norm(t)} {n} = ({_norm(t)})mafec_e_{n};")
+    else:
+        op.append(f"  for (int mafec_k = 0; mafec_k < {samples}; mafec_k++) {{")
+        cl.append("  }")
+        for n, t in info.params:
+            op.append(f"    long long mafec_raw_{n} = (long long)(mafec_rnd() & ((1ULL << (8 * (1 + mafec_rnd() % 4))) - 1));")
+            op.append(f"    if (mafec_rnd() & 1) mafec_raw_{n} = -mafec_raw_{n};")
+            op.append(f"    if (mafec_k < 16) mafec_raw_{n} = (long long)(mafec_k % 4) + (mafec_k / 4) * 3;")
+            op.append(f"    {_norm(t)} {n} = ({_norm(t)})mafec_raw_{n};")
+    for d in spec.domain:
+        op.append(f"    if (!({d})) continue;")
+    for n, t in info.params:
+        op.append(f"    {_norm(t)} {n}__in = {n};")
+    return op, cl, enum
+
 
 
 def probe_source(info: LoopInfo, spec: FuncSpec, conj_c: list[str], var_c: list[str], names: list[str],
@@ -85,17 +135,10 @@ def probe_source(info: LoopInfo, spec: FuncSpec, conj_c: list[str], var_c: list[
          f"static long mafec_fc[{max(1, len(conj_c))}]; static long mafec_vn[{max(1, len(var_c))}], mafec_vd[{max(1, len(var_c))}];",
          f"static long long mafec_w[{max(1, len(conj_c))}][{max(1, len(names))}]; static int mafec_hw[{max(1, len(conj_c))}];",
          "static long mafec_heads = 0, mafec_rows = 0;",
-         "int main(void) {", "  long valid = 0;",
-         f"  for (int mafec_k = 0; mafec_k < {samples}; mafec_k++) {{"]
-    for n, t in info.params:
-        L.append(f"    long long mafec_raw_{n} = (long long)(mafec_rnd() & ((1ULL << (8 * (1 + mafec_rnd() % 4))) - 1));")
-        L.append(f"    if (mafec_rnd() & 1) mafec_raw_{n} = -mafec_raw_{n};")
-        L.append(f"    if (mafec_k < 16) mafec_raw_{n} = (long long)(mafec_k % 4) + (mafec_k / 4) * 3;")
-        L.append(f"    {_norm(t)} {n} = ({_norm(t)})mafec_raw_{n};")
-    for d in spec.domain:
-        L.append(f"    if (!({d})) continue;")
-    for n, t in info.params:
-        L.append(f"    {_norm(t)} {n}__in = {n};")
+         "static long long mafec_tot = 0;",
+         "int main(void) {", "  long valid = 0; int mafec_trunc = 0;"]
+    op, cl, enum = input_loops(info, spec, samples)
+    L += op
     L.append("    valid++;")
     L.append("    {")
     L.append("      " + info.pro.strip().replace("\n", "\n      "))
@@ -104,6 +147,8 @@ def probe_source(info: LoopInfo, spec: FuncSpec, conj_c: list[str], var_c: list[
     L.append("      for (;;) {")
     # estado no início da iteração (e no teste de saída): conjuntos e traço
     L.append("        mafec_heads++;")
+    if enum:
+        L.append(f"        if (++mafec_tot > {ENUM_BUDGET}LL) {{ mafec_trunc = 1; goto mafec_done; }}")
     for j, c in enumerate(conj_c):
         L.append(f"        if (!({c})) {{ mafec_fc[{j}]++; if (!mafec_hw[{j}]) {{ mafec_hw[{j}] = 1;")
         for m, nm in enumerate(names):
@@ -125,8 +170,9 @@ def probe_source(info: LoopInfo, spec: FuncSpec, conj_c: list[str], var_c: list[
     L.append(f"        if (++it > {cap}ULL) break;")
     L.append("      }")
     L.append("    }")
-    L.append("  }")
-    L.append('  printf("VALID %ld HEADS %ld\\n", valid, mafec_heads);')
+    L += cl
+    L.append("  mafec_done: ;")
+    L.append('  printf("VALID %ld HEADS %ld EXH %d\\n", valid, mafec_heads, ' + ("!mafec_trunc" if enum else "0") + ");")
     for j in range(len(conj_c)):
         L.append(f'  if (mafec_fc[{j}]) {{ printf("FALSE {j}"); for (int q = 0; q < {len(names)}; q++) printf(" %lld", mafec_w[{j}][q]); printf("\\n"); }}')
     for m in range(len(var_c)):
@@ -170,7 +216,8 @@ def run_probe(cfg: Config, info: LoopInfo, spec: FuncSpec, conj_c: list[str], va
             res.rows.append(tuple(int(x) for x in p[1:]))
         elif p[0] == "VALID":
             res.heads = int(p[3])
-            if int(p[1]) < 30:
+            res.exhaustive = len(p) > 5 and p[5] == "1"
+            if int(p[1]) < (1 if res.exhaustive else 30):
                 return ProbeResult("inconclusive", f"só {p[1]} amostras no domínio", names=list(names))
         elif p[0] == "FALSE":
             res.falsified[int(p[1])] = dict(zip(names, (int(x) for x in p[2:])))

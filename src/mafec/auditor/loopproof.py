@@ -23,7 +23,7 @@ from pathlib import Path
 
 from mafec.agents.invariants import (Proposal, ProposalError, SYSTEM, allowed_names, build_prompt,
                                      parse_proposal, to_c, validate_expr)
-from mafec.auditor.invgate import MinedClient, gate_proposal
+from mafec.auditor.invgate import ENUM_BUDGET, MinedClient, gate_proposal, input_loops
 from mafec.auditor.pipeline import audit_pair
 from mafec.config import Config
 from mafec.encoder.miter import (EQUIV_MSG, IN_PREFIX, MiterError, _domain_expr, _nondet, _norm, _prelude)
@@ -198,17 +198,10 @@ def dynamic_source(info: LoopInfo, spec, inv: str, var: str, samples: int = 400,
          "static unsigned long long mafec_s = 88172645463325252ULL;",
          "static unsigned long long mafec_rnd(void) { mafec_s ^= mafec_s << 13; mafec_s ^= mafec_s >> 7; mafec_s ^= mafec_s << 17; return mafec_s; }",
          'static void mafec_fail(const char *w) { printf("MAFEC_DYN_FAIL %s\\n", w); exit(3); }',
-         "int main(void) {", f"  long valid = 0; unsigned long long guard = 0;",
-         f"  for (int mafec_k = 0; mafec_k < {samples}; mafec_k++) {{"]
-    for n, t in info.params:
-        L.append(f"    long long mafec_raw_{n} = (long long)(mafec_rnd() & ((1ULL << (8 * (1 + mafec_rnd() % 4))) - 1));")
-        L.append(f"    if (mafec_rnd() & 1) mafec_raw_{n} = -mafec_raw_{n};")
-        L.append(f"    if (mafec_k < 16) mafec_raw_{n} = (long long)(mafec_k % 4) + (mafec_k / 4) * 3;")
-        L.append(f"    {_norm(t)} {n} = ({_norm(t)})mafec_raw_{n};")
-    for d in spec.domain:
-        L.append(f"    if (!({d})) continue;")
-    for n, t in info.params:
-        L.append(f"    {_norm(t)} {n}__in = {n};")
+         "static long long mafec_tot = 0;",
+         "int main(void) {", "  long valid = 0; int mafec_trunc = 0;"]
+    op, cl, enum = input_loops(info, spec, samples)
+    L += op
     L.append("    valid++;")
     L.append("    {")
     L.append("      " + info.pro.strip().replace("\n", "\n      "))
@@ -224,10 +217,13 @@ def dynamic_source(info: LoopInfo, spec, inv: str, var: str, samples: int = 400,
     L.append(f'        if (!({inv})) mafec_fail("STEP");')
     L.append(f'        if (!(({var}) < v0)) mafec_fail("TERM-decrease");')
     L.append(f'        if (++it > {cap}ULL) mafec_fail("CAP");')
+    if enum:
+        L.append(f"        if (++mafec_tot > {ENUM_BUDGET}LL) {{ mafec_trunc = 1; goto mafec_done; }}")
     L.append("      }")
     L.append("    }")
-    L.append("  }")
-    L.append('  printf("MAFEC_DYN_OK %ld\\n", valid);')
+    L += cl
+    L.append("  mafec_done: ;")
+    L.append('  printf("MAFEC_DYN_OK %ld EXH %d\\n", valid, ' + ("!mafec_trunc" if enum else "0") + ");")
     L += ["  return 0;", "}"]
     return "\n".join(L) + "\n"
 
@@ -259,7 +255,10 @@ def run_dynamic(cfg: Config, info: LoopInfo, spec, inv: str, var: str, work: Pat
     out = rp.stdout.strip().splitlines()
     ok = next((l for l in out if l.startswith("MAFEC_DYN_OK")), None)
     if ok and rp.returncode == 0:
-        n = int(ok.split()[1])
+        parts = ok.split()
+        n = int(parts[1])
+        if len(parts) > 3 and parts[3] == "1" and n >= 1:
+            return "ok", f"exaustivo: {n} execuções, domínio D inteiro"
         return ("ok", f"{n} execuções válidas") if n >= 30 else ("inconclusive", f"só {n} amostras no domínio")
     if rp.returncode in (-9, 137, -24, 152):
         return "inconclusive", "limite de CPU"
@@ -304,7 +303,11 @@ def _synth_pair(pair: Pair, side: str, a_prime: str, work: Path, tag: str) -> Pa
 
 def loop_audit(pair: Pair, cfg: Config, clients: list[LLMClient], unwind: int | None = None) -> LoopProofResult:
     """Auditor completo + prova de laço. Só tenta o laço se o auditor comum não decidiu."""
-    base = audit_pair(pair, replace(cfg, timeout_s=min(cfg.timeout_s, cfg.loop_base_timeout_s)), unwind)
+    if cfg.loop_skip_base:      # diagnóstico: força o caminho da invariante mesmo se o auditor comum decidiria
+        base = CheckResult(Verdict.NOT_PROVEN, "auditor comum dispensado (diagnóstico do laço)",
+                           unwind or cfg.unwind, list(pair.spec.domain))
+    else:
+        base = audit_pair(pair, replace(cfg, timeout_s=min(cfg.timeout_s, cfg.loop_base_timeout_s)), unwind)
     log: list[dict] = []
     if base.verdict not in (Verdict.NOT_PROVEN, Verdict.INCONCLUSIVE) or "V-C1" in base.reason:
         return LoopProofResult(base, log)

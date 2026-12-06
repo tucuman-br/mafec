@@ -44,6 +44,7 @@ class Config:
     loop_base_timeout_s: int = 10          # auditor comum no laço original (só tenta; k pequeno raramente fecha)
     loop_obligation_timeout_s: int = 120   # cada obrigação INIT/STEP/TERM (aritmética não linear é pesada)
     invariant_mode: str = "llm"            # llm | mined (sem LLM, por traços) | hybrid (mined + LLM)
+    loop_skip_base: bool = False           # diagnóstico: não tenta o auditor comum antes da prova de laço
     invariant_gate: bool = True            # portão dinâmico (execução nativa) antes das obrigações do ESBMC
     work_dir: Path = ROOT / "var" / "tmp"
     log_dir: Path = ROOT / "var" / "logs"
