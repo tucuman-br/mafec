@@ -28,6 +28,7 @@ import equibench_miter as M          # noqa: E402
 import equibench_tokdiff as T        # noqa: E402
 
 BASE_FLAGS = "--no-bounds-check --no-pointer-check --no-div-by-zero-check"
+MEM_MB = 0                                            # limite de memória (espaço de endereçamento) por ESBMC; 0 = sem limite
 UB_FLAGS = "--overflow-check --ub-shift-check"        # consulta de UB do MAFEC (config.flags_ub): sem os --no-*, checagens padrão ligadas
 CAMPOS = ["pair", "rotulo", "nativo", "esbmc_z3", "esbmc_bw", "tempo_s", "tokens_iguais", "veredito", "classe", "motivo"]
 CAMPOS_UB = CAMPOS + ["ub_a_z3", "ub_a_bw", "ub_a_nat", "ub_b_z3", "ub_b_bw", "ub_b_nat", "ub_estado"]
@@ -159,14 +160,20 @@ def falhas_do_log(out: str) -> list[str]:
     return FALHA.findall(out)
 
 
+def cmd_esbmc(f: Path, inc: list[str], solver: str, unwind: int, timeout: int, flags: str = BASE_FLAGS) -> list[str]:
+    cmd = ["esbmc", "-D__EQB_VERIF__", *inc, *flags.split(), solver, str(f), "--unwind", str(unwind), "--timeout", f"{timeout}s"]
+    if MEM_MB > 0 and shutil.which("prlimit"):
+        cmd = ["prlimit", f"--as={MEM_MB * 1024 * 1024}"] + cmd      # estourou o limite: o ESBMC falha (ERRO) em vez de derrubar a máquina
+    return cmd
+
+
 def esbmc(f: Path, inc: list[str], solver: str, unwind: int, timeout: int, log: Path | None = None,
           flags: str = BASE_FLAGS) -> tuple[str, list[str]]:
     """(resultado, asserções que falharam). O log completo é gravado quando o resultado não é SUCCESSFUL."""
     if not shutil.which("esbmc"):
         return "ERRO", []
     try:
-        cp = subprocess.run(["esbmc", "-D__EQB_VERIF__", *inc, *flags.split(), solver, str(f), "--unwind", str(unwind),
-                             "--timeout", f"{timeout}s"], capture_output=True, text=True, timeout=timeout + 30)
+        cp = subprocess.run(cmd_esbmc(f, inc, solver, unwind, timeout, flags), capture_output=True, text=True, timeout=timeout + 30)
     except subprocess.TimeoutExpired:
         return "timeout", []
     out = cp.stdout + cp.stderr
@@ -313,11 +320,16 @@ def main() -> None:
     ap.add_argument("--opt-nat", dest="opt_nat", default="-O0", help="nível de otimização do clang na execução nativa")
     ap.add_argument("--ub", action="store_true", help="etapa de UB do MAFEC (ub_a/ub_b no ESBMC + UBSan/ASan nativo) antes da equivalência")
     ap.add_argument("--ub-o2", dest="ub_o2", action="store_true", help="com --ub: repete a -O2 o sanitizer que estourou o tempo (só um UB reportado é aproveitado)")
+    ap.add_argument("--mem-esbmc", dest="mem_esbmc", type=int, default=0, help="limite de memória por processo do ESBMC, em MB (0 = sem limite); estourar vira ERRO (sem resposta), não derruba o lote")
     ap.add_argument("--so-nativo", dest="so_nativo", action="store_true", help="só a execução nativa, sem ESBMC (triagem rápida)")
     ap.add_argument("--sem-segundo", dest="segundo", action="store_false", help="não roda o Bitwuzla (tudo que provar fica classe B)")
     ap.add_argument("-j", type=int, default=4, help="pares em paralelo")
     ap.add_argument("--retomar", action="store_true", help="pula pares que já estão no CSV")
     a = ap.parse_args()
+    global MEM_MB
+    MEM_MB = a.mem_esbmc
+    if MEM_MB and not shutil.which("prlimit"):
+        sys.exit("erro: --mem-esbmc precisa do comando prlimit (util-linux)")
     import pyarrow.parquet as pq
     rows = {r["pair_id"]: r for r in pq.read_table(a.dados).to_pylist()}
     ids = sorted(rows)

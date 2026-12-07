@@ -222,3 +222,16 @@ def test_san_com_retry_so_aproveita_ub_do_o2(monkeypatch):
     monkeypatch.setattr(B, "san_nativo", falso({"-O0": "limpo", "-O2": "ub"}))
     chamadas.clear()
     assert B.san_com_retry("x", [], 5, "-O0", True) == "limpo" and chamadas == ["-O0"]       # só repete em timeout
+
+
+def test_limite_de_memoria_do_esbmc(monkeypatch):
+    f = Path("x.c")
+    monkeypatch.setattr(B, "MEM_MB", 0)
+    sem = B.cmd_esbmc(f, ["-Ia"], "--z3", 500, 30)
+    assert sem[0] == "esbmc" and "prlimit" not in sem
+    monkeypatch.setattr(B, "MEM_MB", 2000)
+    monkeypatch.setattr(B.shutil, "which", lambda n: "/usr/bin/" + n)
+    com = B.cmd_esbmc(f, ["-Ia"], "--z3", 500, 30, B.UB_FLAGS)
+    assert com[:2] == ["prlimit", f"--as={2000 * 1024 * 1024}"] and com[2] == "esbmc" and "--overflow-check" in com
+    monkeypatch.setattr(B.shutil, "which", lambda n: None)          # sem prlimit: não quebra, só não limita
+    assert B.cmd_esbmc(f, [], "--z3", 5, 5)[0] == "esbmc"
