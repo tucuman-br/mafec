@@ -140,9 +140,11 @@ static void __eqb_cmp(const char *name, const void *pa, const void *pb, unsigned
 VOL = re.compile(r"\bvolatile\b")
 # (id_ou_literal , resto) -> (resto). O ESBMC 8.6.0 perde o alvo de um ponteiro que passa por um operador vírgula,
 # como em f((g_4 , &g_12), g_8): a leitura de *p vira valor livre e o programa deixa de bater com a execução nativa.
-# O operando da esquerda é só um identificador ou literal (sem efeito colateral), então descartá-lo preserva a semântica.
+# O operando da esquerda é só identificador, acesso a membro/elemento (a.b, a->b, a[3], a[i]) ou literal (sem efeito colateral), então descartá-lo preserva a semântica.
 # Não casa chamadas nem macros (parêntese colado a identificador, ')' ou ']'), nem 'if (' e similares.
-VIRG = re.compile(r"(?<![\w\)\]])(?<!\w\s)\(\s*(?:[A-Za-z_]\w*|\d\w*)\s*,\s*")
+ESQ = (r"(?:[A-Za-z_]\w*(?:\s*(?:\.|->)\s*[A-Za-z_]\w*|\s*\[\s*(?:\d+|[A-Za-z_]\w*)\s*\])*|\d\w*)"
+       )                                                    # id, id.campo, id->campo, id[3], id[i] (encadeáveis) ou literal: sem efeito colateral
+VIRG = re.compile(r"(?<![\w\)\]])(?<!\w\s)\(\s*" + ESQ + r"\s*,\s*")
 
 
 def sem_virgula(src: str) -> tuple[str, int]:
@@ -156,9 +158,10 @@ def sem_virgula(src: str) -> tuple[str, int]:
 
 def build(a: str, b: str, skip: set[str] | None = None, checks: str = "todos", inc: list[str] | None = None,
           campo: bool = True, sem_volatile: bool = False, asserts: list[str] | None = None,
-          dump: list[str] | None = None, virgula: bool = False) -> tuple[str, list[str], list[str]]:
+          dump: list[str] | None = None, virgula: bool = False, solo: str | None = None) -> tuple[str, list[str], list[str]]:
     """skip: globais a omitir (ponteiros descobertos na execução nativa). None = todas as candidatas (modo nativo).
-    sem_volatile: diagnóstico; remove o qualificador volatile só do arquivo do ESBMC (a execução nativa usa o original)."""
+    sem_volatile: diagnóstico; remove o qualificador volatile só do arquivo do ESBMC (a execução nativa usa o original).
+    solo: "A" ou "B" gera um miter de UM programa só (consulta de UB do MAFEC: ub_a / ub_b), sem nenhuma comparação."""
     if sem_volatile:
         a, b = VOL.sub("", a), VOL.sub("", b)
     if virgula:
@@ -166,6 +169,13 @@ def build(a: str, b: str, skip: set[str] | None = None, checks: str = "todos", i
         print(f"normalização do ESBMC: {na} vírgulas eliminadas em A, {nb} em B", file=sys.stderr)
     sa, ga = prep(a, "A")
     sb, gb = prep(b, "B")
+    if solo in ("A", "B"):
+        head = ('#include "csmith.h"\n#include <stdio.h>\n#include <string.h>\n'
+                "static unsigned long long __eqb_hA = 1469598103934665603ULL, __eqb_hB = 1469598103934665603ULL;\n"
+                "static unsigned long __eqb_nA, __eqb_nB;\n"
+                "static inline void __eqb_logA(unsigned long long v) { __eqb_hA = (__eqb_hA ^ v) * 1099511628211ULL; __eqb_nA++; }\n"
+                "static inline void __eqb_logB(unsigned long long v) { __eqb_hB = (__eqb_hB ^ v) * 1099511628211ULL; __eqb_nB++; }\n")
+        return head + (sa if solo == "A" else sb) + f"\nint main(void) {{\n  main_{solo}(1, 0);\n  return 0;\n}}\n", [], []
     cand = sorted(ga & gb, key=lambda s: (len(s), s))
     common = [g for g in cand if not (skip and g in skip)]
     emit = common if checks in ("todos", "globais") else []

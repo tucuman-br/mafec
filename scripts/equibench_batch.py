@@ -28,7 +28,9 @@ import equibench_miter as M          # noqa: E402
 import equibench_tokdiff as T        # noqa: E402
 
 BASE_FLAGS = "--no-bounds-check --no-pointer-check --no-div-by-zero-check"
+UB_FLAGS = "--overflow-check --ub-shift-check"        # consulta de UB do MAFEC (config.flags_ub): sem os --no-*, checagens padrão ligadas
 CAMPOS = ["pair", "rotulo", "nativo", "esbmc_z3", "esbmc_bw", "tempo_s", "tokens_iguais", "veredito", "classe", "motivo"]
+CAMPOS_UB = CAMPOS + ["ub_a_z3", "ub_a_bw", "ub_a_nat", "ub_b_z3", "ub_b_bw", "ub_b_nat", "ub_estado"]
 
 
 def veredito(nat: str, z3: str, bw: str | None) -> tuple[str, str, str]:
@@ -56,6 +58,100 @@ def veredito(nat: str, z3: str, bw: str | None) -> tuple[str, str, str]:
            ("equivalent", "B", "ESBMC prova em um solver; nativo igual")
 
 
+def estado_ub(z3: str | None, bw: str | None, nat: str) -> str:
+    """Estado de UB de UM programa: consulta de UB do ESBMC (z3 e, se UNSAT, bitwuzla) x execução nativa com UBSan+ASan.
+    nat: ub | limpo | timeout | erro.
+      UB         ESBMC acha UB e o sanitizer reproduz
+      limpo      ESBMC sem UB nos dois solvers e o sanitizer terminou sem reportar
+      limpo_B    sem UB, mas sem confirmação completa (2º solver ou sanitizer sem resposta): classe máxima B
+      conflito   ESBMC e sanitizer discordam (inclui UB nativo que o ESBMC não vê, e SAT do ESBMC não reproduzido)
+      UB_nativo  só o sanitizer viu UB; o ESBMC não respondeu
+      silencio   consulta sem resposta (timeout, erro, desenrolamento) e nada visto pelo sanitizer
+    """
+    if nat == "ub":
+        if z3 == "FAILED":
+            return "UB"
+        return "conflito" if z3 == "SUCCESSFUL" else "UB_nativo"
+    if z3 == "FAILED":
+        return "conflito"
+    if z3 == "SUCCESSFUL":
+        if bw == "FAILED":
+            return "conflito"
+        return "limpo" if (nat == "limpo" and bw == "SUCCESSFUL") else "limpo_B"
+    return "silencio"
+
+
+def precisa_equiv(sa: str, sb: str) -> bool:
+    """A fase de equivalência de saídas só entra quando os dois programas estão sem UB ou os dois têm UB."""
+    sem = ("limpo", "limpo_B")
+    return (sa in sem and sb in sem) or (sa == "UB" and sb == "UB")
+
+
+def compor_ub(sa: str, sb: str, eq: tuple[str, str, str] | None) -> tuple[str, str, str]:
+    """(veredito, classe, motivo) final com a fase de UB. eq = resultado da fase de equivalência (None se não rodou)."""
+    st = f"A={sa}, B={sb}"
+    if "conflito" in (sa, sb):
+        return "inconclusive", "", f"UB: ESBMC e sanitizer nativo discordam ({st})"
+    if "UB_nativo" in (sa, sb):
+        return "inconclusive", "", f"UB visto pelo sanitizer nativo; consulta do ESBMC sem resposta ({st})"
+    if "silencio" in (sa, sb):
+        return "not_proven", "", f"consulta de UB sem resposta do verificador ({st})"
+    if sa == "UB" and sb == "UB":
+        if eq is None:
+            raise ValueError("UB nos dois exige a fase de equivalência")
+        v, c, m = eq
+        if v == "equivalent":
+            return "equivalent", c, f"UB nos dois programas (ESBMC e sanitizer); observáveis iguais | {m}"
+        if v == "not_proven":
+            return "not_proven", "", f"UB nos dois programas; equivalência de saídas sem resposta | {m}"
+        return "inconclusive", "", f"UB nos dois programas e a igualdade das saídas não foi provada | {m}"
+    if "UB" in (sa, sb):
+        quem, outro = ("A", sb) if sa == "UB" else ("B", sa)
+        if outro == "limpo":
+            return "not_equivalent", "A", f"assimetria de UB: só o programa {quem} tem UB (ESBMC e sanitizer concordam)"
+        return "inconclusive", "", f"assimetria de UB sem confirmação completa do outro programa ({st})"
+    if eq is None:
+        raise ValueError("sem UB nos dois exige a fase de equivalência")
+    v, c, m = eq
+    if v == "equivalent" and c == "A" and "limpo_B" in (sa, sb):
+        c, m = "B", m + f" | UB sem confirmação completa ({st})"
+    return v, c, m
+
+
+def san_nativo(src: str, inc: list[str], timeout: int, opt: str = "-O0") -> str:
+    """Executa UM programa com UBSan+ASan (aborta no 1º erro). ub | limpo | timeout | erro."""
+    import os
+    import tempfile
+    d = Path(tempfile.mkdtemp(prefix="eqbub_"))
+    try:
+        (d / "p.c").write_text(src, encoding="utf-8")
+        cp = subprocess.run(["clang", "-w", opt, "-fsanitize=undefined,address", "-fno-sanitize-recover=all", *inc,
+                             "-o", str(d / "p"), str(d / "p.c"), "-lm"], capture_output=True, text=True)
+        if cp.returncode:
+            return "erro"
+        env = dict(os.environ, ASAN_OPTIONS="detect_leaks=0", UBSAN_OPTIONS="print_stacktrace=0")
+        try:
+            rp = subprocess.run([str(d / "p")], capture_output=True, text=True, timeout=timeout, env=env)
+        except subprocess.TimeoutExpired:
+            return "timeout"
+        if "runtime error:" in rp.stderr or "AddressSanitizer" in rp.stderr:
+            return "ub"
+        return "limpo" if rp.returncode == 0 else "erro"
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+
+def san_com_retry(src: str, inc: list[str], timeout: int, opt: str, retry_o2: bool) -> str:
+    """san_nativo com repetição a -O2 quando o primeiro nível estoura o tempo. SÓ um relatório de UB é aproveitado da repetição:
+    o sanitizer instrumenta antes de otimizar, então o primeiro relatório é uma testemunha de UB em qualquer nível. Uma execução
+    limpa a -O2 NÃO conta como 'limpo' (o resultado continua 'timeout', classe máxima B)."""
+    r = san_nativo(src, inc, timeout, opt)
+    if r == "timeout" and retry_o2 and opt != "-O2" and san_nativo(src, inc, timeout, "-O2") == "ub":
+        return "ub"
+    return r
+
+
 FALHA = re.compile(r"FAILED\s+\[[^\]]+\]\s+line\s+\d+\s+(\S+)")     # o ESBMC alinha o nº da linha com espaços variáveis
 
 
@@ -63,12 +159,13 @@ def falhas_do_log(out: str) -> list[str]:
     return FALHA.findall(out)
 
 
-def esbmc(f: Path, inc: list[str], solver: str, unwind: int, timeout: int, log: Path | None = None) -> tuple[str, list[str]]:
+def esbmc(f: Path, inc: list[str], solver: str, unwind: int, timeout: int, log: Path | None = None,
+          flags: str = BASE_FLAGS) -> tuple[str, list[str]]:
     """(resultado, asserções que falharam). O log completo é gravado quando o resultado não é SUCCESSFUL."""
     if not shutil.which("esbmc"):
         return "ERRO", []
     try:
-        cp = subprocess.run(["esbmc", "-D__EQB_VERIF__", *inc, *BASE_FLAGS.split(), solver, str(f), "--unwind", str(unwind),
+        cp = subprocess.run(["esbmc", "-D__EQB_VERIF__", *inc, *flags.split(), solver, str(f), "--unwind", str(unwind),
                              "--timeout", f"{timeout}s"], capture_output=True, text=True, timeout=timeout + 30)
     except subprocess.TimeoutExpired:
         return "timeout", []
@@ -111,7 +208,30 @@ def um_par(r: dict, a: argparse.Namespace) -> dict:
     z3 = bw = None
     unw = a.unwind
     falhas: list[str] = []
-    if nat != "ERRO" and not a.so_nativo:
+    ubi: dict = {}
+    rodar_eq = True
+    if a.ub and nat != "ERRO" and not a.so_nativo:
+        for X, src_x in (("A", p1), ("B", p2)):
+            ubi[X] = {"z3": None, "bw": None, "nat": "erro"}
+            try:
+                fx, _, _ = M.build(p1, p2, inc=inc, virgula=True, solo=X)
+                f = a.workdir / f"miter_{pid}_ub{X}.c"
+                f.write_text(fx, encoding="utf-8")
+                for u in [a.unwind] + [u for u in (2000, 8000) if u > a.unwind]:
+                    z, _ = esbmc(f, inc, "--z3", u, a.timeout, a.workdir / f"esbmc_{pid}_ub{X}_z3.log", flags=UB_FLAGS)
+                    if z != "UNWIND":
+                        break
+                ubi[X]["z3"] = z
+                if a.segundo and z == "SUCCESSFUL":
+                    ubi[X]["bw"], _ = esbmc(f, inc, "--bitwuzla", u, a.timeout, a.workdir / f"esbmc_{pid}_ub{X}_bw.log", flags=UB_FLAGS)
+                sx, _, _ = M.build(p1, p2, solo=X)               # execução nativa: programa original (sem a normalização do ESBMC)
+                ubi[X]["nat"] = san_com_retry(sx, inc, a.timeout_nat, a.opt_nat, getattr(a, "ub_o2", False))
+            except Exception as e:
+                ubi[X]["z3"] = "ERRO"
+                print(f"par {pid}: UB {X}: {e}", file=sys.stderr)
+        sa, sb = (estado_ub(ubi[X]["z3"], ubi[X]["bw"], ubi[X]["nat"]) for X in ("A", "B"))
+        rodar_eq = precisa_equiv(sa, sb)
+    if nat != "ERRO" and not a.so_nativo and rodar_eq:
         try:
             src, _, _ = M.build(p1, p2, skip=ptrg, checks="todos", inc=inc, campo=True, virgula=True)
             f = a.workdir / f"miter_{pid}_esbmc.c"
@@ -132,8 +252,20 @@ def um_par(r: dict, a: argparse.Namespace) -> dict:
         m += f" [unwind {unw}]"
     if falhas and v == "inconclusive":
         m += f" [asserções: {', '.join(dict.fromkeys(falhas))[:80]}]"
-    return {"pair": pid, "rotulo": lab, "nativo": nat, "esbmc_z3": z3 or "-", "esbmc_bw": bw or "-",
-            "tempo_s": f"{time.time() - t0:.1f}", "tokens_iguais": int(tok_eq), "veredito": v, "classe": c, "motivo": m}
+    row = {"pair": pid, "rotulo": lab, "nativo": nat, "esbmc_z3": z3 or "-", "esbmc_bw": bw or "-",
+           "tempo_s": f"{time.time() - t0:.1f}", "tokens_iguais": int(tok_eq), "veredito": v, "classe": c, "motivo": m}
+    if a.ub:
+        row.update({"ub_a_z3": "-", "ub_a_bw": "-", "ub_a_nat": "-", "ub_b_z3": "-", "ub_b_bw": "-", "ub_b_nat": "-", "ub_estado": "-"})
+        if ubi:
+            for X in ("A", "B"):
+                row[f"ub_{X.lower()}_z3"], row[f"ub_{X.lower()}_bw"], row[f"ub_{X.lower()}_nat"] = (ubi[X]["z3"] or "-", ubi[X]["bw"] or "-", ubi[X]["nat"])
+            row["ub_estado"] = f"A={sa} B={sb}"
+            eq = (v, c, m) if rodar_eq and nat != "ERRO" else None
+            v2, c2, m2 = compor_ub(sa, sb, eq)
+            if unw != a.unwind and rodar_eq:
+                m2 += f" [unwind {unw}]"
+            row.update({"veredito": v2, "classe": c2, "motivo": m2})
+    return row
 
 
 def resumo(rows: list[dict]) -> None:
@@ -157,6 +289,10 @@ def resumo(rows: list[dict]) -> None:
     print(f"\n  inconclusive/not_proven: {len(inc)}")
     for mot, k in Counter(r["motivo"] for r in inc).most_common(8):
         print(f"     {k:>4}  {mot}")
+    if rows and "ub_estado" in rows[0]:
+        print("\n  estados de UB (A, B):")
+        for k, v in Counter(r["ub_estado"] for r in rows).most_common():
+            print(f"     {v:>4}  {k}")
     ts = sorted(float(r["tempo_s"]) for r in rows)
     if ts:
         print(f"\n  tempo por par: mediana {ts[len(ts)//2]:.1f}s, máximo {ts[-1]:.1f}s, total {sum(ts):.0f}s (soma dos pares)")
@@ -175,6 +311,8 @@ def main() -> None:
     ap.add_argument("--timeout", type=int, default=300, help="timeout do ESBMC (s)")
     ap.add_argument("--timeout-nat", dest="timeout_nat", type=int, default=30, help="timeout da execução nativa do miter (s)")
     ap.add_argument("--opt-nat", dest="opt_nat", default="-O0", help="nível de otimização do clang na execução nativa")
+    ap.add_argument("--ub", action="store_true", help="etapa de UB do MAFEC (ub_a/ub_b no ESBMC + UBSan/ASan nativo) antes da equivalência")
+    ap.add_argument("--ub-o2", dest="ub_o2", action="store_true", help="com --ub: repete a -O2 o sanitizer que estourou o tempo (só um UB reportado é aproveitado)")
     ap.add_argument("--so-nativo", dest="so_nativo", action="store_true", help="só a execução nativa, sem ESBMC (triagem rápida)")
     ap.add_argument("--sem-segundo", dest="segundo", action="store_false", help="não roda o Bitwuzla (tudo que provar fica classe B)")
     ap.add_argument("-j", type=int, default=4, help="pares em paralelo")
@@ -196,7 +334,7 @@ def main() -> None:
     novo = not a.csv.exists() or not a.retomar
     lock = threading.Lock()
     fh = a.csv.open("w" if novo else "a", newline="", encoding="utf-8")
-    w = csv.DictWriter(fh, fieldnames=CAMPOS)
+    w = csv.DictWriter(fh, fieldnames=CAMPOS_UB if a.ub else CAMPOS)
     if novo:
         w.writeheader()
     out = list(feitos)
