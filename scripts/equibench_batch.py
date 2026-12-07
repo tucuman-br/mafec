@@ -97,10 +97,10 @@ def um_par(r: dict, a: argparse.Namespace) -> dict:
         src, _, _ = M.build(p1, p2)
         f = a.workdir / f"miter_{pid}.c"
         f.write_text(src, encoding="utf-8")
-        cp = subprocess.run(["clang", "-w", "-O0", *inc, "-o", str(f.with_suffix("")), str(f), "-lm"], capture_output=True, text=True)
+        cp = subprocess.run(["clang", "-w", a.opt_nat, *inc, "-o", str(f.with_suffix("")), str(f), "-lm"], capture_output=True, text=True)
         if cp.returncode == 0:
             try:
-                rp = subprocess.run([str(f.with_suffix(""))], capture_output=True, text=True, timeout=30)
+                rp = subprocess.run([str(f.with_suffix(""))], capture_output=True, text=True, timeout=a.timeout_nat)
                 ptrg = {x.split()[1] for x in rp.stdout.splitlines() if x.startswith("PTRG")}
                 nat = "igual" if "MITER igual" in rp.stdout else "DIFERENTE"
             except subprocess.TimeoutExpired:
@@ -111,7 +111,7 @@ def um_par(r: dict, a: argparse.Namespace) -> dict:
     z3 = bw = None
     unw = a.unwind
     falhas: list[str] = []
-    if nat != "ERRO":
+    if nat != "ERRO" and not a.so_nativo:
         try:
             src, _, _ = M.build(p1, p2, skip=ptrg, checks="todos", inc=inc, campo=True, virgula=True)
             f = a.workdir / f"miter_{pid}_esbmc.c"
@@ -126,6 +126,8 @@ def um_par(r: dict, a: argparse.Namespace) -> dict:
             z3 = "ERRO"
             print(f"par {pid}: {e}", file=sys.stderr)
     v, c, m = veredito(nat, z3, bw)
+    if a.so_nativo:
+        v, c, m = "so_nativo", "", "somente execução nativa (ESBMC não executado)"
     if unw != a.unwind:
         m += f" [unwind {unw}]"
     if falhas and v == "inconclusive":
@@ -170,7 +172,10 @@ def main() -> None:
     ap.add_argument("--faixa", default="", help="ex.: 0:50 (índices de pair_id); vazio = todos")
     ap.add_argument("--pairs", default="", help="lista de pair_id separados por vírgula (tem prioridade sobre --faixa)")
     ap.add_argument("--unwind", type=int, default=500)
-    ap.add_argument("--timeout", type=int, default=300)
+    ap.add_argument("--timeout", type=int, default=300, help="timeout do ESBMC (s)")
+    ap.add_argument("--timeout-nat", dest="timeout_nat", type=int, default=30, help="timeout da execução nativa do miter (s)")
+    ap.add_argument("--opt-nat", dest="opt_nat", default="-O0", help="nível de otimização do clang na execução nativa")
+    ap.add_argument("--so-nativo", dest="so_nativo", action="store_true", help="só a execução nativa, sem ESBMC (triagem rápida)")
     ap.add_argument("--sem-segundo", dest="segundo", action="store_false", help="não roda o Bitwuzla (tudo que provar fica classe B)")
     ap.add_argument("-j", type=int, default=4, help="pares em paralelo")
     ap.add_argument("--retomar", action="store_true", help="pula pares que já estão no CSV")
