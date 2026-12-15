@@ -1,1 +1,0 @@
-{"text": "{\n  \"domain\": [\n    \"(x % 2 == 0) == (x >= 0)\"\n  ],\n  \"justification\": [\n    \"A e B produzem resultados diferentes para inteiros \u00edmpares positivos (ex: x = 1, A(1) = 0, B(1) = 1) e inteiros pares negativos (ex: x = -2, A(-2) = -1, B(-2) = 0)\"\n  ]\n}"}

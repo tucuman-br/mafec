@@ -1,1 +1,0 @@
-int f(signed char x) { return x < 0 ? -x : x; }

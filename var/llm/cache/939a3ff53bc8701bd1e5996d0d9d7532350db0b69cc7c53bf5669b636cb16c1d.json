@@ -1,1 +1,0 @@
-{"text": "{\n  \"domain\": [\n    \"x >= -1073741824\",\n    \"x <= 1073741823\"\n  ],\n  \"justification\": [\n    \"Evita comportamento indefinido por overflow de inteiro com sinal (underflow do limite inferior de int em x * 2 e x + x)\",\n    \"Evita comportamento indefinido por overflow de inteiro com sinal (overflow do limite superior de int em x * 2 e x + x)\"\n  ]\n}"}

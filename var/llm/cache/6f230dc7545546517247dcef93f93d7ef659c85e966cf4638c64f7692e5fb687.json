@@ -1,1 +1,0 @@
-{"text": "{\n  \"domain\": [\n    \"n == 0\"\n  ],\n  \"justification\": [\n    \"Para qualquer n > 0, a implementa\u00e7\u00e3o A calcula (n-1)*n/2 enquanto a implementa\u00e7\u00e3o B calcula n*(n+1)/2, resultando em valores diferentes.\"\n  ]\n}"}
