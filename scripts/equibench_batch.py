@@ -26,12 +26,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import equibench_miter as M          # noqa: E402
 import equibench_tokdiff as T        # noqa: E402
+import equibench_div as D            # noqa: E402
 
 BASE_FLAGS = "--no-bounds-check --no-pointer-check --no-div-by-zero-check"
 MEM_MB = 0                                            # limite de memória (espaço de endereçamento) por ESBMC; 0 = sem limite
 UB_FLAGS = "--overflow-check --ub-shift-check"        # consulta de UB do MAFEC (config.flags_ub): sem os --no-*, checagens padrão ligadas
 CAMPOS = ["pair", "rotulo", "nativo", "esbmc_z3", "esbmc_bw", "tempo_s", "tokens_iguais", "veredito", "classe", "motivo"]
 CAMPOS_UB = CAMPOS + ["ub_a_z3", "ub_a_bw", "ub_a_nat", "ub_b_z3", "ub_b_bw", "ub_b_nat", "ub_estado"]
+CAMPOS_DIV = CAMPOS_UB + ["div_a", "div_b", "tempo_div_s", "chamadas_llm"]    # com --div: certificado de divergência
 
 
 def veredito(nat: str, z3: str, bw: str | None) -> tuple[str, str, str]:
@@ -88,6 +90,26 @@ def precisa_equiv(sa: str, sb: str) -> bool:
     return (sa in sem and sb in sem) or (sa == "UB" and sb == "UB")
 
 
+def compor_div(sa: str, sb: str) -> tuple[str, str, str]:
+    """(veredito, classe, motivo) quando ao menos um programa tem DIVERGÊNCIA PROVADA (estado `diverge`).
+    Laço infinito é comportamento definido em C (não é UB); o observável de quem diverge é ⊥.
+      os dois divergem                       inconclusive (V-DIV2; decisão revisável: ⊥ = ⊥ não prova equivalência)
+      um diverge, o outro termina sem UB     not_equivalent A (V-DIV); B se o outro só tem `limpo_B`
+      um diverge, o outro sem resposta       not_proven
+      um diverge, o outro com UB             inconclusive"""
+    st = f"A={sa}, B={sb}"
+    if sa == "diverge" and sb == "diverge":
+        return "inconclusive", "", f"V-DIV2: divergência provada nos dois programas (certificado init+step+gate) ({st})"
+    quem, outro = ("A", sb) if sa == "diverge" else ("B", sa)
+    if outro == "limpo":
+        return "not_equivalent", "A", f"V-DIV: só o programa {quem} diverge (certificado); o outro termina sem UB ({st})"
+    if outro == "limpo_B":
+        return "not_equivalent", "B", f"V-DIV: só o programa {quem} diverge (certificado); o outro termina, sem confirmação completa de UB ({st})"
+    if outro == "silencio":
+        return "not_proven", "", f"{quem} diverge (certificado), mas a consulta do outro programa não respondeu ({st})"
+    return "inconclusive", "", f"{quem} diverge (certificado) e o outro programa está em estado {outro} ({st})"
+
+
 def compor_ub(sa: str, sb: str, eq: tuple[str, str, str] | None) -> tuple[str, str, str]:
     """(veredito, classe, motivo) final com a fase de UB. eq = resultado da fase de equivalência (None se não rodou)."""
     st = f"A={sa}, B={sb}"
@@ -95,6 +117,8 @@ def compor_ub(sa: str, sb: str, eq: tuple[str, str, str] | None) -> tuple[str, s
         return "inconclusive", "", f"UB: ESBMC e sanitizer nativo discordam ({st})"
     if "UB_nativo" in (sa, sb):
         return "inconclusive", "", f"UB visto pelo sanitizer nativo; consulta do ESBMC sem resposta ({st})"
+    if "diverge" in (sa, sb):
+        return compor_div(sa, sb)
     if "silencio" in (sa, sb):
         return "not_proven", "", f"consulta de UB sem resposta do verificador ({st})"
     if sa == "UB" and sb == "UB":
@@ -216,6 +240,8 @@ def um_par(r: dict, a: argparse.Namespace) -> dict:
     unw = a.unwind
     falhas: list[str] = []
     ubi: dict = {}
+    div: dict = {}
+    t_div = 0.0
     rodar_eq = True
     if a.ub and nat != "ERRO" and not a.so_nativo:
         for X, src_x in (("A", p1), ("B", p2)):
@@ -237,6 +263,19 @@ def um_par(r: dict, a: argparse.Namespace) -> dict:
                 ubi[X]["z3"] = "ERRO"
                 print(f"par {pid}: UB {X}: {e}", file=sys.stderr)
         sa, sb = (estado_ub(ubi[X]["z3"], ubi[X]["bw"], ubi[X]["nat"]) for X in ("A", "B"))
+        if getattr(a, "tab_div", None):                  # divergência: lado cuja consulta de UB ficou sem resposta (UNWIND, timeout ou ERRO)
+            for X in ("A", "B"):
+                spec = a.tab_div.get((pid, X))
+                if spec is not None and ubi[X]["z3"] in ("UNWIND", "timeout", "ERRO"):
+                    t1 = time.time()
+                    div[X] = D.certificar(a.workdir / f"miter_{pid}_ub{X}.c", spec, inc, a.workdir / f"div_{pid}_{X}",
+                                          a.timeout_div, a.gate_n, a.gate_t)
+                    t_div += time.time() - t1
+                    if div[X]["estado"] == "diverge":
+                        if X == "A":
+                            sa = "diverge"
+                        else:
+                            sb = "diverge"
         rodar_eq = precisa_equiv(sa, sb)
     if nat != "ERRO" and not a.so_nativo and rodar_eq:
         try:
@@ -272,6 +311,12 @@ def um_par(r: dict, a: argparse.Namespace) -> dict:
             if unw != a.unwind and rodar_eq:
                 m2 += f" [unwind {unw}]"
             row.update({"veredito": v2, "classe": c2, "motivo": m2})
+        if getattr(a, "tab_div", None) is not None:
+            row.update({"div_a": div.get("A", {}).get("estado", "-"), "div_b": div.get("B", {}).get("estado", "-"),
+                        "tempo_div_s": f"{t_div:.1f}", "chamadas_llm": 0})      # este lote não usa LLM (conferido em main)
+            for X in ("A", "B"):
+                if X in div and div[X]["estado"] != "diverge":
+                    row["motivo"] += f" [div {X}: {div[X]['estado']}: {div[X]['detalhe']}]"
     return row
 
 
@@ -305,6 +350,23 @@ def resumo(rows: list[dict]) -> None:
         print(f"\n  tempo por par: mediana {ts[len(ts)//2]:.1f}s, máximo {ts[-1]:.1f}s, total {sum(ts):.0f}s (soma dos pares)")
 
 
+def resumo_div(rows: list[dict], delta_llm: int | None) -> None:
+    """Tempo por par e chamadas de LLM por par (o lote não usa LLM: delta de var/llm/calls.jsonl confere isso)."""
+    if not rows or "chamadas_llm" not in rows[0]:
+        return
+    com_div = [r for r in rows if r.get("div_a", "-") != "-" or r.get("div_b", "-") != "-"]
+    print(f"\n==== divergência: {len(com_div)} pares com certificado tentado ====")
+    for r in com_div:
+        print(f"  par {int(r['pair']):>3}  A={r['div_a']:<14} B={r['div_b']:<14} -> {r['veredito']} {r['classe']}  "
+              f"tempo {r['tempo_s']}s (certificado {r['tempo_div_s']}s)  chamadas LLM {r['chamadas_llm']}")
+    tot = sum(int(r["chamadas_llm"]) for r in rows)
+    print(f"\n  chamadas de LLM: {tot} no total ({sum(1 for r in rows if int(r['chamadas_llm']))} pares com alguma)")
+    if delta_llm is None:
+        print("  conferência: var/llm/calls.jsonl não existe (nenhuma chamada registrada)")
+    else:
+        print(f"  conferência: var/llm/calls.jsonl variou em {delta_llm} linhas durante o lote" + ("" if delta_llm == 0 else "  <-- ATENÇÃO: outro processo escreveu no log de LLM"))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("dados", type=Path)
@@ -321,6 +383,10 @@ def main() -> None:
     ap.add_argument("--ub", action="store_true", help="etapa de UB do MAFEC (ub_a/ub_b no ESBMC + UBSan/ASan nativo) antes da equivalência")
     ap.add_argument("--ub-o2", dest="ub_o2", action="store_true", help="com --ub: repete a -O2 o sanitizer que estourou o tempo (só um UB reportado é aproveitado)")
     ap.add_argument("--mem-esbmc", dest="mem_esbmc", type=int, default=0, help="limite de memória por processo do ESBMC, em MB (0 = sem limite); estourar vira ERRO (sem resposta), não derruba o lote")
+    ap.add_argument("--div", type=Path, default=None, help="CSV de certificados de divergência (requer --ub); ver scripts/equibench_div.py")
+    ap.add_argument("--timeout-div", dest="timeout_div", type=int, default=900, help="timeout de cada consulta ESBMC do certificado (s)")
+    ap.add_argument("--gate-n", dest="gate_n", type=int, default=1000000, help="chegadas ao rótulo conferidas no gate nativo")
+    ap.add_argument("--gate-t", dest="gate_t", type=int, default=180, help="timeout do gate nativo (s)")
     ap.add_argument("--so-nativo", dest="so_nativo", action="store_true", help="só a execução nativa, sem ESBMC (triagem rápida)")
     ap.add_argument("--sem-segundo", dest="segundo", action="store_false", help="não roda o Bitwuzla (tudo que provar fica classe B)")
     ap.add_argument("-j", type=int, default=4, help="pares em paralelo")
@@ -328,6 +394,11 @@ def main() -> None:
     a = ap.parse_args()
     global MEM_MB
     MEM_MB = a.mem_esbmc
+    if a.div and not a.ub:
+        sys.exit("erro: --div precisa de --ub")
+    a.tab_div = D.carregar_tabela(a.div) if a.div else None
+    raiz_repo = Path(__file__).resolve().parents[1]
+    llm0 = D.contar_chamadas_llm(raiz_repo)
     if MEM_MB and not shutil.which("prlimit"):
         sys.exit("erro: --mem-esbmc precisa do comando prlimit (util-linux)")
     import pyarrow.parquet as pq
@@ -346,7 +417,7 @@ def main() -> None:
     novo = not a.csv.exists() or not a.retomar
     lock = threading.Lock()
     fh = a.csv.open("w" if novo else "a", newline="", encoding="utf-8")
-    w = csv.DictWriter(fh, fieldnames=CAMPOS_UB if a.ub else CAMPOS)
+    w = csv.DictWriter(fh, fieldnames=CAMPOS_DIV if a.div else (CAMPOS_UB if a.ub else CAMPOS))
     if novo:
         w.writeheader()
     out = list(feitos)
@@ -362,6 +433,8 @@ def main() -> None:
             print(f"[{k}/{len(ids)}] par {r['pair']:>3} {r['rotulo']:<15} nativo={r['nativo']:<9} z3={r['esbmc_z3']:<10} bw={r['esbmc_bw']:<10} -> {r['veredito']} {r['classe']}", file=sys.stderr)
     fh.close()
     resumo(sorted(out, key=lambda r: r["pair"]))
+    llm1 = D.contar_chamadas_llm(raiz_repo)
+    resumo_div(sorted(out, key=lambda r: r["pair"]), None if llm0 is None or llm1 is None else llm1 - llm0)
 
 
 if __name__ == "__main__":
