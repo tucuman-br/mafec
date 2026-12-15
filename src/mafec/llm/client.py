@@ -55,6 +55,8 @@ class LLMResponse:
     model: str
     cached: bool = False
     elapsed_s: float = 0.0
+    tokens_in: int = 0
+    tokens_out: int = 0
 
 
 class LLMClient(Protocol):
@@ -110,7 +112,10 @@ class GeminiClient:
             text = "".join(p.get("text", "") for p in parts)
         except (KeyError, IndexError, TypeError):
             raise LLMError(f"resposta inesperada do Gemini: {str(d)[:300]}") from None
-        return LLMResponse(text, self.provider, self.model, False, time.monotonic() - t0)
+        u = d.get("usageMetadata") or {}
+        return LLMResponse(text, self.provider, self.model, False, time.monotonic() - t0,
+                           int(u.get("promptTokenCount", 0) or 0),
+                           int(u.get("candidatesTokenCount", 0) or 0) + int(u.get("thoughtsTokenCount", 0) or 0))
 
 
 class ClaudeClient:
@@ -140,7 +145,51 @@ class ClaudeClient:
             text = "".join(b.get("text", "") for b in d["content"] if b.get("type") == "text")
         except (KeyError, TypeError):
             raise LLMError(f"resposta inesperada do Claude: {str(d)[:300]}") from None
-        return LLMResponse(text, self.provider, self.model, False, time.monotonic() - t0)
+        u = d.get("usage") or {}
+        return LLMResponse(text, self.provider, self.model, False, time.monotonic() - t0,
+                           int(u.get("input_tokens", 0) or 0), int(u.get("output_tokens", 0) or 0))
+
+
+class OpenAIClient:
+    """Chat Completions da OpenAI. Modelos de raciocínio (gpt-6-*) não aceitam `temperature` e usam `max_completion_tokens`
+    (que inclui os tokens de raciocínio); por isso nenhum dos dois sampling params é enviado."""
+    provider = "openai"
+
+    def __init__(self, model: str, key_env: str = "OPENAI_API_KEY", timeout_s: int = 120, max_tokens: int = 8192):
+        self.model = model.split(":", 1)[-1].removeprefix("models/")
+        self.key_env, self.timeout_s, self.max_tokens = key_env, timeout_s, max_tokens
+
+    def complete(self, system: str, prompt: str) -> LLMResponse:
+        key = os.environ.get(self.key_env)
+        if not key:
+            raise LLMError(f"variável {self.key_env} não definida")
+        hdr = {"authorization": f"Bearer {key}"}
+        body = {"model": self.model, "max_completion_tokens": self.max_tokens,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+                "response_format": {"type": "json_object"}}
+        t0 = time.monotonic()
+        d = None
+        for _ in range(3):                                  # tolera modelos que recusem um dos parâmetros
+            try:
+                d = _post("https://api.openai.com/v1/chat/completions", hdr, body, self.timeout_s)
+                break
+            except LLMError as e:
+                m = str(e).lower()
+                if "response_format" in m and "response_format" in body:
+                    body.pop("response_format")
+                elif "max_completion_tokens" in m and "max_completion_tokens" in body:
+                    body["max_tokens"] = body.pop("max_completion_tokens")
+                else:
+                    raise
+        if d is None:
+            raise LLMError("OpenAI: sem resposta após ajustar parâmetros")
+        try:
+            text = d["choices"][0]["message"].get("content") or ""
+        except (KeyError, IndexError, TypeError, AttributeError):
+            raise LLMError(f"resposta inesperada da OpenAI: {str(d)[:300]}") from None
+        u = d.get("usage") or {}
+        return LLMResponse(text, self.provider, self.model, False, time.monotonic() - t0,
+                           int(u.get("prompt_tokens", 0) or 0), int(u.get("completion_tokens", 0) or 0))
 
 
 @dataclass
@@ -188,7 +237,8 @@ class LoggedClient:
             try:
                 r = self.inner.complete(system, prompt)
             except LLMError as e:
-                if "HTTP 429" in str(e) and any(w in str(e).lower() for w in ("quota", "billing")):
+                if ("HTTP 429" in str(e) and any(w in str(e).lower() for w in ("quota", "billing"))) \
+                        or "credit balance" in str(e).lower():
                     _DEAD[self.provider] = "cota esgotada (HTTP 429)"
                 raise
             if self.use_cache and self.provider != "fake":
@@ -197,6 +247,7 @@ class LoggedClient:
         with (self.dir / "calls.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "provider": self.provider,
                                 "model": self.model, "sha256": key, "cached": r.cached,
+                                "tokens_in": r.tokens_in, "tokens_out": r.tokens_out,
                                 "system": system, "prompt": prompt, "response": r.text},
                                ensure_ascii=False) + "\n")
         return r
@@ -212,6 +263,8 @@ def make_clients(cfg: Config, use_cache: bool = True) -> list[LLMClient]:
             c = GeminiClient(model, env or "GEMINI_API_KEY", cfg.llm_timeouts.get(name, cfg.llm_timeout_s))
         elif name == "claude":
             c = ClaudeClient(model, env or "ANTHROPIC_API_KEY", cfg.llm_timeouts.get(name, cfg.llm_timeout_s))
+        elif name == "openai":
+            c = OpenAIClient(model, env or "OPENAI_API_KEY", cfg.llm_timeouts.get(name, cfg.llm_timeout_s))
         else:
             raise LLMError(f"provedor desconhecido: {name!r}")
         out.append(LoggedClient(c, cfg.llm_dir, use_cache))

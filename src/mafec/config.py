@@ -35,10 +35,10 @@ class Config:
     profiles: list[str] = field(default_factory=lambda: ["ubsan"])
     # LLM (Etapa 5)
     llm_providers: list[str] = field(default_factory=lambda: ["gemini", "claude"])
-    llm_models: dict[str, str] = field(default_factory=lambda: {"gemini": "gemini-2.5-pro", "claude": "claude-sonnet-5-5"})
-    llm_key_env: dict[str, str] = field(default_factory=lambda: {"gemini": "GEMINI_API_KEY", "claude": "ANTHROPIC_API_KEY"})
+    llm_models: dict[str, str] = field(default_factory=lambda: {"gemini": "gemini-2.5-pro", "claude": "claude-sonnet-5-5", "openai": "gpt-6-luna"})
+    llm_key_env: dict[str, str] = field(default_factory=lambda: {"gemini": "GEMINI_API_KEY", "claude": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY"})
     llm_timeout_s: int = 120                # fallback para provedores sem valor próprio
-    llm_timeouts: dict[str, int] = field(default_factory=lambda: {"gemini": 120, "claude": 45})
+    llm_timeouts: dict[str, int] = field(default_factory=lambda: {"gemini": 120, "claude": 45, "openai": 120})
     loop_dynamic_timeout_s: int = 30
     loop_budget_s: int = 300
     loop_base_timeout_s: int = 10          # auditor comum no laço original (só tenta; k pequeno raramente fecha)
@@ -81,7 +81,7 @@ def load_config(path: Path | None = None) -> Config:
         cfg.llm_providers = list(ll.get("providers", cfg.llm_providers))
         cfg.llm_timeout_s = int(ll.get("timeout_s", cfg.llm_timeout_s))
         cfg.loop_dynamic_timeout_s = int(ll.get("dynamic_timeout_s", cfg.loop_dynamic_timeout_s))
-        for name in ("gemini", "claude"):
+        for name in ("gemini", "claude", "openai"):
             sec = ll.get(name, {})
             cfg.llm_models[name] = sec.get("model", cfg.llm_models[name])
             cfg.llm_key_env[name] = sec.get("key_env", cfg.llm_key_env[name])
