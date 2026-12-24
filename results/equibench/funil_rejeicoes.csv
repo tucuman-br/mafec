@@ -1,0 +1,37 @@
+pair,lado,modelo,rejeicao_n,etapa,causa,programa_certificou
+51,B,claude,1,G3,step z3: FAILED[step],1
+98,B,claude,1,G2,gate: PHI_VIOLADO,1
+98,B,claude,2,G3,step z3: FAILED[saida:,1
+191,A,claude,1,G2,gate: PHI_VIOLADO,0
+191,A,claude,2,G2,gate: PHI_VIOLADO,0
+191,A,claude,3,G2,gate: PHI_VIOLADO,0
+99,B,claude,1,G2,gate: PHI_VIOLADO,0
+99,B,claude,2,G3,step z3: FAILED[saida:,0
+99,B,claude,3,G3,step z3: FAILED[step],0
+190,A,claude,1,G2,gate: PHI_VIOLADO,0
+190,A,claude,2,G2,gate: PHI_VIOLADO,0
+190,A,claude,3,G2,gate: PHI_VIOLADO,0
+190,B,claude,1,G2,gate: PHI_VIOLADO,0
+190,B,claude,2,G2,gate: PHI_VIOLADO,0
+190,B,claude,3,G2,gate: PHI_VIOLADO,0
+219,A,claude,1,G3,step z3: FAILED[step],1
+219,A,claude,2,G2,gate: PHI_VIOLADO,1
+218,A,claude,1,G3,step z3: FAILED[step],1
+218,A,claude,2,G2,gate: PHI_VIOLADO,1
+251,A,claude,1,G2,gate: PHI_VIOLADO,0
+251,A,claude,2,G2,gate: PHI_VIOLADO,0
+251,A,claude,3,G2,gate: PHI_VIOLADO,0
+250,A,claude,1,G2,gate: PHI_VIOLADO,0
+250,A,claude,2,G2,gate: PHI_VIOLADO,0
+250,A,claude,3,G2,gate: PHI_VIOLADO,0
+250,B,claude,1,G2,gate: PHI_VIOLADO,0
+250,B,claude,2,G2,gate: PHI_VIOLADO,0
+250,B,claude,3,G2,gate: PHI_VIOLADO,0
+240,A,claude,1,G3,step z3: FAILED[saida:,1
+241,A,claude,1,G3,step z3: FAILED[saida:,1
+337,B,claude,1,G3,step z3: FAILED[saida:,1
+50,B,gemini,1,G2,gate: PHI_VIOLADO,1
+51,B,gemini,1,G3,step z3: FAILED[saida:,0
+51,B,gemini,2,G0,"G0  JSON inválido (802 caracteres, fim='phi` is `l_25 >= -14",0
+98,A,gemini,1,G3,step z3: FAILED[saida:,0
+98,A,gemini,2,G2,gate: PHI_VIOLADO,0

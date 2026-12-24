@@ -1,0 +1,23 @@
+pair,rotulo,nativo,base,classe_base,final,classe_final,certificados_llm
+202,equivalent,timeout,not_proven,,inconclusive,,A:claude B:claude
+203,not_equivalent,timeout,not_proven,,not_equivalent,A,A:claude
+205,not_equivalent,timeout,not_proven,,not_equivalent,A,B:claude
+210,equivalent,timeout,not_proven,,inconclusive,,A:claude B:claude
+211,not_equivalent,timeout,not_proven,,inconclusive,,A:claude B:claude
+218,equivalent,timeout,not_proven,,inconclusive,,A:claude B:claude
+219,not_equivalent,timeout,not_proven,,not_equivalent,A,A:claude
+240,equivalent,timeout,not_proven,,inconclusive,,A:claude B:claude
+241,not_equivalent,timeout,not_proven,,inconclusive,,A:claude B:claude
+260,equivalent,timeout,not_proven,,inconclusive,,A:claude B:claude
+261,not_equivalent,timeout,not_proven,,inconclusive,,A:claude B:claude
+282,equivalent,timeout,not_proven,,inconclusive,,A:claude B:claude
+283,not_equivalent,timeout,not_proven,,not_equivalent,A,A:claude
+293,not_equivalent,timeout,not_proven,,not_equivalent,A,B:claude
+306,equivalent,timeout,not_proven,,inconclusive,,A:claude B:claude
+307,not_equivalent,timeout,not_proven,,not_equivalent,A,A:claude
+320,equivalent,timeout,not_proven,,inconclusive,,A:claude B:claude
+321,not_equivalent,timeout,not_proven,,inconclusive,,A:claude B:claude
+337,not_equivalent,timeout,not_proven,,not_equivalent,A,B:claude
+50,equivalent,timeout,not_proven,,inconclusive,,A:gemini B:gemini
+51,not_equivalent,timeout,not_proven,,inconclusive,,A:gemini B:claude
+98,equivalent,timeout,not_proven,,inconclusive,,A:claude B:claude

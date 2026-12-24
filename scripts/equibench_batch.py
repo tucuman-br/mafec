@@ -336,7 +336,7 @@ def resumo(rows: list[dict]) -> None:
     fd = [r for r in rows if r["rotulo"] == "equivalent" and r["veredito"] == "not_equivalent"]
     print(f"\n  veredito 'equivalent' contra rótulo 'not_equivalent': {len(fe)}  (todos com execução nativa igual)")
     print(f"     dos quais com os dois programas idênticos em tokens: {sum(r['tokens_iguais'] for r in fe)}  pares: {[r['pair'] for r in fe][:40]}")
-    print(f"  veredito 'not_equivalent' contra rótulo 'equivalent' (falsa diferença): {len(fd)}  pares: {[r['pair'] for r in fd][:40]}")
+    print(f"  veredito 'not_equivalent' contra rótulo 'equivalent' (falso negativo contra o rótulo): {len(fd)}  pares: {[r['pair'] for r in fd][:40]}")
     inc = [r for r in rows if r["veredito"] in ("inconclusive", "not_proven")]
     print(f"\n  inconclusive/not_proven: {len(inc)}")
     for mot, k in Counter(r["motivo"] for r in inc).most_common(8):

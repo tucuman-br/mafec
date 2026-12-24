@@ -7,12 +7,12 @@ Csmith não têm entrada, então não há __VERIFIER_nondet_*. Propriedade: unre
 
 Veredito de cada ferramenta: TRUE (miter nunca falha = equivalentes no observável), FALSE (reach_error alcançável),
 UNKNOWN, TIMEOUT, ERRO. Referências: (1) execução nativa do miter (o programa é determinístico, então ela DECIDE o miter);
-(2) rótulo do EquiBench. Falsa equivalência = TRUE com nativo DIFERENTE; falsa diferença = FALSE com nativo igual.
+(2) rótulo do EquiBench. Falso positivo (FP) = TRUE com nativo DIFERENTE; falso negativo (FN) = FALSE com nativo igual.
 Sanidade: o .i pré-processado é compilado com um reach_error de teste e executado; tem de concordar com o nativo.
 
-Uso (de ~/caicsc/equibench):
-  python ~/caicsc/mafec/scripts/equibench_compara.py DCE_0000.parquet --pairs 0,1,2 --rt csmith_rt/runtime --gen csmith_gen \
-      --uaut-dir ~/caicsc/compara/uautomizer/UAutomizer-linux --out compara_piloto.csv
+Uso (de $MAFEC_WORKSPACE/equibench):
+  python $MAFEC_WORKSPACE/mafec/scripts/equibench_compara.py DCE_0000.parquet --pairs 0,1,2 --rt csmith_rt/runtime --gen csmith_gen \
+      --uaut-dir $UAUTOMIZER_DIR --out compara_piloto.csv
   --dry-run só gera os miters e confere a sanidade (sem rodar os verificadores).  --resumo CSV  imprime as tabelas.
 """
 from __future__ import annotations
@@ -56,7 +56,7 @@ RX_MEMCMP = re.compile(r"\bmemcmp\(\(const void \*\)&(g_\d+)_A, \(const void \*\
 def igual_sv(tipos: "M.Tipos", g: str, a: str, b: str, limite: int = 3000) -> str | None:
     """Igualdade por tipo para os verificadores (só no executor): como Tipos.igualdade, mas ponteiro compara o VALOR do
     ponteiro (é o que o memcmp do miter do MAFEC compara: os mesmos bytes). O Tipos.igualdade do MAFEC descarta ponteiros,
-    o que deixaria o memcmp byte a byte, que o CPAchecker modela mal (devolve um byte livre => falsa diferença)."""
+    o que deixaria o memcmp byte a byte, que o CPAchecker modela mal (devolve um byte livre => falso negativo)."""
     import itertools
     out: list[str] = []
 
@@ -312,7 +312,7 @@ def resumo(csv_path: Path, mafec_csv: Path | None = None, rotulo_mafec: str = "M
             if v == "TRUE" and n == "DIFERENTE":
                 tag = "  <- FALSA EQUIVALENCIA"
             elif v == "FALSE" and n == "igual":
-                tag = "  <- falsa diferença"
+                tag = "  <- falso negativo"
             print(f"  {v:<8} nativo={n:<10} {k:>4}{tag}")
         c2 = Counter((r[t], r["rotulo"]) for r in rows if r.get(t))
         print("  vs rótulo:", {f"{v}/{l}": k for (v, l), k in sorted(c2.items())})
@@ -335,7 +335,7 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=Path("compara.csv"))
     ap.add_argument("--ferramentas", default=",".join(FERRAMENTAS))
     ap.add_argument("--cpachecker", default="cpachecker")
-    ap.add_argument("--uaut-dir", type=Path, default=Path("~/caicsc/compara/uautomizer/UAutomizer-linux").expanduser())
+    ap.add_argument("--uaut-dir", type=Path, default=Path(os.environ.get("UAUTOMIZER_DIR", os.path.join(os.environ.get("MAFEC_WORKSPACE", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))), "compara", "uautomizer", "UAutomizer-linux"))).expanduser())
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--heap", default="2000M")
     ap.add_argument("-j", type=int, default=2)

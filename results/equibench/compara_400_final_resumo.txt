@@ -1,0 +1,32 @@
+400 pares em compara_400_final.csv
+nativo: {'igual': 228, 'DIFERENTE': 143, 'timeout': 29} | sanidade: {'ok': 371, 'timeout': 29}
+
+== cpachecker
+  FALSE    nativo=DIFERENTE     5
+  FALSE    nativo=igual         1  <- falsa diferença
+  TIMEOUT  nativo=DIFERENTE   138
+  TIMEOUT  nativo=igual       220
+  TIMEOUT  nativo=timeout      25
+  TRUE     nativo=igual         7
+  TRUE     nativo=timeout       4
+  vs rótulo: {'FALSE/equivalent': 1, 'FALSE/not_equivalent': 5, 'TIMEOUT/equivalent': 192, 'TIMEOUT/not_equivalent': 191, 'TRUE/equivalent': 7, 'TRUE/not_equivalent': 4}
+  tempo: soma 24718s, média 61.8s, máx 104s
+
+== uautomizer
+  TIMEOUT  nativo=DIFERENTE   139
+  TIMEOUT  nativo=igual       226
+  TIMEOUT  nativo=timeout      20
+  TRUE     nativo=igual         1
+  TRUE     nativo=timeout       9
+  UNKNOWN  nativo=DIFERENTE     4
+  UNKNOWN  nativo=igual         1
+  vs rótulo: {'TIMEOUT/equivalent': 194, 'TIMEOUT/not_equivalent': 191, 'TRUE/equivalent': 5, 'TRUE/not_equivalent': 5, 'UNKNOWN/equivalent': 1, 'UNKNOWN/not_equivalent': 4}
+  tempo: soma 46895s, média 117.2s, máx 120s
+
+== Comparação (pares em comum com mafec_llm_oficial_pares.csv: 400 de 400)
+sistema                  n  acerto  f.equiv  f.dif  indeciso sem ref.  tempo total  mediano
+MAFEC (com LLM)        400     368        0      0         3       29        6532s     4.6s
+cpachecker             400      12        0      1       358       29       24718s    67.4s
+uautomizer             400       1        0      0       370       29       46895s   120.0s
+(acerto/falsas/indeciso medidos contra a execução nativa do miter; 'sem ref.' = nativo estourou o tempo)
+tabela por par: compara_400_final_tabela.csv

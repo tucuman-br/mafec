@@ -1,0 +1,401 @@
+pair,rotulo,nativo,esbmc_z3,esbmc_bw,tempo_s,tokens_iguais,veredito,classe,motivo,ub_a_z3,ub_a_bw,ub_a_nat,ub_b_z3,ub_b_bw,ub_b_nat,ub_estado
+0,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+2,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+1,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.4,1,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+3,not_equivalent,DIFERENTE,FAILED,FAILED,4.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+4,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+6,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+5,not_equivalent,DIFERENTE,FAILED,FAILED,4.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+7,not_equivalent,DIFERENTE,FAILED,FAILED,4.5,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+8,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+10,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+11,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+9,not_equivalent,DIFERENTE,FAILED,FAILED,4.5,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+13,not_equivalent,DIFERENTE,FAILED,FAILED,4.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+12,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+14,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+15,not_equivalent,DIFERENTE,FAILED,FAILED,4.5,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+18,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+19,not_equivalent,DIFERENTE,FAILED,FAILED,3.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+16,equivalent,igual,SUCCESSFUL,SUCCESSFUL,7.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual [unwind 2000] [unwind 2000],SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+17,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,7.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual [unwind 2000] [unwind 2000],SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+20,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+21,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+22,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+23,not_equivalent,DIFERENTE,FAILED,FAILED,4.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+24,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+25,not_equivalent,DIFERENTE,FAILED,FAILED,4.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+26,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual [unwind 2000] [unwind 2000],SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+27,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual [unwind 2000] [unwind 2000],SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+29,not_equivalent,DIFERENTE,FAILED,FAILED,5.1,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+28,equivalent,igual,SUCCESSFUL,SUCCESSFUL,6.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+30,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+31,not_equivalent,DIFERENTE,FAILED,FAILED,4.1,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+32,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+33,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.5,1,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+34,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+35,not_equivalent,DIFERENTE,FAILED,FAILED,4.2,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+36,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+37,not_equivalent,DIFERENTE,FAILED,FAILED,4.5,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+38,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+39,not_equivalent,DIFERENTE,FAILED,FAILED,4.5,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+40,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+41,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+43,not_equivalent,DIFERENTE,FAILED,FAILED,4.5,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+42,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+44,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+45,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+46,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+47,not_equivalent,DIFERENTE,FAILED,FAILED,4.4,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+49,not_equivalent,timeout,UNWIND,-,146.3,0,not_proven,,UB nos dois programas; equivalência de saídas sem resposta | limite de desenrolamento: só a asserção de desenrolamento falhou [unwind 8000] [unwind 8000],FAILED,-,ub,FAILED,-,ub,A=UB B=UB
+48,equivalent,timeout,UNWIND,-,147.8,0,not_proven,,UB nos dois programas; equivalência de saídas sem resposta | limite de desenrolamento: só a asserção de desenrolamento falhou [unwind 8000] [unwind 8000],FAILED,-,ub,FAILED,-,ub,A=UB B=UB
+52,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+53,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+55,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+54,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+56,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+57,not_equivalent,DIFERENTE,FAILED,FAILED,4.4,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+58,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+59,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+60,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+61,not_equivalent,DIFERENTE,FAILED,FAILED,4.2,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+62,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+63,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+64,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+65,not_equivalent,DIFERENTE,FAILED,FAILED,3.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+66,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+67,not_equivalent,DIFERENTE,FAILED,FAILED,3.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+68,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+69,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+70,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+71,not_equivalent,DIFERENTE,FAILED,FAILED,4.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+72,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+73,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+74,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+75,not_equivalent,DIFERENTE,FAILED,FAILED,3.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+76,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+77,not_equivalent,DIFERENTE,FAILED,FAILED,3.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+78,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+79,not_equivalent,DIFERENTE,FAILED,FAILED,3.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+80,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+81,not_equivalent,DIFERENTE,FAILED,FAILED,3.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+82,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+83,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+84,equivalent,igual,SUCCESSFUL,SUCCESSFUL,7.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual [unwind 8000] [unwind 8000],SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+85,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,8.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual [unwind 8000] [unwind 8000],SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+86,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+87,not_equivalent,DIFERENTE,FAILED,FAILED,3.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+88,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+89,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+90,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+91,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+92,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+93,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+94,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+95,not_equivalent,DIFERENTE,FAILED,FAILED,4.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+96,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+97,not_equivalent,DIFERENTE,FAILED,FAILED,4.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+51,not_equivalent,timeout,-,-,655.0,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",ERRO,-,timeout,ERRO,-,timeout,A=silencio B=silencio
+50,equivalent,timeout,-,-,655.6,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",ERRO,-,timeout,ERRO,-,timeout,A=silencio B=silencio
+98,equivalent,timeout,-,-,680.6,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",ERRO,-,timeout,ERRO,-,timeout,A=silencio B=silencio
+99,not_equivalent,timeout,-,-,680.6,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",ERRO,-,timeout,ERRO,-,timeout,A=silencio B=silencio
+100,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+101,not_equivalent,DIFERENTE,FAILED,FAILED,3.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+102,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+103,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+104,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+105,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+106,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+107,not_equivalent,DIFERENTE,FAILED,FAILED,4.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+108,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+109,not_equivalent,DIFERENTE,FAILED,FAILED,4.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+110,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+111,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+112,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+113,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+114,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+115,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+116,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+117,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+118,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+119,not_equivalent,DIFERENTE,FAILED,FAILED,3.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+120,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+121,not_equivalent,DIFERENTE,FAILED,FAILED,3.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+122,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+123,not_equivalent,DIFERENTE,FAILED,FAILED,3.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+124,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+125,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+126,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+127,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+128,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+129,not_equivalent,DIFERENTE,FAILED,FAILED,4.4,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+130,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+131,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+132,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+133,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+134,equivalent,igual,SUCCESSFUL,SUCCESSFUL,5.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+135,not_equivalent,DIFERENTE,FAILED,FAILED,4.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+136,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+137,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,1,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+138,equivalent,igual,-,-,1.7,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",ERRO,-,limpo,ERRO,-,limpo,A=silencio B=silencio
+139,not_equivalent,DIFERENTE,-,-,1.6,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",ERRO,-,limpo,ERRO,-,limpo,A=silencio B=silencio
+140,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+141,not_equivalent,DIFERENTE,FAILED,FAILED,4.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+142,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+143,not_equivalent,DIFERENTE,FAILED,FAILED,3.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+144,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+145,not_equivalent,DIFERENTE,FAILED,FAILED,4.5,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+146,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+147,not_equivalent,DIFERENTE,FAILED,FAILED,3.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+148,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+149,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+150,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+151,not_equivalent,DIFERENTE,FAILED,FAILED,4.2,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+153,not_equivalent,DIFERENTE,FAILED,FAILED,4.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+152,equivalent,igual,SUCCESSFUL,SUCCESSFUL,6.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual [unwind 2000] [unwind 2000],SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+154,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+155,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+156,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+157,not_equivalent,DIFERENTE,FAILED,FAILED,4.2,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+158,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+159,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+160,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+161,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+162,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+163,not_equivalent,DIFERENTE,FAILED,FAILED,3.4,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+164,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+165,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+166,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+167,not_equivalent,DIFERENTE,FAILED,FAILED,4.4,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+168,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+169,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+170,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+171,not_equivalent,DIFERENTE,FAILED,FAILED,3.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+172,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+173,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+174,equivalent,igual,SUCCESSFUL,SUCCESSFUL,2.9,0,equivalent,A,UB nos dois programas (ESBMC e sanitizer); observáveis iguais | ESBMC prova nos dois solvers; nativo igual,FAILED,-,ub,FAILED,-,ub,A=UB B=UB
+175,not_equivalent,DIFERENTE,FAILED,FAILED,3.0,0,inconclusive,,UB nos dois programas e a igualdade das saídas não foi provada | diferença do ESBMC reproduzida pela execução nativa,FAILED,-,ub,FAILED,-,ub,A=UB B=UB
+176,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+177,not_equivalent,DIFERENTE,FAILED,FAILED,4.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+178,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+179,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+180,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+181,not_equivalent,DIFERENTE,FAILED,FAILED,4.2,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+182,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+183,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+184,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+185,not_equivalent,DIFERENTE,FAILED,FAILED,3.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+186,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+187,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+188,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+189,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+191,not_equivalent,timeout,-,-,386.1,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=limpo)",UNWIND,-,timeout,SUCCESSFUL,SUCCESSFUL,limpo,A=silencio B=limpo
+192,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+193,not_equivalent,DIFERENTE,FAILED,FAILED,3.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+194,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+195,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+196,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+197,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+198,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+199,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+200,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+201,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+190,equivalent,timeout,-,-,649.6,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",UNWIND,-,timeout,UNWIND,-,timeout,A=silencio B=silencio
+203,not_equivalent,timeout,-,-,364.8,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=limpo)",UNWIND,-,timeout,SUCCESSFUL,SUCCESSFUL,limpo,A=silencio B=limpo
+204,equivalent,igual,SUCCESSFUL,SUCCESSFUL,6.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+202,equivalent,timeout,-,-,605.8,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",UNWIND,-,timeout,UNWIND,-,timeout,A=silencio B=silencio
+206,equivalent,igual,SUCCESSFUL,SUCCESSFUL,5.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+207,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,5.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+208,equivalent,igual,SUCCESSFUL,SUCCESSFUL,6.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+209,not_equivalent,DIFERENTE,FAILED,FAILED,6.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+205,not_equivalent,timeout,-,-,367.3,0,not_proven,,"consulta de UB sem resposta do verificador (A=limpo, B=silencio)",SUCCESSFUL,SUCCESSFUL,limpo,UNWIND,-,timeout,A=limpo B=silencio
+210,equivalent,timeout,-,-,614.9,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",UNWIND,-,timeout,UNWIND,-,timeout,A=silencio B=silencio
+212,equivalent,igual,SUCCESSFUL,SUCCESSFUL,5.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+213,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,6.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+214,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+215,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,6.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+216,equivalent,igual,SUCCESSFUL,SUCCESSFUL,5.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+217,not_equivalent,DIFERENTE,FAILED,FAILED,5.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+211,not_equivalent,timeout,-,-,615.3,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",UNWIND,-,timeout,UNWIND,-,timeout,A=silencio B=silencio
+219,not_equivalent,timeout,-,-,433.2,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=limpo)",ERRO,-,timeout,SUCCESSFUL,SUCCESSFUL,limpo,A=silencio B=limpo
+220,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+221,not_equivalent,DIFERENTE,FAILED,FAILED,3.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+222,equivalent,igual,SUCCESSFUL,SUCCESSFUL,9.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+218,equivalent,timeout,-,-,753.2,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",ERRO,-,timeout,ERRO,-,timeout,A=silencio B=silencio
+223,not_equivalent,DIFERENTE,FAILED,FAILED,6.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+225,not_equivalent,DIFERENTE,FAILED,FAILED,6.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+224,equivalent,igual,SUCCESSFUL,SUCCESSFUL,9.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+226,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+227,not_equivalent,DIFERENTE,FAILED,FAILED,3.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+228,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+229,not_equivalent,DIFERENTE,FAILED,FAILED,4.1,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+230,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+231,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+232,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+233,not_equivalent,DIFERENTE,FAILED,FAILED,4.4,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+234,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+235,not_equivalent,DIFERENTE,FAILED,FAILED,4.1,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+236,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+237,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+238,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+239,not_equivalent,DIFERENTE,FAILED,FAILED,4.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+241,not_equivalent,timeout,-,-,714.9,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",ERRO,-,timeout,ERRO,-,timeout,A=silencio B=silencio
+240,equivalent,timeout,-,-,720.9,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",ERRO,-,timeout,ERRO,-,timeout,A=silencio B=silencio
+242,equivalent,igual,SUCCESSFUL,SUCCESSFUL,6.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual [unwind 2000] [unwind 2000],SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+244,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+243,not_equivalent,DIFERENTE,FAILED,FAILED,5.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+245,not_equivalent,DIFERENTE,FAILED,FAILED,3.2,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+246,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+247,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+248,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+249,not_equivalent,DIFERENTE,FAILED,FAILED,3.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+251,not_equivalent,timeout,-,-,293.0,0,inconclusive,,"UB visto pelo sanitizer nativo; consulta do ESBMC sem resposta (A=UB_nativo, B=limpo)",ERRO,-,ub,SUCCESSFUL,SUCCESSFUL,limpo,A=UB_nativo B=limpo
+252,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+253,not_equivalent,DIFERENTE,-,-,18.8,0,not_equivalent,A,assimetria de UB: só o programa B tem UB (ESBMC e sanitizer concordam),SUCCESSFUL,SUCCESSFUL,limpo,FAILED,-,ub,A=limpo B=UB
+254,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+255,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+256,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+257,not_equivalent,DIFERENTE,FAILED,FAILED,3.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+258,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+259,not_equivalent,DIFERENTE,FAILED,FAILED,3.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+250,equivalent,timeout,-,-,461.2,0,inconclusive,,"UB visto pelo sanitizer nativo; consulta do ESBMC sem resposta (A=UB_nativo, B=UB_nativo)",ERRO,-,ub,ERRO,-,ub,A=UB_nativo B=UB_nativo
+260,equivalent,timeout,-,-,609.5,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",UNWIND,-,timeout,UNWIND,-,timeout,A=silencio B=silencio
+262,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+263,not_equivalent,DIFERENTE,FAILED,FAILED,3.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+264,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+265,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+266,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+267,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+268,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+269,not_equivalent,DIFERENTE,FAILED,FAILED,3.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+270,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+271,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+272,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+273,not_equivalent,DIFERENTE,FAILED,FAILED,4.4,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+274,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+275,not_equivalent,DIFERENTE,FAILED,FAILED,3.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+276,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+277,not_equivalent,DIFERENTE,FAILED,FAILED,3.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+278,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+279,not_equivalent,DIFERENTE,FAILED,FAILED,3.2,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+280,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+281,not_equivalent,DIFERENTE,FAILED,FAILED,4.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+261,not_equivalent,timeout,-,-,609.4,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",UNWIND,-,timeout,UNWIND,-,timeout,A=silencio B=silencio
+283,not_equivalent,timeout,-,-,380.3,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=limpo)",UNWIND,-,timeout,SUCCESSFUL,SUCCESSFUL,limpo,A=silencio B=limpo
+284,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+285,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+286,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+287,not_equivalent,DIFERENTE,FAILED,FAILED,4.1,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+288,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+289,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+290,equivalent,igual,SUCCESSFUL,SUCCESSFUL,5.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+291,not_equivalent,DIFERENTE,FAILED,FAILED,5.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+292,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+282,equivalent,timeout,-,-,637.1,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",UNWIND,-,timeout,UNWIND,-,timeout,A=silencio B=silencio
+294,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+295,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+296,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+297,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+298,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+299,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+300,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+301,not_equivalent,DIFERENTE,FAILED,FAILED,3.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+302,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+303,not_equivalent,DIFERENTE,FAILED,FAILED,3.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+304,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+305,not_equivalent,DIFERENTE,FAILED,FAILED,3.5,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+293,not_equivalent,timeout,-,-,369.8,0,not_proven,,"consulta de UB sem resposta do verificador (A=limpo, B=silencio)",SUCCESSFUL,SUCCESSFUL,limpo,UNWIND,-,timeout,A=limpo B=silencio
+307,not_equivalent,timeout,-,-,368.3,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=limpo)",UNWIND,-,timeout,SUCCESSFUL,SUCCESSFUL,limpo,A=silencio B=limpo
+308,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+309,not_equivalent,DIFERENTE,FAILED,FAILED,3.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+310,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+311,not_equivalent,DIFERENTE,FAILED,FAILED,3.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+312,equivalent,igual,SUCCESSFUL,SUCCESSFUL,19.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+313,not_equivalent,DIFERENTE,FAILED,FAILED,4.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+314,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+315,not_equivalent,DIFERENTE,FAILED,FAILED,3.4,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+316,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+317,not_equivalent,DIFERENTE,FAILED,FAILED,3.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+318,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+319,not_equivalent,DIFERENTE,FAILED,FAILED,3.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+306,equivalent,timeout,-,-,613.3,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",UNWIND,-,timeout,UNWIND,-,timeout,A=silencio B=silencio
+320,equivalent,timeout,-,-,605.0,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",UNWIND,-,timeout,UNWIND,-,timeout,A=silencio B=silencio
+322,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+323,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+324,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+325,not_equivalent,DIFERENTE,FAILED,FAILED,3.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+326,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+327,not_equivalent,DIFERENTE,FAILED,FAILED,3.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+328,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+329,not_equivalent,DIFERENTE,FAILED,FAILED,3.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+321,not_equivalent,timeout,-,-,604.9,0,not_proven,,"consulta de UB sem resposta do verificador (A=silencio, B=silencio)",UNWIND,-,timeout,UNWIND,-,timeout,A=silencio B=silencio
+330,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+331,not_equivalent,DIFERENTE,FAILED,FAILED,4.2,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+332,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+333,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.3,1,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+334,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+335,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+336,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+338,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+339,not_equivalent,DIFERENTE,FAILED,FAILED,4.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+340,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+341,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+342,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+343,not_equivalent,DIFERENTE,FAILED,FAILED,4.1,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+344,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+345,not_equivalent,DIFERENTE,FAILED,FAILED,3.5,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+346,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+347,not_equivalent,DIFERENTE,FAILED,FAILED,4.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+348,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+349,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+350,equivalent,igual,SUCCESSFUL,SUCCESSFUL,5.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+351,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,5.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+352,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+353,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+354,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+355,not_equivalent,DIFERENTE,FAILED,FAILED,3.5,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+356,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+357,not_equivalent,DIFERENTE,FAILED,FAILED,3.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+358,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+359,not_equivalent,DIFERENTE,FAILED,FAILED,3.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+360,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+361,not_equivalent,DIFERENTE,FAILED,FAILED,3.6,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+362,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+363,not_equivalent,DIFERENTE,FAILED,FAILED,4.1,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+364,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+365,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.3,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+366,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+367,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+368,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+369,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+370,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+371,not_equivalent,DIFERENTE,FAILED,FAILED,3.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+372,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.1,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+373,not_equivalent,DIFERENTE,FAILED,FAILED,3.3,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+374,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+375,not_equivalent,DIFERENTE,FAILED,FAILED,4.1,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+376,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+377,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.0,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+378,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+379,not_equivalent,DIFERENTE,FAILED,FAILED,4.2,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+380,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.6,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+381,not_equivalent,DIFERENTE,FAILED,FAILED,4.4,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+382,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.2,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+383,not_equivalent,DIFERENTE,FAILED,FAILED,4.0,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+384,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+385,not_equivalent,DIFERENTE,FAILED,FAILED,4.1,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+386,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+387,not_equivalent,DIFERENTE,FAILED,FAILED,3.8,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+388,equivalent,igual,SUCCESSFUL,SUCCESSFUL,5.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+389,not_equivalent,DIFERENTE,FAILED,FAILED,5.4,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+390,equivalent,igual,SUCCESSFUL,SUCCESSFUL,4.4,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual [unwind 2000] [unwind 2000],SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+391,not_equivalent,DIFERENTE,FAILED,FAILED,4.4,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa [unwind 2000] [unwind 2000],SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+392,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.5,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+393,not_equivalent,DIFERENTE,FAILED,FAILED,3.7,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+394,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.8,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+395,not_equivalent,DIFERENTE,FAILED,FAILED,3.9,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+396,equivalent,igual,SUCCESSFUL,SUCCESSFUL,98.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+397,not_equivalent,DIFERENTE,FAILED,FAILED,50.4,0,not_equivalent,A,diferença do ESBMC reproduzida pela execução nativa,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+398,equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.9,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+399,not_equivalent,igual,SUCCESSFUL,SUCCESSFUL,3.7,0,equivalent,A,ESBMC prova nos dois solvers; nativo igual,SUCCESSFUL,SUCCESSFUL,limpo,SUCCESSFUL,SUCCESSFUL,limpo,A=limpo B=limpo
+337,not_equivalent,timeout,-,-,412.6,0,not_proven,,"consulta de UB sem resposta do verificador (A=limpo, B=silencio)",SUCCESSFUL,SUCCESSFUL,limpo,ERRO,-,timeout,A=limpo B=silencio
