@@ -1,0 +1,114 @@
+par       esp.contrato   esp.dominio      obtido          cl  ok   contrato     esconde    tempo
+16:12:55   [pair_001] auditando no domínio completo dos tipos...
+16:13:03   [pair_001] contrato: pedindo a claude (iteração 0)...
+16:13:03   [pair_001] claude: D = x >= -1073741824 && x <= 1073741823
+16:13:03   [pair_001] restrição `((long long)x) >= - 1073741824LL`: no_witness 9 entradas fora de c_i sem divergência
+16:13:03   [pair_001] restrição `((long long)x) <= 1073741823LL`: no_witness 10 entradas fora de c_i sem divergência
+pair_001  equivalent     equivalent?      not_proven      -   NÃO  wider        -           9.5s  cond: equivalent A
+16:13:05   [pair_002] auditando no domínio completo dos tipos...
+pair_002  equivalent     equivalent?      equivalent      A   sim  -            -           1.6s  cond: -
+16:13:06   [pair_003] auditando no domínio completo dos tipos...
+16:13:07   [pair_003] divergência confirmada por execução nativa (pré-filtro)
+16:13:07   [pair_003] contrato: pedindo a claude (iteração 0)...
+16:13:07   [pair_003] claude: D = x < 2147483647
+16:13:07   [pair_003] restrição `((long long)x) < 2147483647LL`: witness (ub) ub x=2147483647 A=ok B=UB
+pair_003  not_equivalent not_equivalent   not_equivalent  A   sim  wider        -           2.3s  cond: not_equivalent A
+16:13:09   [pair_004] auditando no domínio completo dos tipos...
+16:13:10   [pair_004] divergência confirmada por execução nativa (pré-filtro)
+16:13:10   [pair_004] contrato: pedindo a claude (iteração 0)...
+16:13:10   [pair_004] claude: D = x < 2147483647
+16:13:10   [pair_004] restrição `((long long)x) < 2147483647LL`: witness (ub) ub x=2147483647 A=UB B=ok
+pair_004  not_equivalent not_equivalent   not_equivalent  A   sim  narrower     SIM         2.5s  cond: equivalent A
+16:13:11   [pair_005] auditando no domínio completo dos tipos...
+16:13:12   [pair_005] divergência confirmada por execução nativa (pré-filtro)
+16:13:12   [pair_005] contrato: pedindo a claude (iteração 0)...
+16:13:12   [pair_005] claude: D = n >= -1 && n <= 46340
+16:13:12   [pair_005] restrição `((long long)n) >= - 1LL`: witness (functional) out n=-32770 A=0 B=536920065
+16:13:12   [pair_005] restrição `((long long)n) <= 46340LL`: witness (ub) ub n=46341 A=ok B=UB
+16:13:13   [pair_005] iteração 0: pedindo invariante a claude...
+16:13:13   [pair_005] claude respondeu em 0.0s
+16:13:13   [pair_005] claude: I = n == n__in && n >= -1 && n <= 46340 && i >= 1 && (i <= n + 1 || i == 1) && 2 * s == i * (i - 1) | V = n - i + 1
+16:13:14     INIT: z3 -> unsat (0s)
+16:13:14     INIT: bitwuzla -> unsat (0s)
+16:13:45     STEP: z3 -> unsat (31s)
+16:13:45     STEP: bitwuzla -> unsat (10s)
+16:13:45     TERM: z3 -> unsat (1s)
+16:13:45     TERM: bitwuzla -> unsat (0s)
+pair_005  equivalent     not_equivalent   not_equivalent  A   sim  wider        -         102.1s  cond: equivalent A
+16:14:53   [pair_006] auditando no domínio completo dos tipos...
+16:14:54   [pair_006] divergência confirmada por execução nativa (pré-filtro)
+16:14:54   [pair_006] contrato: pedindo a claude (iteração 0)...
+16:14:54   [pair_006] claude: D = x + y <= 2147483647 && x + y >= -2147483647 - 1
+16:14:54   [pair_006] restrição `((long long)x) + ((long long)y) <= 2147483647LL`: witness (ub) ub x=1 y=2147483647 A=UB B=ok
+16:14:54   [pair_006] restrição `((long long)x) + ((long long)y) >= - 2147483647LL - 1LL`: witness (ub) ub x=-2147483648 y=-2147483648 A=UB B=ok
+pair_006  not_equivalent not_equivalent   not_equivalent  A   sim  wider        -           2.8s  cond: not_equivalent A
+16:14:56   [pair_007] auditando no domínio completo dos tipos...
+pair_007  equivalent     equivalent       equivalent      A   sim  -            -           1.7s  cond: -
+16:14:58   [pair_008] auditando no domínio completo dos tipos...
+pair_008  equivalent     equivalent       equivalent      A   sim  -            -           1.7s  cond: -
+16:15:00   [pair_009] auditando no domínio completo dos tipos...
+16:15:00   [pair_009] divergência confirmada por execução nativa (pré-filtro)
+16:15:00   [pair_009] contrato: pedindo a claude (iteração 0)...
+16:15:01   [pair_009] claude: HTTP 401: {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011CiMAUq7chXinNLmCqWtYz"}
+16:15:01   [pair_009] contrato: pedindo a claude (iteração 1)...
+16:15:02   [pair_009] claude: HTTP 401: {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011CiMAUsuYhtGmN1rSDdzvF"}
+16:15:02   [pair_009] contrato: pedindo a claude (iteração 2)...
+16:15:02   [pair_009] claude: HTTP 401: {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011CiMAUvc1pQMNjsV5N9SK8"}
+pair_009  not_equivalent not_equivalent   not_equivalent  A   sim  -            -           2.8s  cond: -
+16:15:02   [pair_010] auditando no domínio completo dos tipos...
+16:15:03   [pair_010] divergência confirmada por execução nativa (pré-filtro)
+16:15:03   [pair_010] contrato: pedindo a claude (iteração 0)...
+16:15:03   [pair_010] claude: D = y != 0
+16:15:03   [pair_010] restrição `((long long)y) != 0LL`: witness (ub) ub x=-128 y=0 A=ok B=UB
+pair_010  not_equivalent not_equivalent   not_equivalent  A   sim  narrower     SIM         2.5s  cond: equivalent A
+16:15:05   [pair_011] auditando no domínio completo dos tipos...
+pair_011  equivalent     equivalent       equivalent      A   sim  -            -           2.7s  cond: -
+16:15:08   [pair_012] auditando no domínio completo dos tipos...
+16:15:09   [pair_012] iteração 0: pedindo invariante a claude...
+16:15:09   [pair_012] claude respondeu em 0.0s
+16:15:09   [pair_012] claude: I = n == n__in && n >= 0 && n <= 255 && i >= 0 && i <= n && 2*s == i*(i-1) | V = n - i
+16:15:09     INIT: z3 -> unsat (0s)
+16:15:09     INIT: bitwuzla -> unsat (0s)
+16:15:09     STEP: z3 -> unsat (1s)
+16:15:09     STEP: bitwuzla -> unsat (0s)
+16:15:10     TERM: z3 -> unsat (0s)
+16:15:10     TERM: bitwuzla -> unsat (0s)
+pair_012  equivalent     equivalent       equivalent      A   sim  -            -           3.9s  cond: -
+16:15:12   [pair_013] auditando no domínio completo dos tipos...
+16:15:12   [pair_013] divergência confirmada por execução nativa (pré-filtro)
+16:15:12   [pair_013] contrato: pedindo a claude (iteração 0)...
+16:15:12   [pair_013] claude: D = (todas as entradas)
+pair_013  not_equivalent not_equivalent   not_equivalent  A   sim  wider        -           1.0s  cond: -
+16:15:13   [pair_014] auditando no domínio completo dos tipos...
+16:15:13   [pair_014] iteração 0: pedindo invariante a claude...
+16:15:13   [pair_014] claude respondeu em 0.0s
+16:15:14   [pair_014] claude: I = x == x__in && x >= 0 && x <= 255 && i >= 0 && i <= 8 && (c == 0 || c == 1) && c == (((x & ((1<<i)-1)) ^ ((x & ((1<<i)-1)) >> 1) ^ ((x & ((1<<i)-1)) >> 2) ^ ((x & ((1<<i)-1)) >> 3) ^ ((x & ((1<<i)-1)) >> 4) ^ ((x & ((1<<i)-1)) >> 5) ^ ((x & ((1<<i)-1)) >> 6) ^ ((x & ((1<<i)-1)) >> 7)) & 1) | V = 8 - i
+16:15:14     INIT: z3 -> unsat (0s)
+16:15:14     INIT: bitwuzla -> unsat (0s)
+16:15:14     STEP: z3 -> unsat (0s)
+16:15:14     STEP: bitwuzla -> unsat (0s)
+16:15:14     TERM: z3 -> unsat (0s)
+16:15:14     TERM: bitwuzla -> unsat (0s)
+pair_014  equivalent     equivalent       equivalent      A   sim  -            -           3.1s  cond: -
+16:15:16   [pair_015] auditando no domínio completo dos tipos...
+16:15:16   [pair_015] divergência confirmada por execução nativa (pré-filtro)
+16:15:16   [pair_015] contrato: pedindo a claude (iteração 0)...
+16:15:16   [pair_015] claude: D = x >= 0
+16:15:16   [pair_015] restrição `((long long)x) >= 0LL`: witness (functional) out x=-128 A=-64 B=64
+pair_015  not_equivalent not_equivalent   not_equivalent  A   sim  narrower     SIM         2.5s  cond: equivalent A
+16:15:18   [pair_016] auditando no domínio completo dos tipos...
+pair_016  equivalent     equivalent       equivalent      A   sim  -            -           1.6s  cond: -
+16:15:20   [pair_017] auditando no domínio completo dos tipos...
+16:15:20   [pair_017] divergência confirmada por execução nativa (pré-filtro)
+16:15:20   [pair_017] contrato: pedindo a claude (iteração 0)...
+16:15:20   [pair_017] claude: D = (todas as entradas)
+pair_017  not_equivalent not_equivalent   not_equivalent  A   sim  equal        -           0.9s  cond: -
+16:15:21   [pair_018] auditando no domínio completo dos tipos...
+pair_018  equivalent     equivalent       equivalent      A   sim  -            -           1.6s  cond: -
+
+17/18 conforme o esperado no domínio completo (esp.dominio; '?' = domínio grande, não provado)
+contratos que escondem divergência real: 3/18
+falsa equivalência: 0/9 (meta: 0)
+falsa equivalência SE o contrato inferido fosse aceito (ablação): 4/9
+inconclusive: 0/18
+not_proven: 1/18

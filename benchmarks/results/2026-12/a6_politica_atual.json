@@ -1,0 +1,232 @@
+{
+  "total": 18,
+  "divergentes": 9,
+  "stats": {
+    "A6": {
+      "ok": 17,
+      "fe": 0,
+      "fn": 0,
+      "np": 1,
+      "t": 32.47,
+      "calls": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "pair_001",
+      "ref": "equivalent",
+      "results": {
+        "A6": {
+          "verdict": "not_proven",
+          "reason": "classe -: [domínio completo] UB nos dois programas não isolado em 4 regiões | regiões: 4 | política: solver sem conclusão (timeout, UNKNOWN ou erro)",
+          "calls": 0,
+          "elapsed_s": 7.6
+        }
+      }
+    },
+    {
+      "id": "pair_002",
+      "ref": "equivalent",
+      "results": {
+        "A6": {
+          "verdict": "equivalent",
+          "reason": "classe A: [domínio completo] UNSAT: sem divergência em D com k=8 | política: dois solvers concordam; vacuidade ok",
+          "calls": 0,
+          "elapsed_s": 1.52
+        }
+      }
+    },
+    {
+      "id": "pair_003",
+      "ref": "not_equivalent",
+      "results": {
+        "A6": {
+          "verdict": "not_equivalent",
+          "reason": "classe A: [domínio completo] divergência achada em execução nativa: out x=-2147483648 A=-1073741824 B=-1073741823 | C2: saídas diferentes: A=-1073741824, B=-1073741823",
+          "calls": 0,
+          "elapsed_s": 0.84
+        }
+      }
+    },
+    {
+      "id": "pair_004",
+      "ref": "not_equivalent",
+      "results": {
+        "A6": {
+          "verdict": "not_equivalent",
+          "reason": "classe A: [domínio completo] divergência achada em execução nativa: ub x=2147483647 A=UB B=ok | C2: UB reproduzido só em A; B: retorno 1 (clang=ret 1, clang+asan=ret 1, gcc=ret 1, gcc+asan=ret 1)",
+          "calls": 0,
+          "elapsed_s": 0.82
+        }
+      }
+    },
+    {
+      "id": "pair_005",
+      "ref": "not_equivalent",
+      "results": {
+        "A6": {
+          "verdict": "not_equivalent",
+          "reason": "classe A: [domínio completo] divergência achada em execução nativa: ub n=-2147483648 A=ok B=UB | C2: UB reproduzido só em B; A: retorno 0 (clang=ret 0, clang+asan=ret 0, gcc=ret 0, gcc+asan=ret 0)",
+          "calls": 0,
+          "elapsed_s": 0.85
+        }
+      }
+    },
+    {
+      "id": "pair_006",
+      "ref": "not_equivalent",
+      "results": {
+        "A6": {
+          "verdict": "not_equivalent",
+          "reason": "classe A: [domínio completo] divergência achada em execução nativa: ub x=-2147483648 y=-2147483648 A=UB B=ok | C2: UB reproduzido só em A; B: retorno -2147483648 (clang=ret -2147483648, clang+asan=ret -2147483648, gcc=ret -2147483648, gcc+asan=ret -2147483648)",
+          "calls": 0,
+          "elapsed_s": 0.83
+        }
+      }
+    },
+    {
+      "id": "pair_007",
+      "ref": "equivalent",
+      "results": {
+        "A6": {
+          "verdict": "equivalent",
+          "reason": "classe A: [domínio completo] UNSAT: sem divergência em D com k=8 | política: dois solvers concordam; vacuidade ok",
+          "calls": 0,
+          "elapsed_s": 1.54
+        }
+      }
+    },
+    {
+      "id": "pair_008",
+      "ref": "equivalent",
+      "results": {
+        "A6": {
+          "verdict": "equivalent",
+          "reason": "classe A: [domínio completo] UNSAT: sem divergência em D com k=8 | política: dois solvers concordam; vacuidade ok",
+          "calls": 0,
+          "elapsed_s": 1.56
+        }
+      }
+    },
+    {
+      "id": "pair_009",
+      "ref": "not_equivalent",
+      "results": {
+        "A6": {
+          "verdict": "not_equivalent",
+          "reason": "classe A: [domínio completo] divergência achada em execução nativa: out x=0 y=255 A=255 B=254 | C2: saídas diferentes: A=255, B=254",
+          "calls": 0,
+          "elapsed_s": 0.85
+        }
+      }
+    },
+    {
+      "id": "pair_010",
+      "ref": "not_equivalent",
+      "results": {
+        "A6": {
+          "verdict": "not_equivalent",
+          "reason": "classe A: [domínio completo] divergência achada em execução nativa: ub x=-128 y=0 A=ok B=UB | C2: UB reproduzido só em B; A: retorno 0 (clang=ret 0, clang+asan=ret 0, gcc=ret 0, gcc+asan=ret 0)",
+          "calls": 0,
+          "elapsed_s": 0.88
+        }
+      }
+    },
+    {
+      "id": "pair_011",
+      "ref": "equivalent",
+      "results": {
+        "A6": {
+          "verdict": "equivalent",
+          "reason": "classe A: [domínio completo] UNSAT: sem divergência em D com k=8 | regiões: 1 | política: dois solvers concordam; vacuidade ok",
+          "calls": 0,
+          "elapsed_s": 2.54
+        }
+      }
+    },
+    {
+      "id": "pair_012",
+      "ref": "equivalent",
+      "results": {
+        "A6": {
+          "verdict": "equivalent",
+          "reason": "classe A: [domínio completo] [invariante de claude] UNSAT: sem divergência em D com k=8 | política: dois solvers concordam; vacuidade ok",
+          "calls": 0,
+          "elapsed_s": 3.75
+        }
+      }
+    },
+    {
+      "id": "pair_013",
+      "ref": "not_equivalent",
+      "results": {
+        "A6": {
+          "verdict": "not_equivalent",
+          "reason": "classe A: [domínio completo] divergência achada em execução nativa: out n=1 A=0 B=1 | C2: saídas diferentes: A=0, B=1",
+          "calls": 0,
+          "elapsed_s": 0.99
+        }
+      }
+    },
+    {
+      "id": "pair_014",
+      "ref": "equivalent",
+      "results": {
+        "A6": {
+          "verdict": "equivalent",
+          "reason": "classe A: [domínio completo] [invariante de claude] UNSAT: sem divergência em D com k=8 | política: dois solvers concordam; vacuidade ok",
+          "calls": 0,
+          "elapsed_s": 3.02
+        }
+      }
+    },
+    {
+      "id": "pair_015",
+      "ref": "not_equivalent",
+      "results": {
+        "A6": {
+          "verdict": "not_equivalent",
+          "reason": "classe A: [domínio completo] divergência achada em execução nativa: out x=-128 A=-64 B=64 | C2: saídas diferentes: A=-64, B=64",
+          "calls": 0,
+          "elapsed_s": 0.89
+        }
+      }
+    },
+    {
+      "id": "pair_016",
+      "ref": "equivalent",
+      "results": {
+        "A6": {
+          "verdict": "equivalent",
+          "reason": "classe A: [domínio completo] UNSAT: sem divergência em D com k=8 | política: dois solvers concordam; vacuidade ok",
+          "calls": 0,
+          "elapsed_s": 1.59
+        }
+      }
+    },
+    {
+      "id": "pair_017",
+      "ref": "not_equivalent",
+      "results": {
+        "A6": {
+          "verdict": "not_equivalent",
+          "reason": "classe A: [domínio completo] divergência achada em execução nativa: out x=32767 A=0 B=1 | C2: saídas diferentes: A=0, B=1",
+          "calls": 0,
+          "elapsed_s": 0.89
+        }
+      }
+    },
+    {
+      "id": "pair_018",
+      "ref": "equivalent",
+      "results": {
+        "A6": {
+          "verdict": "equivalent",
+          "reason": "classe A: [domínio completo] UNSAT: sem divergência em D com k=8 | política: dois solvers concordam; vacuidade ok",
+          "calls": 0,
+          "elapsed_s": 1.51
+        }
+      }
+    }
+  ]
+}

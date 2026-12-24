@@ -138,7 +138,7 @@ Caso utilize este projeto em trabalhos acadêmicos, cite:
 ```bibtex
 @misc{teixeira2026mafec,
   title  = {Verificação Formal da Equivalência Computacional entre Programas C
-            Utilizando Sistemas Multiagentes Baseados em Grandes Modelos de Linguagem},
+            Assistida por Grandes Modelos de Linguagem como Proponentes Não Confiáveis},
   author = {Teixeira, Wesley Vitorino},
   school = {PPGEE -- Universidade Federal do Amazonas},
   year   = {2026},

@@ -1,0 +1,72 @@
+par       ref              A6      
+16:07:56   [pair_001] auditando no domínio completo dos tipos...
+pair_001  equivalent       NP*     
+16:08:04   [pair_002] auditando no domínio completo dos tipos...
+pair_002  equivalent       EQ      
+16:08:05   [pair_003] auditando no domínio completo dos tipos...
+16:08:06   [pair_003] divergência confirmada por execução nativa (pré-filtro)
+pair_003  not_equivalent   NE      
+16:08:06   [pair_004] auditando no domínio completo dos tipos...
+16:08:07   [pair_004] divergência confirmada por execução nativa (pré-filtro)
+pair_004  not_equivalent   NE      
+16:08:07   [pair_005] auditando no domínio completo dos tipos...
+16:08:08   [pair_005] divergência confirmada por execução nativa (pré-filtro)
+pair_005  not_equivalent   NE      
+16:08:08   [pair_006] auditando no domínio completo dos tipos...
+16:08:09   [pair_006] divergência confirmada por execução nativa (pré-filtro)
+pair_006  not_equivalent   NE      
+16:08:09   [pair_007] auditando no domínio completo dos tipos...
+pair_007  equivalent       EQ      
+16:08:10   [pair_008] auditando no domínio completo dos tipos...
+pair_008  equivalent       EQ      
+16:08:12   [pair_009] auditando no domínio completo dos tipos...
+16:08:13   [pair_009] divergência confirmada por execução nativa (pré-filtro)
+pair_009  not_equivalent   NE      
+16:08:13   [pair_010] auditando no domínio completo dos tipos...
+16:08:13   [pair_010] divergência confirmada por execução nativa (pré-filtro)
+pair_010  not_equivalent   NE      
+16:08:14   [pair_011] auditando no domínio completo dos tipos...
+pair_011  equivalent       EQ      
+16:08:16   [pair_012] auditando no domínio completo dos tipos...
+16:08:17   [pair_012] iteração 0: pedindo invariante a claude...
+16:08:17   [pair_012] claude respondeu em 0.0s
+16:08:17   [pair_012] claude: I = n == n__in && n >= 0 && n <= 255 && i >= 0 && i <= n && 2*s == i*(i-1) | V = n - i
+16:08:17     INIT: z3 -> unsat (0s)
+16:08:17     INIT: bitwuzla -> unsat (0s)
+16:08:18     STEP: z3 -> unsat (1s)
+16:08:18     STEP: bitwuzla -> unsat (0s)
+16:08:18     TERM: z3 -> unsat (0s)
+16:08:18     TERM: bitwuzla -> unsat (0s)
+pair_012  equivalent       EQ      
+16:08:20   [pair_013] auditando no domínio completo dos tipos...
+16:08:21   [pair_013] divergência confirmada por execução nativa (pré-filtro)
+pair_013  not_equivalent   NE      
+16:08:21   [pair_014] auditando no domínio completo dos tipos...
+16:08:22   [pair_014] iteração 0: pedindo invariante a claude...
+16:08:22   [pair_014] claude respondeu em 0.0s
+16:08:22   [pair_014] claude: I = x == x__in && x >= 0 && x <= 255 && i >= 0 && i <= 8 && (c == 0 || c == 1) && c == (((x & ((1<<i)-1)) ^ ((x & ((1<<i)-1)) >> 1) ^ ((x & ((1<<i)-1)) >> 2) ^ ((x & ((1<<i)-1)) >> 3) ^ ((x & ((1<<i)-1)) >> 4) ^ ((x & ((1<<i)-1)) >> 5) ^ ((x & ((1<<i)-1)) >> 6) ^ ((x & ((1<<i)-1)) >> 7)) & 1) | V = 8 - i
+16:08:22     INIT: z3 -> unsat (0s)
+16:08:22     INIT: bitwuzla -> unsat (0s)
+16:08:22     STEP: z3 -> unsat (0s)
+16:08:22     STEP: bitwuzla -> unsat (0s)
+16:08:23     TERM: z3 -> unsat (0s)
+16:08:23     TERM: bitwuzla -> unsat (0s)
+pair_014  equivalent       EQ      
+16:08:24   [pair_015] auditando no domínio completo dos tipos...
+16:08:25   [pair_015] divergência confirmada por execução nativa (pré-filtro)
+pair_015  not_equivalent   NE      
+16:08:25   [pair_016] auditando no domínio completo dos tipos...
+pair_016  equivalent       EQ      
+16:08:27   [pair_017] auditando no domínio completo dos tipos...
+16:08:27   [pair_017] divergência confirmada por execução nativa (pré-filtro)
+pair_017  not_equivalent   NE      
+16:08:28   [pair_018] auditando no domínio completo dos tipos...
+pair_018  equivalent       EQ      
+
+(* = diferente do rótulo; EQ equivalent, NE not_equivalent, INC inconclusive, NP not_proven)
+baseline acertos   falsa equiv.  falso neg.  not_proven  chamadas     tempo
+A6       17/18      0/9           0           1           0            32.5s
+
+motivos dos not_proven (por baseline):
+  A6 x1: classe -: [domínio completo] UB nos dois programas não isolado em 4 regiões | regiões: 4 | política: solver sem conclusão (timeout, UNKNOWN ou erro)
+resultado gravado em var/baselines/a6_politica_atual.json
