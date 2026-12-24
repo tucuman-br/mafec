@@ -126,7 +126,7 @@ Detalhes, comandos e a lista de limitações estão em [`docs/REPRODUCIBILITY.md
 - Pares 138 e 139: a consulta de UB aborta no ESBMC 8.6.0 e o veredito fica `not_proven`;
 - Par 281: UB no programa B não apontado pelo estágio de UB do MAFEC (pendente, possível correção futura);
 - 41 pares com rótulo `not_equivalent` e observáveis iguais na execução nativa: os resultados são reportados com e sem eles;
-- A contribuição das LLMs medida é, na prática, a do Claude (Gemini com cota esgotada e OpenAI sem crédito);
+- A contribuição das LLMs medida é, na prática, a do Claude (Gemini e OpenAI com cota esgotada);
 - A evidência cobre uma categoria (DCE) de um *benchmark*; as demais categorias e programas escritos por humanos não foram avaliados.
 
 ---
@@ -176,7 +176,7 @@ Contribuições são bem-vindas: relatos de problemas (*Issues*), correções, m
 
 ## Agradecimentos
 
-Este projeto foi desenvolvido no âmbito do **Programa de Pós-Graduação em Engenharia Elétrica (PPGEE)** da **Universidade Federal do Amazonas (UFAM)**, como parte da pesquisa em verificação formal de programas C com apoio de LLMs.
+Este projeto foi desenvolvido no âmbito do **Programa de Pós-Graduação em Engenharia Elétrica (PPGEE)** da **Universidade Federal do Amazonas (UFAM)**, como parte da pesquisa em Aplicações de Controle Automático, Inteligência Computacional e Segurança Cibernética em especial na verificação formal de programas C com apoio de LLMs.
 
 ## Contato
 
