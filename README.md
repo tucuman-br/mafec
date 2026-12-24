@@ -60,9 +60,43 @@ Configuração das chaves: copie `.env.example` para `.env` e preencha. **O `.en
 
 ---
 
-Este projeto é distribuído sob a licença **MIT**.
+## Instalação
 
-Consulte o arquivo **LICENSE** para mais informações.
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e .
+pip install -e ".[llm]"
+pip install -e ".[dev]"
+```
+
+O núcleo instala `z3-solver`, `pydantic`, `typer` e `libclang`; a extra `llm` instala o provedor Gemini (`google-genai`) e a extra `dev`, o `pytest`. Depois da instalação, o comando `mafec` fica disponível no ambiente virtual.
+
+---
+
+## Uso
+
+A interface de linha de comando é o `mafec`; `mafec --help` lista os comandos e `mafec COMANDO --help` descreve as opções de cada um. Principais comandos:
+
+| Comando | Função |
+|---|---|
+| `preflight` | confere se o ESBMC aceita as flags e se o *replay* (compiladores e UBSan) funciona |
+| `check` | verifica um par de programas (ESBMC sobre o *miter* e reprodução C2), ou o auditor completo com `--audit` |
+| `c1` | verificação estrutural (AST e pré-processador) dos dois programas, sem *solver* |
+| `run` | auditor no domínio completo, com relatório condicional do contrato inferido |
+| `loopcheck` | auditor com prova de laço por invariante (a LLM ou a mineração propõe; o ESBMC decide) |
+| `bench`, `bench-loops` | rodam o *benchmark* de pares e de pares que exigem invariante de laço |
+| `truth-all`, `verify-labels`, `mutate`, `label-mutants` | verdade-terreno por enumeração e geração de mutantes |
+| `llm-check` | chamada mínima a cada provedor configurado (confere chave, modelo e rede) |
+
+O modo de programa inteiro e a avaliação no EquiBench usam os scripts `scripts/equibench_*.py`, descritos em [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+
+---
+
+## Testes
+
+```bash
+pytest
+```
 
 ---
 
@@ -122,7 +156,9 @@ O DOI desta versão ainda não foi registrado.
 
 ## Licença
 
-Este projeto é distribuído sob os termos da licença descrita no arquivo **LICENSE** deste repositório.
+Este projeto é distribuído sob a licença **MIT**.
+
+Consulte o arquivo **LICENSE** para mais informações.
 
 ---
 
