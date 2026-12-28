@@ -1,0 +1,19 @@
+RESUMO DA REVALIDACAO DAS phi (tentativas do Claude; 44 harness STEP)
+
+STEP por ferramenta (esperado = veredito do ESBMC)
+ferramenta   concorda contradiz  sem decisao  nao rodou
+cbmc               44         0            0          0
+seahorn            29         3           12          0
+cpachecker          6         0           10         28
+uautomizer         11         0            5         28
+klee               44         0            0          0
+
+Contradicoes com o ESBMC no STEP: [('seahorn', '241B_claude_t1', 'POS', 'TRUE', 'FALSE'), ('seahorn', '98A_claude_t1', 'POS', 'TRUE', 'FALSE'), ('seahorn', '99A_claude_t1', 'POS', 'TRUE', 'FALSE')]
+
+SeaHorn: todas as obrigacoes (papel, obrigacao -> resultados)
+  POS init {'FALSE': 5, 'TIMEOUT': 3, 'TRUE': 15, 'VAZIO': 12}
+  POS step {'FALSE': 3, 'TIMEOUT': 7, 'TRUE': 25}
+  NEG init {'FALSE': 1, 'TRUE': 8}
+  NEG step {'FALSE': 4, 'TIMEOUT': 5}
+
+INIT por execucao nativa (TRUE = a asserção da phi valeu no estado inicial): {'TRUE': 44}

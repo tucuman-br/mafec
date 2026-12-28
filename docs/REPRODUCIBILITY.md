@@ -106,6 +106,38 @@ python3 valida_phi.py --alvos 203A,205B,219A,283A,293B,307A,337B --ferramentas c
 
 O `unreach.prp` desta pasta é a especificação usada pelo CPAchecker e pelo UAutomizer.
 
+**Revalidação adicional das φ: SeaHorn, KLEE e execução nativa do INIT.** Complementa a revalidação acima com três verificações independentes do ESBMC sobre os mesmos harness (tentativas do Claude: 35 φ certificadas e 9 recusadas). Nenhuma é etapa do MAFEC; são scripts externos que não importam o `mafec`.
+
+| Script | Obrigação | Ferramenta |
+|---|---|---|
+| `valida_phi.py --ferramentas seahorn` | INIT e STEP | SeaHorn (CHC), em contêiner Docker |
+| `klee/klee_lote.py` (com `roda_klee.sh` e `prelude_klee.c`) | STEP | KLEE (execução simbólica sobre LLVM) |
+| `valida_init_nativo.py` | INIT | execução nativa (gcc -O0 -m64) |
+| `seahorn/seahorn_bv_check.sh` | configuração | verifica a bit-precisão do SeaHorn |
+| `consolida_validacao_phi.py` | todas | gera `results/equibench/valida_phi.csv` (consolidado), `valida_phi_step_comparativo.csv` e `valida_phi_resumo.txt` |
+
+*SeaHorn.* Commit `d16f4261fb37557e447256005a810fad2e3663bc` (2026-06-24), imagem Docker local `seahorn-builder:latest` (ID `f046b6cb3c09`, criada em 2026-06-26). Chamada: `sea pf -m64 --bv-chc`, com `timeout 150` dentro do contêiner. O padrão do SeaHorn não é bit-preciso (0 ocorrências de `BitVec` no SMT-LIB gerado); `--bv-chc` o torna, e `-m64` fixa a largura em 64 bits, que o harness exige (`-m` só funciona com o valor colado, `-m64`). O usuário precisa estar no grupo `docker` (`sudo usermod -aG docker $USER` e reiniciar o WSL), porque `valida_phi.py` executa as ferramentas em nova sessão, sem terminal, e o `sudo` não consegue pedir senha. Um erro de `docker` ou `sudo` interrompe a execução em vez de gravar linhas `ERRO`.
+
+```bash
+python3 valida_phi.py --pos 100 --neg 0   --ferramentas seahorn --timeout 150
+python3 valida_phi.py --pos 0   --neg 100 --ferramentas seahorn --timeout 150
+python3 valida_phi.py --teste --ferramentas seahorn      # teste de fumaça: dois harness de controle (TRUE e FALSE esperados)
+bash seahorn/seahorn_bv_check.sh                          # esperado: padrão 0 BitVec; --bv-chc com BitVec 32 (-m32) e BitVec 64 (-m64)
+```
+
+*KLEE.* Imagem Docker `klee/klee:latest` (ID `6c9e7276b9dd`): KLEE 3.2 (revisão `92ee8201a050184aacaaeef645ade491f5c93c41`), clang 16.0.6, solver STP. O harness STEP aleatoriza o estado só por `nondet_long`/`nondet_ulong`; `prelude_klee.c`, acrescentado ao `.i` do harness, define essas funções com `klee_make_symbolic`, `__VERIFIER_assume` com `klee_assume` e `__VERIFIER_error` com `klee_report_error`. Um `assume` de argumento concreto 0 (terminador do harness após a asserção) encerra o caminho com `exit(0)`, contado como caminho completo. Veredito: `phi violada` é FALSE; sem erro, sem parada por tempo ou memória e com pelo menos um caminho completo é TRUE; qualquer outro caso é INCONCLUSIVO.
+
+```bash
+mkdir -p ~/caicsc/compara/valida/klee && cp scripts/validacao/klee/* ~/caicsc/compara/valida/klee/
+cd ~/caicsc/compara/valida/klee && python3 klee_lote.py   # grava klee_step.csv; leva cerca de 2 min
+```
+
+*INIT nativo.* O harness INIT é determinístico (`nondet_*` são declaradas e nunca chamadas) e termina em `assert(φ); assume(0)`. Compilado com gcc -O0 -m64, `ASSUME_FALSO` impresso significa que a asserção foi avaliada e valeu antes do `assume(0)` terminador. Comando: `python3 scripts/validacao/valida_init_nativo.py`.
+
+*Resultados esperados.* INIT nativo: 44 de 44 `INIT_VALE`. KLEE: 35 `TRUE` nas φ certificadas e 9 `FALSE` nas recusadas, sem discordância do ESBMC. CBMC também decide os 44 STEP sem discordância. SeaHorn: 29 concordâncias, 12 `TIMEOUT` e 3 contradições (98A t1, 99A t1, 241B t1, todas em φ certificadas), identificadas como falsos alarmes: 98A e 99A foram confirmadas por CPAchecker, UAutomizer e KLEE, e 241B pelo KLEE (CPAchecker e UAutomizer esgotaram 600 s); os 6 `FALSE` do SeaHorn no INIT são refutados pela execução nativa. CPAchecker e UAutomizer rodaram em 16 dos 44 harness e não contradisseram o ESBMC onde decidiram.
+
+*Limitações.* Todas as ferramentas verificam o mesmo harness: a independência é de motor, não de harness. A vacuidade e o solver bitwuzla não são reproduzidos nessas ferramentas. O CBMC é da mesma família BMC do ESBMC; a independência de família vem do KLEE. O KLEE padrão não suporta ponto flutuante, e sua semântica de comportamento indefinido pode divergir da do ESBMC; só cobre o STEP, e o seu tempo vale para corpos com poucos caminhos (1 a 50 neste conjunto). O SeaHorn abstrai a memória e produz falsos alarmes.
+
 ## 8. Resultados esperados
 
 | Item | Valor |

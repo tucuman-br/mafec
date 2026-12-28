@@ -23,6 +23,15 @@ DECL = re.compile(r"^[ \t]*extern[ \t]+(?:void[ \t]+__ESBMC_(?:assert|assume)[ \
 COLS = ["pair", "lado", "modelo", "tentativa", "papel", "obrigacao", "esbmc", "ferramenta", "resultado",
         "tempo_s", "concorda", "phi_confere", "harness"]
 
+SEA_IMAGE = os.environ.get("SEA_IMAGE", "seahorn-builder")
+SEA_PREFIXO = ["sudo", "-n"] if os.environ.get("SEA_SUDO") == "1" else []
+
+def limpa_sea(p):
+    # o clang-14 do conteiner nao aceita __attribute__((__malloc__(fn, n))) dos cabecalhos novos do glibc
+    t = open(p, encoding="utf-8", errors="replace").read()
+    t = re.sub(r"__attribute__ ?\(\(__malloc__ ?\([^()]*\)\)\)", "", t)
+    open(p, "w", encoding="utf-8").write(t)
+
 def itens(txt):
     return [s.strip() for s in SPLIT.split(txt) if s.strip()] if txt else []
 
@@ -35,8 +44,11 @@ def traduz(texto, alvo):
     outros = set(re.findall(r"__ESBMC_(\w+)", corpo)) - {"assert", "assume"}
     if outros:
         return None, "primitiva ESBMC desconhecida: %s" % sorted(outros)
-    if alvo == "sv":
-        pre = ["extern void reach_error(void);", "extern void __VERIFIER_assume(int);", "void reach_error(void) { }"]
+    if alvo in ("sv", "sea"):
+        corpo_re = "{ __VERIFIER_error(); }" if alvo == "sea" else "{ }"
+        pre = ["extern void reach_error(void);", "extern void __VERIFIER_assume(int);", "void reach_error(void) %s" % corpo_re]
+        if alvo == "sea":
+            pre.insert(0, "extern void __VERIFIER_error(void);")
         for n in sorted(nomes):
             pre.append("extern %s __VERIFIER_nondet_%s(void);" % (TIPOS[n], n))
             pre.append("#define nondet_%s __VERIFIER_nondet_%s" % (n, n))
@@ -51,6 +63,8 @@ def traduz(texto, alvo):
 def preprocessa(src, dst, extra=()):
     cmd = ["gcc", "-E", "-P", "-D__EQB_VERIF__", *FLOATN, *[f"-I{d}" for d in INC], *extra, src, "-o", dst]
     r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode == 0 and src.endswith("_sea.c"):
+        limpa_sea(dst)
     return r.returncode == 0, r.stderr[-300:]
 
 def roda(cmd, timeout, cwd):
@@ -74,6 +88,13 @@ def classifica(ferr, out, estourou):
         m = re.findall(r"Verification result:\s*(TRUE|FALSE|UNKNOWN)", out)
     elif ferr == "uautomizer":
         m = re.findall(r"(?m)^\s*(?:Result:\s*)?(TRUE|FALSE|UNKNOWN)\b", out)
+    elif ferr == "seahorn":
+        if "SEA_RC=124" in out:
+            return "TIMEOUT"
+        v = re.findall(r"(?m)^(unsat|sat|unknown)\s*$", out)
+        if v and "no assertion was found" in out:
+            return "VAZIO"
+        m = [{"unsat": "TRUE", "sat": "FALSE", "unknown": "UNKNOWN"}[v[-1]]] if v else []
     else:
         m = ["TRUE"] if "VERIFICATION SUCCESSFUL" in out else ["FALSE"] if "VERIFICATION FAILED" in out else []
     return m[-1] if m else "ERRO"
@@ -83,9 +104,15 @@ def verifica(ferr, ifile, a, wd):
         cmd = [shutil.which("cpachecker") or "cpachecker", "--svcomp26", "--64", "--spec", PRP, "-heap", a.heap, ifile]
     elif ferr == "uautomizer":
         cmd = [sys.executable, ULT, "--spec", PRP, "--architecture", "64bit", "--file", ifile]
+    elif ferr == "seahorn":
+        pasta, nome = os.path.split(os.path.abspath(ifile))
+        cmd = [*SEA_PREFIXO, "docker", "run", "--rm", "-v", pasta + ":/bench", SEA_IMAGE, "bash", "-lc",
+               "timeout %d sea pf -m64 --bv-chc /bench/%s 2>&1; echo SEA_RC=$?" % (a.timeout, nome)]
     else:
         cmd = [shutil.which("cbmc") or "cbmc", ifile, "--64", "--unwind", str(a.unwind), "--unwinding-assertions"]
-    out, t, est = roda(cmd, a.timeout, wd)
+    out, t, est = roda(cmd, a.timeout + 30 if ferr == "seahorn" else a.timeout, wd)
+    if ferr == "seahorn" and any(m in out for m in ("a password is required", "interactive authentication is required", "a terminal is required", "permission denied while trying to connect")):
+        sys.exit("docker sem permissao ou sudo sem credencial: confira o grupo docker (as linhas feitas ficam no CSV)")
     return classifica(ferr, out, est), t, out
 
 def seleciona(a):
@@ -175,7 +202,7 @@ def main():
     if a.teste:
         for esp, src in TESTE.items():
             for f in ferrs:
-                alvo = "cbmc" if f == "cbmc" else "sv"
+                alvo = {"cbmc": "cbmc", "seahorn": "sea"}.get(f, "sv")
                 txt, err = traduz(src, alvo)
                 p = f"{wd}/teste_{esp}_{alvo}.c"
                 open(p, "w").write(txt)
@@ -214,7 +241,7 @@ def main():
                 chave = (row["pair"], row["lado"], a.modelo, str(k), obr, f)
                 if chave in feitos:
                     continue
-                alvo = "cbmc" if f == "cbmc" else "sv"
+                alvo = {"cbmc": "cbmc", "seahorn": "sea"}.get(f, "sv")
                 tr, err = traduz(texto, alvo)
                 if tr is None:
                     res, t = "TRADUCAO: " + err, 0.0
