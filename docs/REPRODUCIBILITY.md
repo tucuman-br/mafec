@@ -64,9 +64,11 @@ python $S/equibench_phi.py --workdir lote_mafec400_v2 --csv lote400_ub.csv --rt 
 **5.3 Consolidação** (MAFEC com LLM; gera `mafec_llm_oficial_pares.csv` e `mafec_llm_oficial_modelos.csv`). O tempo por par com LLM é `tempo_s` da base mais o tempo das execuções de φ; `tempo_llm_s` informa a parcela da LLM.
 
 ```bash
-python $S/equibench_consolida.py --lote <CSV base do MAFEC sem LLM> --rodadas lote_phi_oficial.csv \
+python $S/equibench_consolida.py --lote lote400_mafec_final.csv --rodadas lote_phi_oficial.csv \
     --calls $MAFEC_WORKSPACE/mafec/var/llm_oficial/calls.jsonl --saida mafec_llm_oficial
 ```
+
+A base é `lote400_mafec_final.csv` (execução sem LLM de 10/12; a soma de `tempo_s` é 5.959,1 s, igual à soma de `tempo_s − tempo_llm_s` do arquivo consolidado). Com esse arquivo, a consolidação reproduz byte a byte `mafec_llm_oficial_pares.csv` e `mafec_llm_oficial_modelos.csv` (conferido em 2026-12-28 com `--saida /tmp/teste` e `cmp` sobre os dois arquivos gerados). A execução do 5.1, que grava `lote400_ub.csv`, dá os mesmos vereditos e classes, mas outro tempo total (16.860,9 s, com outro grau de paralelismo); por isso não serve de base para os tempos. O comando exato que gerou `lote400_mafec_final.csv` não ficou registrado no histórico do shell: a conferência acima garante a consolidação, não a repetição dessa execução.
 
 ## 6. Comparação com CPAchecker e UAutomizer
 
@@ -120,6 +122,7 @@ O `unreach.prp` desta pasta é a especificação usada pelo CPAchecker e pelo UA
 *SeaHorn.* Commit `d16f4261fb37557e447256005a810fad2e3663bc` (2026-06-24), imagem Docker local `seahorn-builder:latest` (ID `f046b6cb3c09`, criada em 2026-06-26). Chamada: `sea pf -m64 --bv-chc`, com `timeout 150` dentro do contêiner. O padrão do SeaHorn não é bit-preciso (0 ocorrências de `BitVec` no SMT-LIB gerado); `--bv-chc` o torna, e `-m64` fixa a largura em 64 bits, que o harness exige (`-m` só funciona com o valor colado, `-m64`). O usuário precisa estar no grupo `docker` (`sudo usermod -aG docker $USER` e reiniciar o WSL), porque `valida_phi.py` executa as ferramentas em nova sessão, sem terminal, e o `sudo` não consegue pedir senha. Um erro de `docker` ou `sudo` interrompe a execução em vez de gravar linhas `ERRO`.
 
 ```bash
+cd $MAFEC_WORKSPACE/mafec/scripts/validacao
 python3 valida_phi.py --pos 100 --neg 0   --ferramentas seahorn --timeout 150
 python3 valida_phi.py --pos 0   --neg 100 --ferramentas seahorn --timeout 150
 python3 valida_phi.py --teste --ferramentas seahorn      # teste de fumaça: dois harness de controle (TRUE e FALSE esperados)
@@ -129,8 +132,17 @@ bash seahorn/seahorn_bv_check.sh                          # esperado: padrão 0 
 *KLEE.* Imagem Docker `klee/klee:latest` (ID `6c9e7276b9dd`): KLEE 3.2 (revisão `92ee8201a050184aacaaeef645ade491f5c93c41`), clang 16.0.6, solver STP. O harness STEP aleatoriza o estado só por `nondet_long`/`nondet_ulong`; `prelude_klee.c`, acrescentado ao `.i` do harness, define essas funções com `klee_make_symbolic`, `__VERIFIER_assume` com `klee_assume` e `__VERIFIER_error` com `klee_report_error`. Um `assume` de argumento concreto 0 (terminador do harness após a asserção) encerra o caminho com `exit(0)`, contado como caminho completo. Veredito: `phi violada` é FALSE; sem erro, sem parada por tempo ou memória e com pelo menos um caminho completo é TRUE; qualquer outro caso é INCONCLUSIVO.
 
 ```bash
-mkdir -p ~/caicsc/compara/valida/klee && cp scripts/validacao/klee/* ~/caicsc/compara/valida/klee/
+mkdir -p ~/caicsc/compara/valida/klee && cp $MAFEC_WORKSPACE/mafec/scripts/validacao/klee/* ~/caicsc/compara/valida/klee/
 cd ~/caicsc/compara/valida/klee && python3 klee_lote.py   # grava klee_step.csv; leva cerca de 2 min
+```
+
+*Ordem e ambiente.* Os scripts de revalidação leem e gravam em `$CMP` (padrão `~/caicsc/compara`; resultados em `$CMP/valida`) e, a vacuidade, também em `$EQB` (padrão `~/caicsc/equibench`); com outro diretório de trabalho, exporte `CMP` e `EQB` antes de rodar. Ordem: `valida_phi.py` (gera as traduções dos harness em `valida/phi/`), `valida_init_nativo.py` (usa as traduções do SeaHorn), KLEE (cópia e `klee_lote.py`, acima), `valida_vacuidade.py` (usa o `roda_klee.sh` da pasta do KLEE) e, por último, `consolida_validacao_phi.py`. Comandos, a partir da raiz do repositório:
+
+```bash
+cd $MAFEC_WORKSPACE/mafec
+python3 scripts/validacao/valida_init_nativo.py
+python3 scripts/validacao/valida_vacuidade.py          # --so-controles roda apenas os controles
+python3 scripts/validacao/consolida_validacao_phi.py   # consolida CBMC, CPAchecker, UAutomizer, SeaHorn, KLEE e INIT nativo
 ```
 
 *INIT nativo.* O harness INIT é determinístico (`nondet_*` são declaradas e nunca chamadas) e termina em `assert(φ); assume(0)`. Compilado com gcc -O0 -m64, `ASSUME_FALSO` impresso significa que a asserção foi avaliada e valeu antes do `assume(0)` terminador. Comando: `python3 scripts/validacao/valida_init_nativo.py`.
