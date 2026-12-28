@@ -1,0 +1,9 @@
+tag,papel,obrigacao,ferramenta,resultado,esperado,concorda
+50A_gemini_t1,POS,vac_ctl,cbmc,TRUE,TRUE,sim
+50A_gemini_t1,POS,vac_ctl,klee,TRUE,TRUE,sim
+50A_gemini_t1,POS,vac,cbmc,FALSE,FALSE,sim
+50A_gemini_t1,POS,vac,klee,FALSE,FALSE,sim
+50B_gemini_t2,POS,vac,cbmc,FALSE,FALSE,sim
+50B_gemini_t2,POS,vac,klee,FALSE,FALSE,sim
+51A_gemini_t1,POS,vac,cbmc,FALSE,FALSE,sim
+51A_gemini_t1,POS,vac,klee,FALSE,FALSE,sim

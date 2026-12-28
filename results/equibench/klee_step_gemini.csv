@@ -1,0 +1,4 @@
+tag,papel,esperado,klee,completos,parciais,testes,tempo_s,concorda
+50A_gemini_t1,POS,TRUE,TRUE,50,0,50,3.1,sim
+50B_gemini_t2,POS,TRUE,TRUE,50,0,50,2.5,sim
+51A_gemini_t1,POS,TRUE,TRUE,50,0,50,2.2,sim

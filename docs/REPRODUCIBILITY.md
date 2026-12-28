@@ -117,7 +117,7 @@ O `unreach.prp` desta pasta é a especificação usada pelo CPAchecker e pelo UA
 | `valida_init_nativo.py` | INIT | execução nativa (gcc -O0 -m64) |
 | `valida_vacuidade.py` | vacuidade (`base_vac.c`) | CBMC e KLEE |
 | `seahorn/seahorn_bv_check.sh` | configuração | verifica a bit-precisão do SeaHorn |
-| `consolida_validacao_phi.py` | todas | gera `results/equibench/valida_phi.csv` (consolidado), `valida_phi_step_comparativo.csv` e `valida_phi_resumo.txt` |
+| `consolida_validacao_phi.py` | todas | gera `results/equibench/valida_phi.csv` (consolidado), `valida_phi_step_comparativo.csv` e `valida_phi_resumo.txt` (com `--modelo`, os mesmos nomes com sufixo `_<modelo>`) |
 
 *SeaHorn.* Commit `d16f4261fb37557e447256005a810fad2e3663bc` (2026-06-24), imagem Docker local `seahorn-builder:latest` (ID `f046b6cb3c09`, criada em 2026-06-26). Chamada: `sea pf -m64 --bv-chc`, com `timeout 150` dentro do contêiner. O padrão do SeaHorn não é bit-preciso (0 ocorrências de `BitVec` no SMT-LIB gerado); `--bv-chc` o torna, e `-m64` fixa a largura em 64 bits, que o harness exige (`-m` só funciona com o valor colado, `-m64`). O usuário precisa estar no grupo `docker` (`sudo usermod -aG docker $USER` e reiniciar o WSL), porque `valida_phi.py` executa as ferramentas em nova sessão, sem terminal, e o `sudo` não consegue pedir senha. Um erro de `docker` ou `sudo` interrompe a execução em vez de gravar linhas `ERRO`.
 
@@ -152,6 +152,19 @@ python3 scripts/validacao/consolida_validacao_phi.py   # consolida CBMC, CPAchec
 *Resultados esperados.* INIT nativo: 44 de 44 `INIT_VALE`. Vacuidade: `FALSE` nas 44 tentativas em CBMC e em KLEE, e `TRUE` nos 3 controles. KLEE: 35 `TRUE` nas φ certificadas e 9 `FALSE` nas recusadas, sem discordância do ESBMC. CBMC também decide os 44 STEP sem discordância. SeaHorn: 29 concordâncias, 12 `TIMEOUT` e 3 contradições (98A t1, 99A t1, 241B t1, todas em φ certificadas), identificadas como falsos alarmes: 98A e 99A foram confirmadas por CPAchecker, UAutomizer e KLEE, e 241B pelo KLEE (CPAchecker e UAutomizer esgotaram 600 s); os 6 `FALSE` do SeaHorn no INIT são refutados pela execução nativa. CPAchecker e UAutomizer rodaram em 16 dos 44 harness e não contradisseram o ESBMC onde decidiram.
 
 *Limitações.* Todas as ferramentas verificam o mesmo harness: a independência é de motor, não de harness. O solver bitwuzla não é reproduzido nessas ferramentas; a vacuidade foi reproduzida em CBMC e KLEE (`valida_vacuidade.py`), mas não em SeaHorn, CPAchecker e UAutomizer. O CBMC é da mesma família BMC do ESBMC; a independência de família vem do KLEE. O KLEE padrão não suporta ponto flutuante, e sua semântica de comportamento indefinido pode divergir da do ESBMC; só cobre o STEP, e o seu tempo vale para corpos com poucos caminhos (1 a 50 neste conjunto). O SeaHorn abstrai a memória e produz falsos alarmes.
+
+*Outro modelo de LLM (`--modelo`).* `valida_phi.py`, `valida_init_nativo.py`, `klee/klee_lote.py`, `valida_vacuidade.py` e `consolida_validacao_phi.py` aceitam `--modelo <nome>` (padrão `claude`). Para qualquer outro modelo, entradas e saídas ganham o sufixo `_<modelo>`: `valida_phi_<modelo>.csv`, `init_nativo_<modelo>.csv`, `klee/klee_step_<modelo>.csv`, `vacuidade_<modelo>.csv` (todos em `$CMP/valida`) e `results/equibench/valida_phi{,_step_comparativo,_resumo}_<modelo>.*`; o conjunto do Claude, portanto, nunca é sobrescrito, e com o padrão os nomes e os resultados são os de antes (verificado em 2026-12-28: consolidação, KLEE em lote e INIT nativo reproduzidos sem diferença). A seleção do `valida_phi.py` toma as tentativas certificadas em que o modelo é o vencedor (coluna `vencedor` de `lote_phi_oficial.csv`) e exige que a φ do CSV apareça nos dois harness; com `--alvos`, roda todos os positivos dos pares/lados indicados, sem amostrar. Na vacuidade, o controle (φ trocada por `0`) de um modelo diferente de `claude` é a primeira tag. Exemplo, as 3 φ vencedoras do Gemini (programas 50A, 50B e 51A: `50A_gemini_t1`, `50B_gemini_t2`, `51A_gemini_t1`), a partir da raiz do repositório:
+
+```bash
+python3 scripts/validacao/valida_phi.py --modelo gemini --alvos 50A,50B,51A --ferramentas cbmc,seahorn --timeout 150
+python3 scripts/validacao/valida_phi.py --modelo gemini --alvos 50A,50B,51A --ferramentas cpachecker,uautomizer --timeout 120
+python3 scripts/validacao/valida_init_nativo.py --modelo gemini
+python3 scripts/validacao/klee/klee_lote.py --modelo gemini
+python3 scripts/validacao/valida_vacuidade.py --modelo gemini
+python3 scripts/validacao/consolida_validacao_phi.py --modelo gemini
+```
+
+*Resultados esperados (Gemini).* INIT: `TRUE` em CBMC, CPAchecker, UAutomizer e SeaHorn, e `INIT_VALE` nos 3 na execução nativa. STEP: `TRUE` no CBMC e no KLEE (50 caminhos completos em cada programa); `TIMEOUT` (sem decisão) no SeaHorn (150 s), no CPAchecker e no UAutomizer (120 s). Vacuidade: `FALSE` nos 3 em CBMC e KLEE, e `TRUE` no controle. Nenhuma contradição com o ESBMC. Limites: o STEP dessas φ repousa em CBMC e KLEE, e as rejeições do Gemini em G3 (por exemplo, a do programa 51B) não foram revalidadas. Saídas de referência versionadas em `results/equibench/` (`valida_phi_gemini.csv`, `valida_phi_step_comparativo_gemini.csv`, `valida_phi_resumo_gemini.txt`, `init_nativo_gemini.csv`, `klee_step_gemini.csv`, `vacuidade_gemini.csv`).
 
 ## 8. Resultados esperados
 
