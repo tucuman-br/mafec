@@ -182,6 +182,7 @@ TESTE = {"TRUE": "extern void __ESBMC_assert(_Bool, const char*);\nextern void _
                   "int main(void){ long x = nondet_long(); __ESBMC_assume(x >= 0); __ESBMC_assert(x > 0, \"t\"); return 0; }\n"}
 
 def main():
+    global CSV_OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--modelo", default="claude")
     ap.add_argument("--pos", type=int, default=3)
@@ -195,6 +196,8 @@ def main():
     ap.add_argument("--teste", action="store_true", help="roda so os 2 harness de teste (TRUE e FALSE esperados)")
     ap.add_argument("--dry", action="store_true", help="seleciona, traduz e pre-processa; nao roda verificadores")
     a = ap.parse_args()
+    if a.modelo != "claude":   # saida separada por modelo: nunca mistura com o conjunto do Claude
+        CSV_OUT = CSV_OUT.replace(".csv", "_%s.csv" % a.modelo)
     ferrs = [f for f in a.ferramentas.split(",") if f]
     os.makedirs(f"{VAL}/phi", exist_ok=True)
     wd = f"{VAL}/phi"

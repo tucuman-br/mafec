@@ -5,7 +5,7 @@ Entradas (em $CMP/valida): valida_phi.csv (CBMC, CPAchecker, UAutomizer, SeaHorn
 e init_nativo.csv (execucao nativa, INIT; entra como ferramenta "nativo").
 Saidas (em results/equibench): valida_phi.csv (consolidado), valida_phi_step_comparativo.csv, valida_phi_resumo.txt.
 Idempotente: as linhas de klee e nativo sao sempre regeneradas. Nao importa o MAFEC."""
-import collections, csv, os, re, sys
+import argparse, collections, csv, os, re, sys
 
 CMP = os.environ.get("CMP", os.path.expanduser("~/caicsc/compara"))
 VAL = CMP + "/valida"
@@ -14,6 +14,10 @@ RES = RAIZ + "/results/equibench"
 CHAVE = ("pair", "lado", "modelo", "tentativa", "obrigacao", "ferramenta")
 FER = ["cbmc", "seahorn", "cpachecker", "uautomizer", "klee"]
 TAG = re.compile(r"^(\d+)([AB])_(\w+)_t(\d+)$")
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--modelo", default="claude")   # outro modelo: entradas e saidas com sufixo _<modelo>
+MODELO = _ap.parse_args().modelo
+SUF = "" if MODELO == "claude" else "_" + MODELO
 
 
 def le(p):
@@ -21,7 +25,7 @@ def le(p):
         return list(csv.DictReader(f))
 
 
-base = le(VAL + "/valida_phi.csv")
+base = le(VAL + "/valida_phi" + SUF + ".csv")
 campos = list(base[0].keys())
 base = [r for r in base if r["ferramenta"] not in ("klee", "nativo")]
 dd = {}
@@ -52,14 +56,14 @@ def nova(tag, obr, ferr, res, tempo):
 
 
 novas = []
-for r in le(VAL + "/klee/klee_step.csv"):
+for r in le(VAL + "/klee/klee_step" + SUF + ".csv"):
     novas.append(nova(r["tag"], "step", "klee", r["klee"], r["tempo_s"]))
 mapa = {"INIT_VALE": "TRUE", "INIT_FALHA": "FALSE"}
-for r in le(VAL + "/init_nativo.csv"):
+for r in le(VAL + "/init_nativo" + SUF + ".csv"):
     novas.append(nova(r["tag"], "init", "nativo", mapa.get(r["resultado"], r["resultado"]), r["tempo_s"]))
 rows = base + novas
 
-with open(RES + "/valida_phi.csv", "w", newline="", encoding="utf-8") as f:
+with open(RES + "/valida_phi" + SUF + ".csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, campos)
     w.writeheader()
     w.writerows(rows)
@@ -77,14 +81,14 @@ for r in rows:
         step[tag][r["ferramenta"]] = r["resultado"]
         meta[tag] = (r["papel"], r["esbmc"])
 tags = sorted(meta, key=lambda t: (meta[t][0], t))
-with open(RES + "/valida_phi_step_comparativo.csv", "w", newline="", encoding="utf-8") as f:
+with open(RES + "/valida_phi_step_comparativo" + SUF + ".csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["harness", "papel", "esbmc"] + FER)
     for t in tags:
         w.writerow([t, meta[t][0], meta[t][1]] + [step[t].get(x, "") for x in FER])
 
 # resumo
-L = ["RESUMO DA REVALIDACAO DAS phi (tentativas do Claude; %d harness STEP)" % len(tags), ""]
+L = ["RESUMO DA REVALIDACAO DAS phi (tentativas do %s; %d harness STEP)" % (MODELO.capitalize(), len(tags)), ""]
 L.append("STEP por ferramenta (esperado = veredito do ESBMC)")
 L.append("%-11s %9s %9s %12s %10s" % ("ferramenta", "concorda", "contradiz", "sem decisao", "nao rodou"))
 contra = []
@@ -112,7 +116,7 @@ for papel in ("POS", "NEG"):
 c = collections.Counter(r["resultado"] for r in rows if r["ferramenta"] == "nativo")
 L += ["", "INIT por execucao nativa (TRUE = a asserção da phi valeu no estado inicial): " + str(dict(c))]
 txt = "\n".join(L) + "\n"
-with open(RES + "/valida_phi_resumo.txt", "w", encoding="utf-8") as f:
+with open(RES + "/valida_phi_resumo" + SUF + ".txt", "w", encoding="utf-8") as f:
     f.write(txt)
 print()
 print(txt)

@@ -79,17 +79,21 @@ def roda_klee(nome, texto):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--so-controles", action="store_true")
+    ap.add_argument("--modelo", default="claude")   # outro modelo: le valida_phi_<modelo>.csv e grava vacuidade_<modelo>.csv
     a = ap.parse_args()
     info = {}
-    with open(RAIZ + "/results/equibench/valida_phi.csv", encoding="utf-8") as f:
+    csv_in = RAIZ + "/results/equibench/valida_phi.csv" if a.modelo == "claude" else VAL + "/valida_phi_%s.csv" % a.modelo
+    saida = OUT if a.modelo == "claude" else OUT.replace(".csv", "_%s.csv" % a.modelo)
+    with open(csv_in, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["obrigacao"] == "step" and r["ferramenta"] == "cbmc":
                 tag = "%s%s_%s_t%s" % (r["pair"], r["lado"], r["modelo"], r["tentativa"])
                 info[tag] = (r["papel"], r["pair"], r["lado"], r["modelo"], r["tentativa"])
-    tarefas = [(t, True) for t in CONTROLES] + ([] if a.so_controles else [(t, False) for t in sorted(info)])
+    controles = CONTROLES if a.modelo == "claude" else sorted(info)[:1]   # outro modelo: controle = primeira tag
+    tarefas = [(t, True) for t in controles] + ([] if a.so_controles else [(t, False) for t in sorted(info)])
     cont = collections.Counter()
     ruins = []
-    with open(OUT, "w", newline="", encoding="utf-8") as f:
+    with open(saida, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["tag", "papel", "obrigacao", "ferramenta", "resultado", "esperado", "concorda"])
         for tag, ctl in tarefas:

@@ -1,0 +1,19 @@
+RESUMO DA REVALIDACAO DAS phi (tentativas do Gemini; 3 harness STEP)
+
+STEP por ferramenta (esperado = veredito do ESBMC)
+ferramenta   concorda contradiz  sem decisao  nao rodou
+cbmc                3         0            0          0
+seahorn             0         0            3          0
+cpachecker          0         0            3          0
+uautomizer          0         0            3          0
+klee                3         0            0          0
+
+Contradicoes com o ESBMC no STEP: nenhuma
+
+SeaHorn: todas as obrigacoes (papel, obrigacao -> resultados)
+  POS init {'TRUE': 3}
+  POS step {'TIMEOUT': 3}
+  NEG init {}
+  NEG step {}
+
+INIT por execucao nativa (TRUE = a asserção da phi valeu no estado inicial): {'TRUE': 3}

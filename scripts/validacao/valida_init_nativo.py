@@ -4,7 +4,8 @@
 O harness INIT e deterministico: nondet_* so sao declaradas, nunca chamadas, e o harness termina em
 assert(phi); assume(0). Na execucao nativa, "ASSUME_FALSO" impresso significa que a asserção foi avaliada
 e valeu, e so depois o assume(0) terminador foi alcancado. "ASSERCAO_FALHOU" significa que a phi nao vale no estado inicial.
-Entrada: valida/phi/*_claude_t*_init_sea.c.i (gerados por valida_phi.py). Saida: valida/init_nativo.csv.
+Entrada: valida/phi/*_<modelo>_t*_init_sea.c.i (--modelo, padrao claude; gerados por valida_phi.py).
+Saida: valida/init_nativo.csv (init_nativo_<modelo>.csv se o modelo nao for claude).
 Somente leitura dos arquivos do MAFEC; nao importa o MAFEC."""
 import argparse, collections, csv, glob, os, subprocess, sys, tempfile, time
 
@@ -47,11 +48,13 @@ def roda(arq, tmo):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--timeout", type=int, default=20)
+    ap.add_argument("--modelo", default="claude")
     a = ap.parse_args()
-    arqs = sorted(glob.glob(PHI + "/*_claude_t*_init_sea.c.i"))
+    saida = OUT if a.modelo == "claude" else OUT.replace(".csv", "_%s.csv" % a.modelo)
+    arqs = sorted(glob.glob(PHI + "/*_%s_t*_init_sea.c.i" % a.modelo))
     print("harness INIT encontrados: %d" % len(arqs))
     cont = collections.Counter()
-    with open(OUT, "w", newline="", encoding="utf-8") as f:
+    with open(saida, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["tag", "resultado", "tempo_s"])
         for arq in arqs:

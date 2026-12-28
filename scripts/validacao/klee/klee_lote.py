@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Roda o KLEE (roda_klee.sh) nos harness STEP de todas as phi e grava klee_step.csv."""
-import csv, collections, glob, os, re, subprocess, time
+import argparse, csv, collections, glob, os, re, subprocess, time
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--modelo", default="claude")   # outro modelo: entradas e saidas com sufixo _<modelo>
+MODELO = ap.parse_args().modelo
+SUF = "" if MODELO == "claude" else "_" + MODELO
 
 D = os.path.expanduser("~/caicsc/compara/valida/klee")
 P = os.path.expanduser("~/caicsc/compara/valida/phi")
-REF = os.path.expanduser("~/caicsc/compara/valida/valida_phi.csv")
-OUT = D + "/klee_step.csv"
+REF = os.path.expanduser("~/caicsc/compara/valida/valida_phi" + SUF + ".csv")
+OUT = D + "/klee_step" + SUF + ".csv"
 CAMPOS = ["tag", "papel", "esperado", "klee", "completos", "parciais", "testes", "tempo_s", "concorda"]
 
 ref = {}
@@ -15,7 +20,7 @@ for r in csv.DictReader(open(REF, encoding="utf-8")):
         ref.setdefault(tag, (r["papel"], r["esbmc"]))
 
 tags = sorted(os.path.basename(f)[: -len("_sea.c.i")]
-              for f in glob.glob(P + "/*_claude_t*_step_sea.c.i"))
+              for f in glob.glob(P + "/*_%s_t*_step_sea.c.i" % MODELO))
 tags = [t[: -len("_step")] for t in tags]            # 98B_claude_t2
 feitos = set()
 if os.path.exists(OUT):
