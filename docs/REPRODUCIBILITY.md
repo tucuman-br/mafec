@@ -41,7 +41,7 @@ Memória de cerca de 6 GB: o ESBMC roda com no máximo 2000 MB. Instale o MAFEC 
 
 ## 4. Segredos e LLMs
 
-Copie `.env.example` para `.env` e preencha as chaves dos provedores (nomes em `.env.example` e `configs/mafec.toml`). O `.env` nunca deve ser versionado. A execução oficial do agente de divergência usou o Claude (`claude-sonnet-5-5`) e o Gemini (`gemini-3.6-flash`); a OpenAI não respondeu por falta de crédito. Cada chamada é registrada em `var/llm_oficial/calls.jsonl` (campos: `cached, model, prompt, provider, response, sha256, system, tokens_in, tokens_out, ts`). Respostas repetidas vêm de cache e não contam como chamadas reais (execução oficial: Claude 56 reais e 82 de cache; Gemini 7 reais e 8 de cache). Como as respostas das LLMs variam, uma nova execução pode certificar pares diferentes; `--sem-cache` força novas chamadas.
+Copie `.env.example` para `.env` e preencha as chaves dos provedores (nomes em `.env.example` e `configs/mafec.toml`). O `.env` nunca deve ser versionado. A execução oficial do agente de divergência usou o Claude (`claude-sonnet-5-5`) e o Gemini (`gemini-3.6-flash`); a GPT-6 Luna (`gpt-6-luna`). Cada chamada é registrada em `var/llm_oficial/calls.jsonl` (campos: `cached, model, prompt, provider, response, sha256, system, tokens_in, tokens_out, ts`). Respostas repetidas vêm de cache e não contam como chamadas reais (execução oficial: Claude 56 reais e 82 de cache; Gemini 7 reais e 8 de cache). Como as respostas das LLMs variam, uma nova execução pode certificar pares diferentes; `--sem-cache` força novas chamadas.
 
 ## 5. Etapas do MAFEC
 
@@ -195,5 +195,5 @@ d5b393743a3aab29484cb5341dbe1241d01b9f1423d0aef0b371ecbf17589993 lote400_ub.csv
 - **41 pares** com rótulo `not_equivalent` e observáveis iguais na execução nativa: o artigo reporta com e sem eles (371 e 330 pares).
 - **Par 219, obrigação STEP:** confirmada apenas pelo CBMC (CPAchecker desconhecido, UAutomizer em limite de tempo).
 - **Independência:** a revalidação independe do motor, não do harness; o CBMC tem independência apenas parcial em relação ao ESBMC.
-- **Só o Claude** gerou φ revalidadas; o Gemini respondeu pouco (cota) e a OpenAI não respondeu.
+- **Só o Claude** gerou φ revalidadas; o Gemini respondeu pouco (cota) e GPT não foi acionado.
 - **Referência nativa:** gcc `-O0`, gcc `-O2` e clang `-O1` com `argc` igual a 1; 29 pares não terminam e ficam sem referência.

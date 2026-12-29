@@ -80,7 +80,7 @@ na Etapa 4 (consulta conjunta de UB).
 (caso difícil de falso positivo), e os de verdade parcial são descartados.
 ## D14. UB nos dois programas: isolar a região e verificá-la de forma exaustiva (Etapa 4a)
 O ESBMC só responde "existe x com UB em P". Perguntar "UB em A e não em B" exigiria tratar UB como
-valor, e não há como fazer isso sem uma flag que eu não consegui confirmar na documentação do 8.6.0
+valor, e não há como fazer isso sem uma flag confirmada na documentação do 8.6.0
 (a lição do D6). Em vez disso:
 1. as testemunhas de UB geram regiões candidatas `param == valor` (subconjuntos dos parâmetros,
    do menor para o maior);
@@ -127,8 +127,7 @@ o verificador veria um código e a execução outro (T3).
 
 ## D20. Sandbox real com bubblewrap (T9)
 Compilação e execução de código não confiável (replay e enumeração) rodam em `bwrap --unshare-all`:
-/usr e /lib* só leitura, /tmp novo, ambiente limpo, sem rede, sem $HOME, só o workdir gravável, morte
-junto com o pai. `mafec preflight` testa o isolamento de fato (não lê arquivo fora do workdir, não
+/usr e /lib* só leitura, /tmp novo, ambiente limpo, sem rede, sem $HOME, só o workdir gravável, --die-with-parent. `mafec preflight` testa o isolamento de fato (não lê arquivo fora do workdir, não
 escreve fora, sem rede). Sem bwrap com `mode = "bwrap"`: erro, nunca degradação silenciosa.
 Limite: o kernel é compartilhado; bwrap não é uma VM.
 
@@ -169,8 +168,8 @@ Laço nos dois programas exige invariante relacional (fora do escopo desta etapa
 devolve o resultado do auditor comum com o motivo.
 
 ## D27. Dois vendors são um portfólio, não um voto (ameaça T8)
-Gemini e Claude propõem de forma independente; a primeira proposta cujas obrigações e equivalência o
-verificador aprova vale. Concordância entre os dois NÃO eleva classe, e erro compartilhado não gera falso
+Gemini, Claude e GPT propõem de forma independente; a primeira proposta cujas obrigações e equivalência o
+verificador aprova vale. Concordância entre dois ou mais NÃO eleva classe, e erro compartilhado não gera falso
 `equivalent` porque quem decide é o verificador. O ganho de dois vendors é taxa de sucesso e diversidade,
 medida no experimento. Falhas voltam ao LLM como retorno (até `max_iterations`).
 
