@@ -3,3 +3,6 @@ var/
 __pycache__/
 *.pyc
 *.tar.gz
+
+# decisoes de projeto: internas e reservadas
+docs/decisions*.md

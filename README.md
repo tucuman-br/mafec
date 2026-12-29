@@ -35,7 +35,6 @@ O erro mais grave em um verificador de equivalência é o **falso positivo**: de
 ├── configs/                 configurações (mafec.toml, policy.toml, certificados)
 ├── docs/
 │   ├── REPRODUCIBILITY.md   como reproduzir o experimento e a validação externa
-│   ├── decisions*.md        decisões de projeto
 │   └── proposta/            proposta de pesquisa
 ├── results/equibench/       tabelas finais do experimento (EquiBench DCE)
 ├── scripts/
