@@ -394,7 +394,7 @@ def compila_sintaxe(arq: Path, inc: list[str]) -> str:
 
 def certificar(arq: Path, spec: Spec, inc: list[str], outdir: Path, timeout: int = 900,
                gate_n: int = 1_000_000, gate_t: int = 180, gate_san: bool = True,
-               gate_antes: bool = False) -> dict:
+               gate_antes: bool = False, validador=None, validador_ativo: bool = False) -> dict:
     """Roda init, step e vacuidade (ESBMC) e o gate nativo. estado: diverge | nao_validado | sem_parametros.
     init e step valem nos DOIS solucionadores; a vacuidade (z3) tem de dar FAILED[vacuo] (o estado φ é alcançável).
     gate_antes=True: compila os harness e roda o gate nativo ANTES do ESBMC (propostas de LLM: barato primeiro).
@@ -431,6 +431,15 @@ def certificar(arq: Path, spec: Spec, inc: list[str], outdir: Path, timeout: int
                 err = compila_sintaxe(arqs[modo], inc)
                 if err:
                     res["detalhe"] = f"compilacao {modo}: {err}"
+                    return res
+            if validador is not None:                      # portao GV: validador interno de φ (entre G1 e G2)
+                v = validador(src, spec, inc, outdir)
+                res["validador"] = v.get("veredito", "")
+                res["validador_motivo"] = v.get("motivo", "")
+                res["validador_t"] = v.get("tempo", 0)
+                if validador_ativo and v.get("veredito") == "INVALIDA":
+                    c = v.get("contra") or ""
+                    res["detalhe"] = "validador: " + v.get("motivo", "") + ("; estado que viola: " + c if c else "")
                     return res
             if not gate_nat():
                 return res

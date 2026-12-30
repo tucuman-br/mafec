@@ -459,6 +459,18 @@ class Proponente:
 
 # ------------------------------------------------------------------ uma proposta e o ciclo de tentativas
 
+def _validador_de(a):
+    """Portão GV (validador interno de φ, entre G1 e G2). None se --validador off."""
+    if getattr(a, "validador", "off") == "off":
+        return None
+    import sys as _sys
+    _p = str(Path(__file__).resolve().parent / "validacao" / "phi_ir")
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+    import integra
+    return integra.fabrica(python=getattr(a, "validador_python", None), timeout=getattr(a, "validador_timeout", 120))
+
+
 def tenta_phi(arq: Path, tri: Triagem, prop: dict, inc: list[str], outdir: Path, a) -> dict:
     """Roda os portões G0..G3 sobre uma proposta. {'ok': bool, 'etapa': str, 'detalhe': str, 'cert': dict|None}"""
     erro = valida_phi(prop["phi"]) or valida_havoc_extra(prop["havoc_extra"])
@@ -467,11 +479,12 @@ def tenta_phi(arq: Path, tri: Triagem, prop: dict, inc: list[str], outdir: Path,
     havoc = ",".join(["@auto"] + prop["havoc_extra"])
     spec = D.Spec(pair=0, lado="X", funcao=tri.funcao, rotulo=tri.rotulo, ancora=tri.rotulo + ":",
                   callargs=prop["callargs"], phi=prop["phi"], havoc=havoc, unwind=a.unwind, estrito=True)
-    cert = D.certificar(arq, spec, inc, outdir, a.timeout, a.gate_n, a.gate_t, getattr(a, "gate_san", True), gate_antes=True)
+    cert = D.certificar(arq, spec, inc, outdir, a.timeout, a.gate_n, a.gate_t, getattr(a, "gate_san", True), gate_antes=True,
+                        validador=_validador_de(a), validador_ativo=(getattr(a, "validador", "off") == "ativo"))
     if cert["estado"] == "diverge":
         return {"ok": True, "etapa": "G3", "detalhe": cert["detalhe"], "cert": cert}
     d = cert["detalhe"]
-    etapa = ("G1" if d.startswith("compilacao") else "G2" if d.startswith("gate") else "G3")
+    etapa = ("G1" if d.startswith("compilacao") else "GV" if d.startswith("validador") else "G2" if d.startswith("gate") else "G3")
     return {"ok": False, "etapa": etapa, "detalhe": d, "cert": cert}
 
 
@@ -485,6 +498,10 @@ def feedback_de(r: dict, tri: Triagem, escopo: str = "") -> str:
             return ("o nome %s NÃO existe no rótulo %s (é de outro escopo, foi declarado depois do rótulo ou não existe): retire-o de φ "
                     "e de havoc_extra. %s" % (m.group(1), tri.rotulo, escopo))
         return "o harness não compilou (nomes inexistentes? tipos?): " + d[-240:]
+    if e == "GV":
+        return ("o validador interno (execução simbólica de UMA passada a partir do rótulo %s) recusou φ: %s. "
+                "O estado indicado satisfaz φ e viola a obrigação; ajuste φ (e havoc_extra) para excluí-lo ou fortaleça φ"
+                % (tri.rotulo, d[len("validador: "):][:400]))
     if "PHI_VIOLADO" in d:
         return "φ é FALSA em alguma chegada real ao rótulo %s (execução nativa): enfraqueça-a" % tri.rotulo
     if "step" in d and "saida" in d:
@@ -713,6 +730,10 @@ def main(argv=None) -> int:
     ap.add_argument("--rt", type=Path, required=True)
     ap.add_argument("--gen", type=Path, required=True)
     ap.add_argument("--unwind", type=int, default=200)
+    ap.add_argument("--validador", choices=["off", "sombra", "ativo"], default="off",
+                    help="portão GV (validador interno de φ) entre G1 e G2: sombra = só registra; ativo = rejeita e devolve à LLM")
+    ap.add_argument("--validador-python", default=None, help="python com z3 para o validador (default: $MAFEC_VALIDADOR_PY ou o atual)")
+    ap.add_argument("--validador-timeout", type=int, default=120, help="timeout (s) do validador; estourar = NAO_DECIDIDO (não rejeita)")
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--timeout-tri", type=int, default=60)
     ap.add_argument("--gate-n", type=int, default=1_000_000)
