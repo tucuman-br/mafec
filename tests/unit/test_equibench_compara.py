@@ -69,7 +69,7 @@ def test_resumo_marca_falsa_equivalencia(tmp_path, capsys):
                     "sanidade": "ok", "cpachecker": "FALSE", "cpachecker_s": "2.0"})
     C.resumo(p)
     out = capsys.readouterr().out
-    assert "FALSA EQUIVALENCIA" in out and "falsa diferença" in out
+    assert "FALSA EQUIVALENCIA" in out and "falso negativo" in out
 
 
 def test_caminhos_relativos_nao_duplicam(tmp_path, monkeypatch):
