@@ -6,3 +6,6 @@ __pycache__/
 
 # decisoes de projeto: internas e reservadas
 docs/decisions*.md
+
+# validador phi_ir: artefato de entrega
+scripts/validacao/phi_ir/*.zip
