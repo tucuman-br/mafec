@@ -203,6 +203,14 @@ def _set_modo(cfg, modo: Optional[str]) -> None:
         cfg.invariant_mode = modo
 
 
+def _set_inv_validador(cfg, modo: Optional[str]) -> None:
+    if modo:
+        if modo not in ("off", "sombra", "ativo"):
+            raise typer.BadParameter("use off, sombra ou ativo")
+        cfg.inv_validador = modo
+
+
+
 def _loop_clients(cfg, pair, oracle: Optional[Path], providers: Optional[str], use_cache: bool = True):
     import json
     from mafec.llm.client import FakeClient, make_clients
@@ -222,7 +230,8 @@ def loopcheck(pair_dir: Path = typer.Argument(...),
               providers: Optional[str] = typer.Option(None, help="ex.: gemini,claude"),
               modo: Optional[str] = typer.Option(None, help="origem das invariantes: llm | mined (sem LLM) | hybrid"),
               sem_base: bool = typer.Option(False, "--sem-base", help="não tenta o auditor comum antes: força o caminho da invariante"),
-              sem_portao: bool = typer.Option(False, "--sem-portao", help="desliga o portão dinâmico (para medir a sua contribuição)")) -> None:
+              sem_portao: bool = typer.Option(False, "--sem-portao", help="desliga o portão dinâmico (para medir a sua contribuição)"),
+              inv_validador: Optional[str] = typer.Option(None, "--inv-validador", help="validador interno das obrigações: off | sombra | ativo")) -> None:
     """Auditor + prova de laço por invariante (LLM ou mineração propõe, ESBMC decide)."""
     from mafec.auditor import loopproof
     from mafec.auditor.loopproof import loop_audit
@@ -231,6 +240,7 @@ def loopcheck(pair_dir: Path = typer.Argument(...),
     loopproof.progress = lambda m: typer.echo(_time.strftime('%H:%M:%S ') + m, err=True)
     cfg = load_config()
     _set_modo(cfg, modo)
+    _set_inv_validador(cfg, inv_validador)
     cfg.loop_skip_base = sem_base
     if sem_portao:
         cfg.invariant_gate = False
@@ -250,7 +260,8 @@ def loopcheck(pair_dir: Path = typer.Argument(...),
 @app.command("bench-loops")
 def bench_loops(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
                 oracle: Optional[Path] = typer.Option(None), providers: Optional[str] = typer.Option(None),
-                modo: Optional[str] = typer.Option(None, help="origem das invariantes: llm | mined (sem LLM) | hybrid")) -> None:
+                modo: Optional[str] = typer.Option(None, help="origem das invariantes: llm | mined (sem LLM) | hybrid"),
+                inv_validador: Optional[str] = typer.Option(None, "--inv-validador", help="validador interno das obrigações: off | sombra | ativo")) -> None:
     """Pares que exigem invariante de laço: verdade x auditor com prova de laço."""
     from mafec.auditor import loopproof
     from mafec.auditor.loopproof import loop_audit
@@ -259,6 +270,7 @@ def bench_loops(root: Path = typer.Argument(ROOT / "benchmarks" / "pairs"),
     loopproof.progress = lambda m: typer.echo(_time.strftime('%H:%M:%S ') + m, err=True)
     cfg = load_config()
     _set_modo(cfg, modo)
+    _set_inv_validador(cfg, inv_validador)
     _ensure_flags(cfg)
     ok = total = false_eq = n_div = 0
     times: list[float] = []

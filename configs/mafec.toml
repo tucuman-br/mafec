@@ -57,6 +57,7 @@ obligation_timeout_s = 120  # cada obrigação INIT/STEP/TERM do laço
 budget_s = 300              # teto de tempo (LLM + obrigações) por par; passado dele, desiste do par
 invariant_mode = "llm"
 gate = true
+inv_validador = "off"      # validador interno das obrigações: off | sombra | ativo
 
 [llm.openai]
 model = "gpt-6-luna"

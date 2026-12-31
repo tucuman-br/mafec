@@ -23,6 +23,7 @@ from pathlib import Path
 
 from mafec.agents.invariants import (Proposal, ProposalError, SYSTEM, allowed_names, build_prompt,
                                      parse_proposal, to_c, validate_expr)
+from mafec.auditor import invval
 from mafec.auditor.invgate import ENUM_BUDGET, MinedClient, gate_proposal, input_loops
 from mafec.auditor.pipeline import audit_pair
 from mafec.config import Config
@@ -44,6 +45,7 @@ class ObligationResult:
     detail: str = ""
     second: str = "n/a"          # agree | disagree | unavailable
     counterexample: dict[str, int] = field(default_factory=dict)
+    val: dict = field(default_factory=dict)   # validador interno (inv_ir): veredito/motivo/contra/tempo
 
 
 def _decl(t: str, n: str, v: str) -> str:
@@ -168,21 +170,44 @@ def _prove(cfg: Config, f: Path, k: int, name: str, tag: str) -> tuple[Status, E
         ex.shutdown(wait=False)
 
 
+def _validar(cfg: Config, f: Path) -> dict:
+    """Validador interno (z3 sobre o IR) da obrigação escrita em `f`. {} se desligado. Nunca levanta."""
+    if getattr(cfg, "inv_validador", "off") == "off":
+        return {}
+    try:
+        v = invval.validar(f, python=cfg.inv_validador_python, timeout_s=cfg.inv_validador_timeout_s)
+    except Exception as e:                       # defesa extra: o validador nunca derruba a prova
+        v = {"veredito": "NAO_DECIDIDO", "motivo": f"erro no adaptador: {e}", "contra": {}, "tempo": 0.0}
+    try:
+        (f.parent / f"validador_{f.stem}.json").write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass
+    return v
+
+
 def check_obligations(cfg: Config, pair: Pair, info: LoopInfo, inv: str, var: str, work: Path, k: int = 2) -> list[ObligationResult]:
     res: list[ObligationResult] = []
     for name in OBLIGATIONS:
         f = work / f"obl_{name}.c"
         f.write_text(obligation_source(info, pair.spec, name, inv, var), encoding="utf-8")
+        val = _validar(cfg, f)
+        if val and cfg.inv_validador == "ativo" and val["veredito"] == "INVALIDA":
+            # só INVALIDA reprova; o contraexemplo (estado do laço) vai no texto, no formato da falha do ESBMC
+            kind = "failed" if val["motivo"].startswith("assert:") else "ub"
+            estado = invval.contra_texto(val["contra"])
+            res.append(ObligationResult(name, kind, f"validador interno: {val['motivo']}"
+                                        + (f"; estado que viola: {estado}" if estado else ""), val=val))
+            break
         status, run, sec = _prove(cfg, f, k, name, pair.id)
         if status is Status.UNSAT:
-            res.append(ObligationResult(name, "proved", run.error, sec))
+            res.append(ObligationResult(name, "proved", run.error, sec, val=val))
         elif status is Status.SAT:
             prop = _property(run)
             kind = "failed" if "MAFEC_INV" in prop else "ub"
-            res.append(ObligationResult(name, kind, prop or "violação", counterexample=run.counterexample))
+            res.append(ObligationResult(name, kind, prop or "violação", counterexample=run.counterexample, val=val))
             break                      # as seguintes dependem desta
         else:
-            res.append(ObligationResult(name, "unknown", f"{run.error or run.status.value} ({run.elapsed_s:.0f}s)"))
+            res.append(ObligationResult(name, "unknown", f"{run.error or run.status.value} ({run.elapsed_s:.0f}s)", val=val))
             break
     return res
 
@@ -386,6 +411,9 @@ def loop_audit(pair: Pair, cfg: Config, clients: list[LLMClient], unwind: int | 
             obl = check_obligations(cfg, pair, info, inv_c, var_c, wk)
             entry["obrigacoes_s"] = round(_t.monotonic() - t_obl, 1)
             entry["obrigacoes"] = [(o.name, o.status, o.detail) for o in obl]
+            if any(o.val for o in obl):          # (obrigação, veredito do validador, motivo, status do ESBMC)
+                entry["validador_inv"] = [(o.name, o.val.get("veredito"), o.val.get("motivo"), o.status)
+                                           for o in obl if o.val]
             bad = [o for o in obl if o.status != "proved"]
             if bad or len(obl) < len(OBLIGATIONS):
                 o = bad[0]

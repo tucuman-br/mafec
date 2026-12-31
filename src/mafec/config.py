@@ -46,6 +46,9 @@ class Config:
     invariant_mode: str = "llm"            # llm | mined (sem LLM, por traços) | hybrid (mined + LLM)
     loop_skip_base: bool = False           # diagnóstico: não tenta o auditor comum antes da prova de laço
     invariant_gate: bool = True            # portão dinâmico (execução nativa) antes das obrigações do ESBMC
+    inv_validador: str = "off"             # off | sombra | ativo: validador interno (z3 sobre o IR) de INIT/STEP/TERM
+    inv_validador_python: str = ""         # vazio: $MAFEC_VALIDADOR_PY, senão o .venv do repositório
+    inv_validador_timeout_s: int = 60      # por obrigação; estourar o tempo = NAO_DECIDIDO (nunca veta)
     work_dir: Path = ROOT / "var" / "tmp"
     log_dir: Path = ROOT / "var" / "logs"
     llm_dir: Path = ROOT / "var" / "llm"
@@ -93,6 +96,11 @@ def load_config(path: Path | None = None) -> Config:
     cfg.loop_obligation_timeout_s = int(lp.get("obligation_timeout_s", cfg.loop_obligation_timeout_s))
     cfg.invariant_mode = str(lp.get("invariant_mode", cfg.invariant_mode))
     cfg.invariant_gate = bool(lp.get("gate", cfg.invariant_gate))
+    cfg.inv_validador = str(lp.get("inv_validador", cfg.inv_validador))
+    cfg.inv_validador_python = str(lp.get("inv_validador_python", cfg.inv_validador_python))
+    cfg.inv_validador_timeout_s = int(lp.get("inv_validador_timeout_s", cfg.inv_validador_timeout_s))
+    if cfg.inv_validador not in ("off", "sombra", "ativo"):
+        raise ValueError(f"loop.inv_validador inválido: {cfg.inv_validador}")
     if cfg.invariant_mode not in ("llm", "mined", "hybrid"):
         raise ValueError(f"loop.invariant_mode inválido: {cfg.invariant_mode}")
     ppath = path.parent / "policy.toml"
