@@ -58,6 +58,7 @@ budget_s = 300              # teto de tempo (LLM + obrigações) por par; passad
 invariant_mode = "llm"
 gate = true
 inv_validador = "off"      # validador interno das obrigações: off | sombra | ativo
+inv_validador_timeout_s = 20   # s por obrigação; estourar o tempo = NAO_DECIDIDO (nunca veta)
 
 [llm.openai]
 model = "gpt-6-luna"

@@ -48,7 +48,7 @@ class Config:
     invariant_gate: bool = True            # portão dinâmico (execução nativa) antes das obrigações do ESBMC
     inv_validador: str = "off"             # off | sombra | ativo: validador interno (z3 sobre o IR) de INIT/STEP/TERM
     inv_validador_python: str = ""         # vazio: $MAFEC_VALIDADOR_PY, senão o .venv do repositório
-    inv_validador_timeout_s: int = 60      # por obrigação; estourar o tempo = NAO_DECIDIDO (nunca veta)
+    inv_validador_timeout_s: int = 20      # por obrigação; estourar o tempo = NAO_DECIDIDO (nunca veta)
     work_dir: Path = ROOT / "var" / "tmp"
     log_dir: Path = ROOT / "var" / "logs"
     llm_dir: Path = ROOT / "var" / "llm"
