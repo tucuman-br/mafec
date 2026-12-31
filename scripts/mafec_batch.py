@@ -8,7 +8,7 @@ Vereditos (mesma política do auditor):
   inconclusive      evidências em conflito (SAT x UNSAT, ESBMC x nativo) ou miter que não compila
   not_proven        silêncio do verificador (timeout, erro da ferramenta)
 Saídas: CSV por par e resumo (contagens, matriz contra o rótulo, lista de conflitos e de rótulos sem diferença observável).
-Uso: python equibench_batch.py DCE_0000.parquet --rt csmith_rt/runtime --gen csmith_gen --workdir lote --csv lote.csv -j 4
+Uso: python mafec_batch.py DCE_0000.parquet --rt csmith_rt/runtime --gen csmith_gen --workdir lote --csv lote.csv -j 4
 """
 from __future__ import annotations
 
@@ -24,9 +24,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import equibench_miter as M          # noqa: E402
+import mafec_miter as M          # noqa: E402
 import equibench_tokdiff as T        # noqa: E402
-import equibench_div as D            # noqa: E402
+import mafec_div as D            # noqa: E402
 
 BASE_FLAGS = "--no-bounds-check --no-pointer-check --no-div-by-zero-check"
 MEM_MB = 0                                            # limite de memória (espaço de endereçamento) por ESBMC; 0 = sem limite
@@ -383,7 +383,7 @@ def main() -> None:
     ap.add_argument("--ub", action="store_true", help="etapa de UB do MAFEC (ub_a/ub_b no ESBMC + UBSan/ASan nativo) antes da equivalência")
     ap.add_argument("--ub-o2", dest="ub_o2", action="store_true", help="com --ub: repete a -O2 o sanitizer que estourou o tempo (só um UB reportado é aproveitado)")
     ap.add_argument("--mem-esbmc", dest="mem_esbmc", type=int, default=0, help="limite de memória por processo do ESBMC, em MB (0 = sem limite); estourar vira ERRO (sem resposta), não derruba o lote")
-    ap.add_argument("--div", type=Path, default=None, help="CSV de certificados de divergência (requer --ub); ver scripts/equibench_div.py")
+    ap.add_argument("--div", type=Path, default=None, help="CSV de certificados de divergência (requer --ub); ver scripts/mafec_div.py")
     ap.add_argument("--timeout-div", dest="timeout_div", type=int, default=900, help="timeout de cada consulta ESBMC do certificado (s)")
     ap.add_argument("--gate-n", dest="gate_n", type=int, default=1000000, help="chegadas ao rótulo conferidas no gate nativo")
     ap.add_argument("--gate-t", dest="gate_t", type=int, default=180, help="timeout do gate nativo (s)")

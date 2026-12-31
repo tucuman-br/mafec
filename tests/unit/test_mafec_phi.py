@@ -1,4 +1,4 @@
-"""Testes do estágio LLM de φ (scripts/equibench_phi.py): reescrita, triagem nativa, prompt, portões, failover."""
+"""Testes do estágio LLM de φ (scripts/mafec_phi.py): reescrita, triagem nativa, prompt, portões, failover."""
 import json
 import shutil
 import sys
@@ -10,8 +10,8 @@ import pytest
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts"))
 sys.path.insert(0, str(RAIZ / "src"))
-import equibench_div as D   # noqa: E402
-import equibench_phi as P   # noqa: E402
+import mafec_div as D   # noqa: E402
+import mafec_phi as P   # noqa: E402
 from mafec.llm.client import FakeClient, LLMError, LLMResponse  # noqa: E402
 
 TEM_CLANG = shutil.which("clang") is not None

@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-import equibench_miter as M  # noqa: E402
+import mafec_miter as M  # noqa: E402
 
 
 @pytest.mark.parametrize("ent,esp", [

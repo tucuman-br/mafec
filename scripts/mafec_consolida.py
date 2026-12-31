@@ -8,7 +8,7 @@ Pares fora do conjunto tratado pelo LLM mantêm o veredito do lote nas três var
 
 Saídas: <prefixo>_pares.csv (uma linha por par; colunas veredito/classe/tempo_s = variante llm, compatíveis com
 equibench_compara.py --mafec-csv), <prefixo>_modelos.csv (por modelo) e o resumo no terminal.
-Uso: python equibench_consolida.py --lote lote400_mafec_final.csv --rodadas lote_phi_1.csv lote_phi_2.csv ... \
+Uso: python mafec_consolida.py --lote lote400_mafec_final.csv --rodadas lote_phi_1.csv lote_phi_2.csv ... \
          [--calls ~/.../llm/calls.jsonl] --saida mafec_llm
 As rodadas devem vir em ordem cronológica. Totais de chamadas e tokens vêm do calls.jsonl quando informado (fonte única, sem
 dupla contagem); sem ele, somam-se as colunas das rodadas, ignorando linhas idênticas repetidas por --retomar.
@@ -23,7 +23,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import equibench_batch as B  # noqa: E402
+import mafec_batch as B  # noqa: E402
 import equibench_compara as C  # noqa: E402
 
 MODELOS = ("gemini", "claude", "openai")

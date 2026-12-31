@@ -1,4 +1,4 @@
-"""Testes do estágio de divergência do lote EquiBench (scripts/equibench_div.py e a política compor_div)."""
+"""Testes do estágio de divergência do lote EquiBench (scripts/mafec_div.py e a política compor_div)."""
 import shutil
 import subprocess
 import sys
@@ -8,8 +8,8 @@ import pytest
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts"))
-import equibench_batch as B   # noqa: E402
-import equibench_div as D     # noqa: E402
+import mafec_batch as B   # noqa: E402
+import mafec_div as D     # noqa: E402
 
 PROG = """#include <stdint.h>
 static int32_t g_1 = 1;

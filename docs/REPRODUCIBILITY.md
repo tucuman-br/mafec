@@ -50,21 +50,21 @@ Execute a partir de `$MAFEC_WORKSPACE/equibench`; `S=$MAFEC_WORKSPACE/mafec/scri
 **5.1 MAFEC sem LLM (modo programa inteiro, com estágio de UB).**
 
 ```bash
-python $S/equibench_batch.py DCE_0000.parquet --rt csmith_rt/runtime --gen csmith_gen \
+python $S/mafec_batch.py DCE_0000.parquet --rt csmith_rt/runtime --gen csmith_gen \
     --workdir lote_mafec400_v2 --csv lote400_ub.csv --ub --timeout-nat 120 --mem-esbmc 2000 -j 1 --retomar
 ```
 
 **5.2 Certificado de divergência (a LLM propõe φ; o ESBMC prova).** Saídas esperadas pelos validadores: `lote_phi_oficial.csv` e `lote_mafec400_v2/phi_oficial/`.
 
 ```bash
-python $S/equibench_phi.py --workdir lote_mafec400_v2 --csv lote400_ub.csv --rt csmith_rt/runtime --gen csmith_gen \
+python $S/mafec_phi.py --workdir lote_mafec400_v2 --csv lote400_ub.csv --rt csmith_rt/runtime --gen csmith_gen \
     --modelos claude,gemini,openai --modo portfolio --out lote_phi_oficial.csv --out-dir lote_mafec400_v2/phi_oficial --retomar
 ```
 
 **5.3 Consolidação** (MAFEC com LLM; gera `mafec_llm_oficial_pares.csv` e `mafec_llm_oficial_modelos.csv`). O tempo por par com LLM é `tempo_s` da base mais o tempo das execuções de φ; `tempo_llm_s` informa a parcela da LLM.
 
 ```bash
-python $S/equibench_consolida.py --lote lote400_mafec_final.csv --rodadas lote_phi_oficial.csv \
+python $S/mafec_consolida.py --lote lote400_mafec_final.csv --rodadas lote_phi_oficial.csv \
     --calls $MAFEC_WORKSPACE/mafec/var/llm_oficial/calls.jsonl --saida mafec_llm_oficial
 ```
 

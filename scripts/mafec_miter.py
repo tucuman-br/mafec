@@ -5,7 +5,7 @@ main_A e main_B em sequência e compara: (i) os bytes de cada global comum e (ii
 csmith_sink_ (contagem e hash). Globais com ponteiro NÃO são comparadas (apontam para objetos distintos em A e B).
 Modos: --native compila com clang e executa; --esbmc roda o ESBMC sobre o mesmo arquivo (prova até o limite --unwind,
 com a verificação de desenrolamento padrão do ESBMC 8.6.0 ligada).
-Uso: python scripts/equibench_miter.py DCE_0000.parquet --pairs 0,1,2 --rt csmith_rt/runtime --gen csmith_gen --esbmc
+Uso: python scripts/mafec_miter.py DCE_0000.parquet --pairs 0,1,2 --rt csmith_rt/runtime --gen csmith_gen --esbmc
 """
 from __future__ import annotations
 

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-import equibench_consolida as K  # noqa: E402
+import mafec_consolida as K  # noqa: E402
 
 LOTE = ["pair", "rotulo", "nativo", "veredito", "classe", "tempo_s", "ub_a_z3", "ub_a_bw", "ub_a_nat", "ub_b_z3", "ub_b_bw", "ub_b_nat"]
 

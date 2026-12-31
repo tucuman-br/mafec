@@ -1,6 +1,6 @@
 """Aplica anotações manuais (só para ENFRAQUECER vereditos) sobre o CSV de um lote, sem alterar o original.
 
-Uso: python equibench_anota.py lote400.csv --anotacoes anotacoes_eqb.csv --saida lote400_final.csv
+Uso: python mafec_anota.py lote400.csv --anotacoes anotacoes_eqb.csv --saida lote400_final.csv
 anotacoes_eqb.csv: colunas pair,veredito,classe,motivo   (veredito só pode ser inconclusive ou not_proven)
 Regra de segurança: uma anotação nunca promove um par a equivalent/not_equivalent; só rebaixa para inconclusive/not_proven.
 """
@@ -63,7 +63,7 @@ def main() -> None:
     n = sum(r["anotado"] == "1" for r in out)
     print(f"{a.saida}: {len(out)} pares, {n} anotado(s); original intacto: {a.csv_in}")
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import equibench_batch as B
+    import mafec_batch as B
     for r in out:
         r["pair"] = int(r["pair"])
         r["tokens_iguais"] = int(r["tokens_iguais"])

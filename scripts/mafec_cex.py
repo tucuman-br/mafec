@@ -4,7 +4,7 @@ A e B diferem, e mostra a linha de código que a produziu em cada lado.
 O miter registra cada escrita no sink em __eqb_logA / __eqb_logB, que atualizam o hash corrente (__eqb_hA / __eqb_hB).
 O script lê, na ordem do traço, os valores sucessivos de cada hash e compara A com B posição a posição.
 
-Uso: python equibench_cex.py miter_work/esbmc_10_base.log miter_work/miter_10_esbmc_base.c [--raw]
+Uso: python mafec_cex.py miter_work/esbmc_10_base.log miter_work/miter_10_esbmc_base.c [--raw]
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 """Comparação do MAFEC com CPAchecker e UAutomizer nos pares do EquiBench (DCE) sobre o MESMO miter.
 
-O miter é o de programa inteiro do MAFEC (equibench_miter.build): roda main_A e main_B e compara os bytes das globais
+O miter é o de programa inteiro do MAFEC (mafec_miter.build): roda main_A e main_B e compara os bytes das globais
 comuns (campo a campo quando há bitfield) e a sequência de escritas em csmith_sink_. Para os verificadores do SV-COMP
 a asserção do ESBMC vira `if (!(c)) reach_error();` e o arquivo é pré-processado (autocontido, sem -I). Os programas do
 Csmith não têm entrada, então não há __VERIFIER_nondet_*. Propriedade: unreach-call (reach_error inalcançável).
@@ -32,7 +32,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import equibench_miter as M  # noqa: E402
+import mafec_miter as M  # noqa: E402
 
 FERRAMENTAS = ("cpachecker", "uautomizer")
 SPEC = "CHECK( init(main()), LTL(G ! call(reach_error())) )\n"

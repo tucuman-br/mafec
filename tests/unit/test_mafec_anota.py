@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-import equibench_anota as A  # noqa: E402
+import mafec_anota as A  # noqa: E402
 
 L = [{"pair": "250", "veredito": "not_proven", "classe": "", "motivo": "silêncio"},
      {"pair": "1", "veredito": "equivalent", "classe": "A", "motivo": "ok"}]

@@ -9,7 +9,7 @@ Para cada programa do lote cuja consulta de UB ficou sem resposta (UNWIND/timeou
   4. falha de portão vira retroalimentação textual na tentativa seguinte (máx. --max-tent por proponente);
   5. cota esgotada de um proponente (HTTP 429/quota/crédito) NÃO para o experimento: o outro segue.
 A tabela feita à mão (configs/equibench_div_certs.csv) NUNCA é mostrada ao LLM; serve só para comparar no fim.
-Todo certificado usa o modo ESTRITO (parâmetros e locais sorteados; ver equibench_div.endurecer).
+Todo certificado usa o modo ESTRITO (parâmetros e locais sorteados; ver mafec_div.endurecer).
 """
 from __future__ import annotations
 
@@ -26,8 +26,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import equibench_batch as B  # noqa: E402
-import equibench_div as D  # noqa: E402
+import mafec_batch as B  # noqa: E402
+import mafec_div as D  # noqa: E402
 
 SNAPS = (1, 2, 1000, 100000)
 MAX_FUNC_CHARS = 12000

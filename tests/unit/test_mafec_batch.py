@@ -6,7 +6,7 @@ import pytest
 
 SC = Path(__file__).resolve().parents[2] / "scripts"
 sys.path.insert(0, str(SC))
-spec = importlib.util.spec_from_file_location("equibench_batch", SC / "equibench_batch.py")
+spec = importlib.util.spec_from_file_location("mafec_batch", SC / "mafec_batch.py")
 B = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(B)
 
