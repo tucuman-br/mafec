@@ -197,3 +197,165 @@ d5b393743a3aab29484cb5341dbe1241d01b9f1423d0aef0b371ecbf17589993 lote400_ub.csv
 - **Independência:** a revalidação independe do motor, não do harness; o CBMC tem independência apenas parcial em relação ao ESBMC.
 - **Só o Claude** gerou φ revalidadas; o Gemini respondeu pouco (cota) e GPT não foi acionado.
 - **Referência nativa:** gcc `-O0`, gcc `-O2` e clang `-O1` com `argc` igual a 1; 29 pares não terminam e ficam sem referência.
+
+## 10. Variações de execução (modo função e programa inteiro; com e sem LLM; validador interno)
+
+As flags de cada comando estão em `docs/AJUDA.md` (gerado por `bash scripts/gera_ajuda.sh` a partir do `--help` real). Convenções
+desta seção: o modo função roda da raiz do repositório (`cd ~/caicsc/mafec`, comando `.venv/bin/mafec`); o programa inteiro roda a partir de
+`~/caicsc/equibench`, com `PY=~/caicsc/mafec/.venv/bin/python` e `S=~/caicsc/mafec/scripts`. As chaves das LLMs ficam só em `.env`
+(seção 4); nada de chave em comando, log ou repositório.
+
+**Regra de reprodução.** Cada rodada usa nomes novos de `--out`, `--out-dir` e `--llm-dir`; nunca se sobrescreve dado já coletado. Para
+reaproveitar respostas de LLM já obtidas, copie o cache para um diretório novo (`cp -r var/llm_oficial var/llm_NOVO`) e passe `--llm-dir var/llm_NOVO`.
+
+### 10.1 O que o validador interno é, e como se liga
+
+O validador interno (z3 sobre o IR LLVM do próprio programa) é um portão adicional que **só pode reprovar** (`INVALIDA`). `VALIDA` não
+certifica nada, e `NAO_DECIDIDO`, timeout ou erro nunca reprovam; quem decide continua sendo o ESBMC (z3 e bitwuzla) mais a execução nativa.
+Modos, iguais nos dois lados do MAFEC (padrão `off`):
+
+| Modo | Efeito |
+|---|---|
+| `off` | não executa o validador |
+| `sombra` | executa e registra o veredito; não altera nenhuma decisão |
+| `ativo` | `INVALIDA` reprova a proposta e o contraexemplo volta à LLM como feedback |
+
+O validador precisa de um Python com `z3` (o `.venv` do repositório). Para outro interpretador: `export MAFEC_VALIDADOR_PY=/caminho/python`.
+
+### 10.2 Programa inteiro (certificado de divergência; φ proposta pela LLM)
+
+Sem LLM (etapas determinísticas; a etapa 5.1 é o ponto de partida de qualquer rodada com LLM):
+
+```bash
+cd ~/caicsc/equibench; PY=~/caicsc/mafec/.venv/bin/python; S=~/caicsc/mafec/scripts
+$PY $S/mafec_batch.py DCE_0000.parquet --rt csmith_rt/runtime --gen csmith_gen \
+    --workdir lote_mafec400_v2 --csv lote400_ub.csv --ub --timeout-nat 120 --mem-esbmc 2000 -j 1 --retomar
+# teste rápido: acrescente  --pairs 203,218  e use --workdir/--csv novos
+```
+
+Com LLM, sem o validador (a receita oficial da seção 5.2; `--validador` padrão é `off`):
+
+```bash
+$PY $S/mafec_phi.py --workdir lote_mafec400_v2 --csv lote400_ub.csv --rt csmith_rt/runtime --gen csmith_gen \
+    --modelos claude,gemini,openai --modo portfolio --validador off \
+    --out lote_phi_NOVO.csv --out-dir lote_mafec400_v2/phi_NOVO --llm-dir var/llm_NOVO --retomar
+```
+
+Com o validador em sombra ou ativo: a mesma linha com `--validador sombra` ou `--validador ativo`. Opções úteis:
+`--validador-python` (python com z3), `--validador-timeout` (s por proposta; estourar vira `NAO_DECIDIDO`),
+`--max-chamadas claude=40,gemini=30,openai=40` (teto de chamadas **reais** por modelo; o teto é checado antes do cache),
+`--pairs 203,218,240` (subconjunto) e `--dry-run` (só a triagem, sem LLM). O validador grava um `validador.json` por tentativa dentro do `--out-dir`.
+
+Consolidação (seção 5.3) e comparação entre rodadas:
+
+```bash
+$PY $S/mafec_consolida.py --lote lote400_mafec_final.csv --rodadas lote_phi_NOVO.csv \
+    --calls var/llm_NOVO/calls.jsonl --saida mafec_llm_NOVO
+$PY $S/validacao/phi_ir/compara_ativo_oficial.py --a lote_phi_NOVO.csv --b lote_phi_oficial.csv --saida comparacao_NOVO.csv
+```
+
+Conferência independente dos vetos do validador com o ESBMC (por tentativa):
+`python3 $S/validacao/phi_ir/esbmc_tentativa.py <pasta da tentativa>... --cflags="-I<rt> -I<gen>"`.
+
+### 10.3 Modo função (invariante de laço proposta por LLM ou por mineração)
+
+Sem LLM, sem validador (verdade contra o auditor; as classes A/B contam o número de solvers que concordaram):
+
+```bash
+cd ~/caicsc/mafec
+.venv/bin/mafec preflight                  # confere flags do ESBMC e o replay (UBSan)
+.venv/bin/mafec bench                      # A8 + C2 sobre o benchmark
+.venv/bin/mafec bench --audit              # auditor completo
+.venv/bin/mafec bench-loops --modo mined   # pares com laço, invariantes mineradas por traços (sem LLM)
+.venv/bin/mafec bench-loops --oracle tests/fixtures/loop_invariants.json   # invariantes de referência (valida o verificador)
+```
+
+Com LLM (chaves em `.env`):
+
+```bash
+.venv/bin/mafec bench-baselines --which A6 --providers claude --out resultado_A6_NOVO.json   # MAFEC (A6) contra o rótulo do domínio completo
+.venv/bin/mafec bench-loops --modo llm --providers claude          # laço: a LLM propõe I e V
+.venv/bin/mafec loopcheck benchmarks/pairs/pair_019 --modo hybrid --providers claude
+```
+
+Validador interno de invariantes (modo função): `--inv-validador off|sombra|ativo` nos comandos `loopcheck` e `bench-loops`. Sem a opção
+vale `[loop] inv_validador` de `configs/mafec.toml` (padrão `off`), que também governa o A6 e demais fluxos que chamam a prova de laço;
+`inv_validador_timeout_s` (padrão 20) limita cada obrigação. O validador julga os mesmos programas de obrigação que o ESBMC recebe
+(`obl_INIT.c`, `obl_STEP.c`, `obl_TERM.c`) e grava `validador_obl_*.json` ao lado deles.
+
+```bash
+.venv/bin/mafec loopcheck benchmarks/pairs/pair_020 --modo mined --inv-validador sombra
+.venv/bin/mafec loopcheck benchmarks/pairs/pair_020 --oracle <json {par: {invariant, variant}}> --inv-validador ativo   # invariante proposta à mão
+```
+
+### 10.4 Validador isolado e testes
+
+```bash
+cd ~/caicsc/mafec
+.venv/bin/python scripts/validacao/phi_ir/inv_ir.py <obl_INIT.c> <obl_STEP.c> <obl_TERM.c>          # veredito por obrigação
+.venv/bin/python scripts/validacao/phi_ir/mutacao_inv.py --pairs pair_019,pair_020,pair_021,pair_022 \
+    --out-dir ~/caicsc/compara/valida/inv/mutNOVO --max-mut 12 --timeout 30                        # concordância com o ESBMC por mutação (--dry lista os mutantes)
+.venv/bin/python -m pytest tests/unit -q                                                             # testes unitários
+.venv/bin/python -m pytest tests/integration -q                                                      # integração (cerca de 10 min)
+```
+
+Matriz de variações cobertas:
+
+| Escopo | LLM | Validador | Comando |
+|---|---|---|---|
+| Programa inteiro | não | não se aplica | `mafec_batch.py` (10.2) |
+| Programa inteiro | sim | `off` / `sombra` / `ativo` | `mafec_phi.py --validador ...` (10.2) |
+| Função | não | não se aplica ao `bench` | `mafec bench`, `mafec bench --audit` (10.3) |
+| Função | não (mineração/oráculo) | `off` / `sombra` / `ativo` | `bench-loops --modo mined`, `loopcheck --inv-validador ...` (10.3) |
+| Função | sim | `off` / `sombra` / `ativo` | `bench-baselines --which A6`, `bench-loops --modo llm`, `loopcheck --modo llm\|hybrid` (10.3) |
+
+### 10.5 Resultados de referência (verificações de 30 e 31/12/2026)
+
+- Função, sem LLM: `mafec bench` 18/18, falsa equivalência 0/8; `mafec bench --audit` 18/18, falsa equivalência 0/8, `equivalent` em classe A: 10, em B: 0.
+- Função, com LLM (`bench-baselines --which A6 --providers claude`): 17/18; falsa equivalência 0/9; o par 001 fica `not_proven`.
+- Função, mineração: `loopcheck pair_019 --modo mined` dá `equivalent` (A); `pair_020`, `not_equivalent` (A).
+- Programa inteiro, sem LLM, pares 203 e 218: ambos `not_proven` (UB sem resposta); com LLM (respostas em cache) e validador `off`: 3 de 3 programas certificados.
+
+## 11. Arquitetura: portões e fluxos
+
+Princípio: a LLM só **propõe**; quem **decide** é o ESBMC (z3 e bitwuzla) junto com a execução nativa. O validador interno só pode **reprovar**.
+
+**Programa inteiro (certificado de divergência).** Para cada programa com UB sem resposta do ESBMC, a LLM propõe uma pré-condição φ
+(conjunto recorrente) na entrada de um laço; a proposta passa por portões em sequência:
+
+```text
+G0  φ pura, JSON válido, havoc_extra            (sintático)
+G1  o harness compila
+GV  validador interno de φ (z3 sobre o IR)       só INVALIDA reprova; em modo ativo o contraexemplo volta à LLM
+G2  gate nativo (1M de estados; UBSan e ASan)    φ violada em execução real => reprova
+G3  ESBMC INIT/STEP (z3 e bitwuzla) + vacuidade  decide o certificado
+```
+
+O GV entra entre G1 e G2 (`certificar`, em `mafec_div.py`; estágio `GV` em `mafec_phi.py`).
+
+**Modo função (invariante de laço).** Para um par em que um dos lados tem laço e o auditor comum não decide, a LLM (ou a mineração por
+traços) propõe a invariante I e a variante V:
+
+```text
+auditor comum (k pequeno)             se decidir, encerra
+proposta (I, V)                       LLM, mineração ou híbrido
+portão dinâmico (execução nativa)     enfraquece I (descarta conjuntos refutados); rejeita V que não decresce
+validador interno de invariantes      por obrigação, antes do ESBMC; só INVALIDA reprova (modo ativo)
+ESBMC: INIT, STEP (com FRAME), TERM   z3 e bitwuzla; sem desenrolar o laço
+verificação dinâmica                  execução nativa conferindo I e V a cada iteração
+programa resumido  havoc(W); assume(I && !cond)  contra o outro lado, pelo auditor completo
+```
+
+O validador de invariantes lê os mesmos `obl_*.c` que o ESBMC, compila para IR, executa simbolicamente sem laço e decide com z3
+(`scripts/validacao/phi_ir/inv_ir.py`; adaptador `src/mafec/auditor/invval.py`, que roda em subprocesso: um erro ou a falta do z3
+nunca derruba a rodada).
+
+### Evidências do validador (medidas, não estimativas)
+
+- φ (programa inteiro): 73 tentativas no lote `ativo3`: 39 `VALIDA`, 28 `INVALIDA`, 6 `NAO_DECIDIDO`; os 28 vetos foram confirmados pelo ESBMC
+  (28 de 28; 31 de 31 contando as rodadas anteriores), 0 falsos vetos. Entre as 38 tentativas certificadas, nenhuma `INVALIDA` (35 `VALIDA`, 3 `NAO_DECIDIDO`).
+  Não houve ganho de tempo relevante (ESBMC nos 28 vetados: 56 s; validador nas 73 tentativas: 48 s); o valor é a validação independente e o feedback.
+- Invariantes (modo função): 156 comparações por obrigação em 4 pares com laço (mutação de invariantes mineradas), com 129 concordâncias
+  (102 `VALIDA` com `proved`; 27 `INVALIDA` confirmadas pelo ESBMC), 27 indeterminadas por estouro de tempo do z3 (24 no `pair_022`, de aritmética não linear de 64 bits),
+  0 falsos vetos e 0 lacunas. O validador não poupa tempo do ESBMC (as falhas saem em tempo quase zero no ESBMC); no modo `ativo` só altera o texto do feedback.
+- Limitações: `NAO_DECIDIDO` para saídas em laço externo (φ), aritmética não linear de 64 bits (invariantes), e construções fora do subconjunto do IR; nesses casos o ESBMC decide sozinho.
